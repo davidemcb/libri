@@ -227,6 +227,8 @@
       '<p>Si regala bene: molto bianco, righe corte, si apre a caso. Oppure mandagli solo questo capitolo, gratis, e lascia che sia lui a decidere.</p>' +
       '<div class="azioni">' +
       (L.cartaceo ? '<a class="btn btn-vuoto" href="' + esc(L.cartaceo) + '" target="_blank" rel="noopener">Regala il cartaceo</a>' : "") +
+      // La pagina del regalo sul sito (02/12/2026): a chi si regala, e le righe da scrivere sulla prima pagina.
+      '<a class="btn btn-vuoto" href="' + BASE_SITO + 'regala.html">Le righe per chi regala</a>' +
       (s.capitolo_pdf ? '<button class="btn btn-vuoto" type="button" data-condividi="capitolo" data-inizio="' + (s.inizio || "") + '" data-id="' + (s.id || "") + '">Mandagli il capitolo, gratis</button>' : "") +
       '</div></div></section>';
     return h;
@@ -295,6 +297,7 @@
       }).join("") +
       // Il rimando al negozio dell'app compare solo quando il negozio è acceso davvero (09/11/2026:
       // prima mandava a una pagina che rispondeva «non è ancora acceso»).
+      '<p class="muted piccolo prosa">Vuoi regalarne uno? <a href="' + BASE_SITO + 'regala.html">A chi si regala, e le righe da scrivere sulla prima pagina</a>.</p>' +
       '<p class="muted piccolo prosa">L\'ebook comprato dal sito arriva subito, in PDF ed EPUB.' +
       (NEGOZIO_ACCESO === true ? ' <a href="#negozio">Prova il nuovo modo di comprare</a>, tutto in italiano, dentro l\'app.' : '') + '</p></section>' +
       sezioneCantiere() + piede();
