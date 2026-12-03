@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sala d'ascolto · Davide Scuderi</title>
+<style>
+:root{--carta:#f6f1ea;--carta2:#ece4d8;--ink:#2a2622;--grigio:#6d655c;--filo:#d8cdbd;--acc:#9a4a3c;--acc2:#f3dfd8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--carta:#1c1a18;--carta2:#27231f;--ink:#efe8de;--grigio:#aaa196;--filo:#3b352e;--acc:#e0907f;--acc2:#3a2622;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carta);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 18px 200px}
+.pagina{max-width:620px;margin:0 auto}
+header{padding:36px 0 20px;text-align:center}
+.occhiello{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,9vw,48px);line-height:1.08;margin:10px 0 6px;text-wrap:balance}
+.sotto{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--grigio);margin:0 0 14px}
+.dati{font-size:14px;color:var(--grigio);margin:0}
+.intro{background:var(--carta2);border-radius:14px;padding:16px 18px;margin:8px 0 22px;font-size:16px}
+.intro p{margin:0 0 8px}.intro p:last-child{margin:0}
+.grande{display:block;width:100%;border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 19px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px;cursor:pointer;margin-bottom:26px}
+@media (prefers-color-scheme:dark){.grande{color:#1c1a18}}
+h2{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 6px}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--filo);color:inherit;font:inherit;padding:14px 4px;cursor:pointer;min-height:56px}
+li:first-child button{border-top:0}
+.n{color:var(--grigio);font-size:14px;font-variant-numeric:tabular-nums}
+.t{min-width:0}
+.d{color:var(--grigio);font-size:14px;font-variant-numeric:tabular-nums}
+li.on button{color:var(--acc);font-weight:600}
+li.on .n,li.on .d{color:var(--acc)}
+li.fatto .n::after{content:" ✓"}
+.compra{margin-top:30px;text-align:center;font-size:15px;color:var(--grigio)}
+.compra a{color:var(--acc);font-weight:600}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--filo);font-size:13px;color:var(--grigio);text-align:center}
+.lettore{position:fixed;left:0;right:0;bottom:0;background:var(--carta2);border-top:1px solid var(--filo);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
+.lettore .dentro{max-width:620px;margin:0 auto}
+.ora{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+input[type=range]{width:100%;margin:0;accent-color:var(--acc);height:28px}
+.tempi{display:flex;justify-content:space-between;font-size:13px;color:var(--grigio);font-variant-numeric:tabular-nums}
+.tasti{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:4px}
+.tasti button{border:0;background:none;color:var(--ink);font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;min-width:52px;height:52px;border-radius:999px;cursor:pointer}
+.tasti .play{background:var(--acc);color:#fff;width:64px;height:64px;font-size:24px}
+@media (prefers-color-scheme:dark){.tasti .play{color:#1c1a18}}
+.tasti .vel{font-size:13px;color:var(--grigio)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.avviso{font-size:13px;color:var(--acc);text-align:center;min-height:0}
+
+.libri{display:grid;gap:16px;margin:8px 0 10px}
+.scheda{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;text-align:left;background:var(--carta2);border:0;border-radius:14px;padding:14px;color:inherit;font:inherit;cursor:pointer}
+.scheda img{width:96px;height:auto;border-radius:6px;display:block}
+.scheda b{font-family:Georgia,serif;font-weight:400;font-size:23px;line-height:1.15;display:block}
+.scheda span{display:block;font-size:14px;color:var(--grigio);margin-top:4px}
+.scheda em{display:inline-block;margin-top:10px;font-style:normal;font-weight:600;color:var(--acc)}
+.indietro{background:none;border:0;color:var(--acc);font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 0 0;cursor:pointer}
+.lettore[hidden],[hidden]{display:none!important}
+body.casa{padding-bottom:40px}
+</style>
+</head>
+<body class="casa">
+<div class="pagina">
+
+<section id="casa">
+<header>
+  <div class="occhiello">Davide Scuderi</div>
+  <h1>Sala d'ascolto</h1>
+  <p class="sotto">due libri da ascoltare, con calma</p>
+</header>
+<div class="intro">
+  <p>Mettiti comoda, anche solo per cinque minuti. Non serve ascoltare tutto in una volta: un capitolo alla sera è già abbastanza.</p>
+  <p>La pagina ricorda dove ti sei fermata e riparte da lì.</p>
+</div>
+<div class="libri" id="libri"></div>
+</section>
+
+<section id="libro" hidden>
+<button class="indietro" id="indietro" type="button">← Tutti i libri</button>
+<header>
+  <div class="occhiello">Sala d'ascolto · Davide Scuderi</div>
+  <h1 id="titolo"></h1>
+  <p class="sotto" id="sotto"></p>
+  <p class="dati" id="dati"></p>
+</header>
+<button class="grande" id="grande" type="button">▶  Inizia ad ascoltare</button>
+<h2 id="h2lista">I capitoli</h2>
+<ol id="lista"></ol>
+<p class="compra">Vuoi averlo anche su carta? <a id="linkcompra" href="#" target="_blank" rel="noopener">Compra il libro su Amazon</a></p>
+</section>
+
+<footer>Letto da una voce sintetica scelta dall'autore. Le parole sono di Davide Scuderi, una per una.</footer>
+</div>
+
+<div class="lettore" id="lettore" role="region" aria-label="Lettore audio" hidden>
+  <div class="dentro">
+    <div class="ora" id="ora"></div>
+    <input type="range" id="barra" min="0" max="1000" value="0" aria-label="Posizione nella traccia">
+    <div class="tempi"><span id="adesso">0:00</span><span id="totale">0:00</span></div>
+    <div class="tasti">
+      <button type="button" class="vel" id="vel" aria-label="Velocità">1×</button>
+      <button type="button" id="ind" aria-label="Indietro di 15 secondi">−15</button>
+      <button type="button" class="play" id="play" aria-label="Ascolta">▶</button>
+      <button type="button" id="ava" aria-label="Avanti di 15 secondi">+15</button>
+      <button type="button" id="succ" aria-label="Traccia successiva">⏭</button>
+    </div>
+    <div class="avviso" id="avviso" role="status"></div>
+  </div>
+</div>
+
+<audio id="a" preload="metadata"></audio>
+
+<script>
+var LIBRI = {
+  "carezze": {
+    titolo: "Prenditi a carezze", sotto: "e vai bene così", dati: "52 minuti · 18 tracce", nota: "Breve: da qui si comincia",
+    cover: "../img/prenditi.jpg", dir: "carezze/", compra: "https://www.amazon.it/dp/B0HHC7238K", lista: "I capitoli",
+    T: [["Apertura",18],["Ringraziamenti",49],["Una nota per chi legge",47],["Prima di iniziare",47],["Prima di sapere",184],
+    ["Capitolo 1 — Tenere",312],["Capitolo 2 — Il corpo che non risponde",278],["Capitolo 3 — Sempre in ritardo",258],
+    ["Capitolo 4 — Un posto dove non devi fare niente",252],["Capitolo 5 — Restare",205],["Capitolo 6 — Quando il corpo chiede",226],
+    ["Capitolo 7 — Portarselo dietro",178],["Capitolo 8 — La vergogna",226],["Capitolo 9 — Scegliere",190],["Capitolo 10 — Interezza",165],
+    ["Capitolo 11 — Nel mondo",220],["Capitolo 12 — Prenditi a carezze",179],["Restare",89]]
+  },
+  "senza-veli": {
+    titolo: "Senza veli", sotto: "il corpo attraverso le età della vita", dati: "4 ore e 49 minuti · 6 parti", nota: "Lungo: da ascoltare a tappe",
+    cover: "../img/senzaveli.jpg", dir: "senza-veli/", compra: "https://www.amazon.it/dp/B0HHKCLBR3", lista: "Le parti",
+    T: [["Parte 1",3000],["Parte 2",3000],["Parte 3",3000],["Parte 4",3000],["Parte 5",2999],["Parte 6",2330]]
+  }
+};
+var $ = function(x){ return document.getElementById(x); };
+var a = $("a"), lista = $("lista"), play = $("play"), barra = $("barra"), ora = $("ora"), adesso = $("adesso"), totale = $("totale");
+var grande = $("grande"), avviso = $("avviso"), velB = $("vel");
+var id = null, L = null, T = [], i = -1, trascino = false, stato = null, prossimo = null, errori = 0, ultimo = 0, vel = 1;
+
+function chiave(x){ return "sala-ascolto-" + x; }
+function leggi(x){ var s = {i:0,t:0,fatti:{}}; try{ var j = JSON.parse(localStorage.getItem(chiave(x))); if(j && typeof j.i==="number"){ s = j; s.fatti = j.fatti||{}; } }catch(e){} return s; }
+function salva(){ if(!id) return; try{ localStorage.setItem(chiave(id), JSON.stringify(stato)); localStorage.setItem("sala-ascolto-vel", String(vel)); }catch(e){} }
+function ore(s){ s = Math.max(0, Math.floor(s||0)); var h = Math.floor(s/3600), m = Math.floor(s%3600/60), r = s%60; return (h? h+":"+(m<10?"0":"") : "")+m+":"+(r<10?"0":"")+r; }
+function file(n){ return L.dir+(n<9?"0":"")+(n+1)+".mp3"; }
+function durata(){ return (isFinite(a.duration) && a.duration>0) ? a.duration : (i>=0?T[i][1]:0); }
+
+Object.keys(LIBRI).forEach(function(k){
+  var b = LIBRI[k], el = document.createElement("button");
+  el.type = "button"; el.className = "scheda";
+  el.innerHTML = '<img alt="" width="96"><div><b></b><span class="s1"></span><span class="s2"></span><em>▶ Ascolta</em></div>';
+  el.querySelector("img").src = b.cover; el.querySelector("img").alt = "Copertina di " + b.titolo;
+  el.querySelector("b").textContent = b.titolo; el.querySelector(".s1").textContent = b.dati; el.querySelector(".s2").textContent = b.nota;
+  el.addEventListener("click", function(){ location.hash = k; });
+  $("libri").appendChild(el);
+});
+
+function apri(k){
+  if(!LIBRI[k]){ $("casa").hidden = false; $("libro").hidden = true; document.body.classList.toggle("casa", !id); window.scrollTo(0,0); return; }
+  $("casa").hidden = true; $("libro").hidden = false; $("lettore").hidden = false; document.body.classList.remove("casa");
+  if(k !== id){
+    if(id && i>=0){ a.pause(); stato.t = a.currentTime; salva(); }
+    id = k; L = LIBRI[k]; T = L.T; i = -1; stato = leggi(k);
+    $("titolo").textContent = L.titolo; $("sotto").textContent = L.sotto; $("dati").textContent = "Audiolibro · " + L.dati;
+    $("h2lista").textContent = L.lista; $("linkcompra").href = L.compra;
+    lista.innerHTML = "";
+    T.forEach(function(x,n){
+      var li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = '<span class="n">'+(n+1)+'</span><span class="t"></span><span class="d">'+ore(x[1])+'</span>';
+      b.querySelector(".t").textContent = x[0];
+      b.addEventListener("click", function(){ carica(n, 0, true); });
+      li.appendChild(b); lista.appendChild(li);
+    });
+    if(stato.t>3 || stato.i>0){ grande.textContent = "▶  Riprendi da dove eri"; carica(stato.i, stato.t, false); }
+    else { grande.textContent = "▶  Inizia ad ascoltare"; ora.textContent = "Premi Inizia o scegli una traccia"; adesso.textContent = "0:00"; totale.textContent = ore(T[0][1]); barra.value = 0; a.removeAttribute("src"); segna(); }
+  }
+  window.scrollTo(0,0);
+}
+function segna(){
+  [].forEach.call(lista.children, function(li,n){
+    li.classList.toggle("on", n===i);
+    li.classList.toggle("fatto", !!stato.fatti[n]);
+    li.firstChild.setAttribute("aria-current", n===i ? "true" : "false");
+  });
+}
+function carica(n, da, parti){
+  if(!L || n<0 || n>=T.length) return;
+  avviso.textContent = "";
+  if(n!==i){
+    i = n; a.src = file(n); a.playbackRate = vel;
+    ora.textContent = L.titolo + " · " + T[n][0]; totale.textContent = ore(T[n][1]); adesso.textContent = ore(da); barra.value = Math.round(1000*da/T[n][1]);
+    if(da>0){ var una = function(){ a.removeEventListener("loadedmetadata", una); try{ a.currentTime = da; }catch(e){} }; a.addEventListener("loadedmetadata", una); }
+    stato.i = n; stato.t = da; ultimo = da; salva(); segna();
+    if("mediaSession" in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:T[n][0], artist:"Davide Scuderi", album:L.titolo}); }catch(e){} }
+    // le tracce brevi: prepara la successiva, così il passaggio non si blocca
+    prossimo = null;
+    if(n+1<T.length && T[n+1][1]<600){ prossimo = new Audio(); prossimo.preload = "auto"; prossimo.src = file(n+1); }
+  } else if(da===0 && parti){ try{ a.currentTime = 0; }catch(e){} }
+  if(parti) avvia();
+}
+function avvia(){
+  a.playbackRate = vel;
+  var p = a.play();
+  if(p && p.catch) p.catch(function(){ avviso.textContent = "Tocca ▶ per far partire l'audio."; });
+}
+function alterna(){
+  if(!L) return;
+  if(i<0){ carica(stato.i||0, stato.t||0, true); return; }
+  if(a.paused) avvia(); else a.pause();
+}
+play.addEventListener("click", alterna);
+grande.addEventListener("click", alterna);
+$("indietro").addEventListener("click", function(){ location.hash = "libri"; });
+$("ind").addEventListener("click", function(){ if(i>=0) a.currentTime = Math.max(0, a.currentTime-15); });
+$("ava").addEventListener("click", function(){ if(i>=0) a.currentTime = Math.min(durata()-1, a.currentTime+15); });
+$("succ").addEventListener("click", function(){ carica(i<0 ? 0 : i+1, 0, true); });
+velB.addEventListener("click", function(){
+  var v = [1,1.25,1.5,0.85]; vel = v[(v.indexOf(vel)+1)%v.length]; a.playbackRate = vel;
+  velB.textContent = String(vel).replace(".",",")+"×"; salva();
+});
+
+a.addEventListener("play", function(){ play.textContent = "❚❚"; play.setAttribute("aria-label","Pausa"); grande.textContent = "❚❚  Pausa"; });
+a.addEventListener("pause", function(){ play.textContent = "▶"; play.setAttribute("aria-label","Ascolta"); grande.textContent = "▶  Continua ad ascoltare"; if(i>=0){ stato.t = a.currentTime; salva(); } });
+a.addEventListener("loadedmetadata", function(){ totale.textContent = ore(durata()); });
+a.addEventListener("timeupdate", function(){
+  if(i<0) return;
+  if(!trascino){ barra.value = Math.round(1000*a.currentTime/durata()); adesso.textContent = ore(a.currentTime); }
+  if(Math.abs(a.currentTime-ultimo)>5){ ultimo = a.currentTime; stato.t = a.currentTime; salva(); }
+});
+a.addEventListener("ended", function(){
+  stato.fatti[i] = 1;
+  if(i+1<T.length){ carica(i+1, 0, true); }
+  else { stato.i = 0; stato.t = 0; salva(); segna(); grande.textContent = "▶  Ascolta di nuovo"; ora.textContent = "Fine. Resta un momento qui."; i = -1; }
+});
+a.addEventListener("waiting", function(){ avviso.textContent = "Sto caricando…"; });
+a.addEventListener("playing", function(){ avviso.textContent = ""; });
+a.addEventListener("canplay", function(){ errori = 0; });
+a.addEventListener("error", function(){
+  if(i<0 || !a.getAttribute("src")) return;
+  avviso.textContent = "La connessione è debole: tocca ▶ per riprovare.";
+  if(errori>=2) return; errori++;
+  var t = stato.t||0, n = i; i = -1; setTimeout(function(){ carica(n, t, false); }, 800);
+});
+barra.addEventListener("input", function(){ trascino = true; adesso.textContent = ore(durata()*barra.value/1000); });
+barra.addEventListener("change", function(){ if(i>=0){ a.currentTime = durata()*barra.value/1000; } trascino = false; });
+
+if("mediaSession" in navigator){
+  try{
+    navigator.mediaSession.setActionHandler("play", avvia);
+    navigator.mediaSession.setActionHandler("pause", function(){ a.pause(); });
+    navigator.mediaSession.setActionHandler("nexttrack", function(){ carica(i+1, 0, true); });
+    navigator.mediaSession.setActionHandler("previoustrack", function(){ carica(Math.max(0,i-1), 0, true); });
+    navigator.mediaSession.setActionHandler("seekbackward", function(){ a.currentTime = Math.max(0, a.currentTime-15); });
+    navigator.mediaSession.setActionHandler("seekforward", function(){ a.currentTime = Math.min(durata()-1, a.currentTime+15); });
+  }catch(e){}
+}
+window.addEventListener("pagehide", function(){ if(id && i>=0){ stato.t = a.currentTime; salva(); } });
+window.addEventListener("hashchange", function(){ apri(location.hash.slice(1)); });
+
+try{ var v0 = parseFloat(localStorage.getItem("sala-ascolto-vel")); if(v0>0) vel = v0; }catch(e){}
+velB.textContent = String(vel).replace(".",",")+"×";
+apri(location.hash.slice(1));
+</script>
+</body>
+</html>
