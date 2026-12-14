@@ -335,7 +335,7 @@
      spento, si vende su Gumroad»). Il giorno che Stripe si accende questa pagina sparisce da sola,
      perché il catalogo risponde acceso:true. I link stanno in config.js → gumroad{}. */
   function scaffaleGumroad(){
-    var A = C.amazon || {};
+    var G = C.gumroad || {}, A = C.amazon || {};
     return [
       {chiavi:["duau"],       titolo:"Da uomo a uomo",     cosa:"Ebook, PDF ed EPUB",          prezzo:"5,99 €",  link:G.duauEbook},
       {chiavi:["sv"],         titolo:"Senza veli",         cosa:"Ebook, PDF ed EPUB",          prezzo:"4,99 €",  link:G.svEbook},
@@ -343,8 +343,6 @@
       {chiavi:["duau_audio"], titolo:"Da uomo a uomo",     cosa:"Audiolibro, i capitoli in MP3 e il file unico M4B", prezzo:"9,90 €", link:G.duauAudio},
       {chiavi:["sv_audio"],   titolo:"Senza veli",         cosa:"Audiolibro, i capitoli in MP3 e il file unico M4B", prezzo:"9,90 €", link:G.svAudio},
       {chiavi:["pac_audio"],  titolo:"Prenditi a carezze", cosa:"Audiolibro, i capitoli in MP3 e il file unico M4B", prezzo:"9,90 €", link:G.pacAudio},
-      {chiavi:[],             titolo:"I tre audiolibri insieme", cosa:"Da uomo a uomo, Senza veli, Prenditi a carezze", prezzo:"24,90 €", link:G.audioTutti},
-      {chiavi:[], pratiche:true, titolo:"Le pratiche",     cosa:"Dieci audio con la voce di Davide, una zona del corpo alla volta", prezzo:"49 €", link:G.praticheAudio}
     ].filter(function(v){ return !!v.link; });
   }
 
@@ -403,13 +401,14 @@
   }
 
   function vistaNegozioScelta(prodotti, avviso, preselezionato){
-    var disponibili = prodotti.filter(function(p){ return p.tipo !== "audio" || p.pronto; });
-    var inArrivo = prodotti.filter(function(p){ return p.tipo === "audio" && !p.pronto; });
+    var disponibili = prodotti.filter(function(p){ return p.pronto !== false; });
+    var inArrivo = prodotti.filter(function(p){ return p.pronto === false; });
+    function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
     var righe = disponibili.map(function(p){
       var L = LIBRI[p.chiave] || {};
       var spuntato = preselezionato && preselezionato.split(",").indexOf(p.chiave) >= 0 ? " checked" : "";
       return '<label class="libro senza-cover" style="cursor:pointer"><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-top:.3rem"' + spuntato + '>' +
-        '<div><h3>' + esc(p.titolo) + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
+        '<div><h3>' + esc(p.titolo) + (prezzo(p) ? ' <span class="muted piccolo" style="font-weight:400">· ' + esc(prezzo(p)) + '</span>' : '') + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
     }).join("");
     var rigaInArrivo = inArrivo.length ? '<p class="muted piccolo">In arrivo: ' + esc(inArrivo.map(function(p){ return p.titolo; }).join(", ")) + '.</p>' : "";
     return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Scegli e compra</h1>' +

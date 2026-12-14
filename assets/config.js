@@ -42,23 +42,26 @@ window.SITO = {
     pacEbook:  "",   // Prenditi a carezze — resta vuoto finché è in KDP Select (ebook solo su Amazon)
     duauAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=duau_audio", // Da uomo a uomo — audiolibro, 9,90 €
     svAudio:   "https://davidemcb.github.io/libri/app/#negozio?libro=sv_audio",   // Senza veli — audiolibro, 9,90 €
-    pacAudio:  "https://davidemcb.github.io/libri/app/#negozio?libro=pac_audio"   // Prenditi a carezze — audiolibro, 9,90 €
+    pacAudio:  "https://davidemcb.github.io/libri/app/#negozio?libro=pac_audio",  // Prenditi a carezze — audiolibro, 9,90 €
+    audioTutti:    "https://davidemcb.github.io/libri/app/#negozio?libro=audio_tutti",    // I tre audiolibri insieme, 24,90 €
+    praticheAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=pratiche_tutte"  // Le pratiche, tutte — 49 €
   },
 
   /* ---------- 1c. GUMROAD (storico) -----------------------------
      Fino al 14/12/2026 si vendeva qui (account wellfulnessn1). I
      prodotti restano pubblicati per chi ha un link vecchio, ma il
-     sito non ci manda più nessuno, tranne i due pacchetti che il
-     negozio dell'app non ha ancora (il prezzo lo decide Davide):
-     i tre audiolibri insieme a 24,90 € e le pratiche a 49 €.
+     sito non ci manda più nessuno: anche i due pacchetti (i tre
+     audiolibri a 24,90 €, le pratiche a 49 €) stanno nel negozio
+     dell'app, agli stessi prezzi. Le chiavi restano vuote apposta:
+     se una si riempie, sito.js torna a usare Gumroad per quella.
      Storico: duauEbook …/l/da-uomo-a-uomo · svEbook …/l/senza-veli ·
-     duauAudio …/l/hwdrio · svAudio …/l/ofifj · pacAudio …/l/hklwa.
+     duauAudio …/l/hwdrio · svAudio …/l/ofifj · pacAudio …/l/hklwa ·
+     audioTutti …/l/uuhtcv · praticheAudio …/l/wxomja.
   ---------------------------------------------------------- */
   gumroad: {
     duauEbook: "", svEbook: "", pacEbook: "",
     duauAudio: "", svAudio: "", pacAudio: "",
-    audioTutti:"https://wellfulnessn1.gumroad.com/l/uuhtcv", // I tre audiolibri insieme, 24,90 €
-    praticheAudio: "https://wellfulnessn1.gumroad.com/l/wxomja" // Le pratiche — 49 €
+    audioTutti: "", praticheAudio: ""
   },
 
 
