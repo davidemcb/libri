@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tessera — Il bibliotecario — Davide Scuderi</title>
+<meta name="description" content="I capitoli interi dei libri di Davide Scuderi, dentro il bibliotecario dell'app: il capitolo a 1,90 €, la tessera a 9,90 €. Si contano le domande, mai il tempo.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;700&display=swap">
+
+<style>
+  :root {
+    --fondo:     #14110E;
+    --fondo-alt: #1B1714;
+    --riga:      #2F2822;
+    --testo:     #F0E9DC;
+    --quieto:    #B9AC97;
+    --teal:      #6FA39D;
+    --allarme:   #C08466;
+    --serif: "EB Garamond", Palatino, "Palatino Linotype", Georgia, serif;
+    --sans:  "Karla", "Helvetica Neue", Arial, sans-serif;
+    --colonna: 34rem;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --fondo: #F6EFE8; --fondo-alt: #EFE5DA; --riga: #DCD0C1;
+      --testo: #14110E; --quieto: #6B5F52; --teal: #3D6F69; --allarme: #8E4A33;
+    }
+  }
+  :root[data-theme="light"] {
+    --fondo: #F6EFE8; --fondo-alt: #EFE5DA; --riga: #DCD0C1;
+    --testo: #14110E; --quieto: #6B5F52; --teal: #3D6F69; --allarme: #8E4A33;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--testo); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .foglio { max-width: var(--colonna); margin: 0 auto; padding: 3.5rem 1.5rem 5rem; display: flex; flex-direction: column; gap: 2.5rem; }
+  .segno { display: block; width: 46px; height: 34px; }
+  .segno .barra-teal { fill: var(--teal); } .segno .barra-avorio { fill: var(--quieto); } .segno .linea { fill: var(--testo); opacity: .5; }
+  .apertura { display: flex; flex-direction: column; gap: 1.5rem; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.1rem, 7vw, 2.9rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin: 0; }
+  .sottotitolo { font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height: 1.5; color: var(--quieto); margin: 0; }
+  .occhiello { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0; }
+  section { display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--riga); padding-top: 1.75rem; }
+  p { margin: 0; }
+  .quieta { color: var(--quieto); }
+  .piccola { font-size: .9rem; color: var(--quieto); }
+  a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+  strong { font-weight: 500; color: var(--testo); }
+  ul { margin: 0; padding-left: 1.2rem; color: var(--quieto); display: flex; flex-direction: column; gap: .4rem; }
+  ul strong { color: var(--testo); }
+
+  /* Il listino: una riga per tessera, si sceglie con un tocco. Sotto la tessera, le due aggiunte. */
+  .listino { display: flex; flex-direction: column; gap: .5rem; }
+  .listino label.voce {
+    display: grid; grid-template-columns: auto 1fr auto; gap: .4rem .9rem; align-items: baseline;
+    border: 1px solid var(--riga); border-radius: 2px; padding: .9rem 1rem; cursor: pointer; background: var(--fondo-alt);
+  }
+  .listino label.voce:has(input:checked) { border-color: var(--teal); }
+  .listino input { accent-color: var(--teal); margin: 0; align-self: center; }
+  .listino .nome { font-family: var(--serif); font-size: 1.2rem; }
+  .listino .prezzo { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .listino .cosa { grid-column: 2 / 4; font-size: .86rem; color: var(--quieto); }
+  .aggiunte { display: flex; flex-direction: column; gap: .4rem; margin: 0 0 .25rem 1.25rem; padding-left: 1rem; border-left: 1px solid var(--riga); }
+  .aggiunte .titolo-aggiunte { font-size: .8rem; color: var(--quieto); }
+  .aggiunte label {
+    display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .8rem; align-items: baseline; cursor: pointer;
+    padding: .55rem .2rem;
+  }
+  .aggiunte label .nome { font-family: var(--serif); font-size: 1.05rem; }
+  .aggiunte label .cosa { grid-column: 2 / 4; font-size: .84rem; color: var(--quieto); }
+  .aggiunte.spente { opacity: .45; }
+  .aggiunte.spente label { cursor: default; }
+  .totale { font-variant-numeric: tabular-nums; font-size: .95rem; }
+  .totale strong { font-weight: 700; }
+
+  /* Le voci di chi l'ha provato: stanno fra la scelta e il pagamento, e sono parole vere,
+     scritte a Davide, senza nome. Niente stelle, niente numeri. */
+  .voci { display: flex; flex-direction: column; gap: 1rem; margin: .75rem 0 .25rem; }
+  .voci blockquote { margin: 0; padding-left: 1.1rem; border-left: 2px solid var(--teal); font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; }
+  .voci blockquote p { margin: 0; }
+  .voci blockquote footer { font-family: var(--sans); font-size: .8rem; color: var(--quieto); margin-top: .35rem; }
+
+  .campo { display: flex; flex-direction: column; gap: .5rem; }
+  input[type="email"] {
+    font-family: var(--sans); font-size: 1rem; color: var(--testo); background: var(--fondo-alt);
+    border: 1px solid var(--riga); border-radius: 2px; padding: .85rem 1rem; width: 100%;
+  }
+  input[type="email"]:focus { border-color: var(--teal); outline: none; }
+  .spunta { display: flex; gap: .7rem; align-items: flex-start; font-size: .92rem; color: var(--quieto); }
+  .spunta input { accent-color: var(--teal); margin: .25rem 0 0; flex: none; }
+  button {
+    font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--fondo); background: var(--teal);
+    border: 0; border-radius: 2px; padding: .8rem 1.4rem; cursor: pointer; align-self: flex-start; transition: opacity .15s ease;
+  }
+  button:hover { opacity: .85; } button:disabled { opacity: .4; cursor: default; }
+  button.quieto { background: transparent; color: var(--quieto); border: 1px solid var(--riga); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .avviso { font-size: .92rem; color: var(--allarme); border-left: 2px solid var(--allarme); padding-left: 1.1rem; }
+  .esito { font-size: .92rem; color: var(--quieto); }
+
+  /* Il biglietto, quando c'è. */
+  .biglietto {
+    border: 1px solid var(--teal); border-radius: 2px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; background: var(--fondo-alt);
+  }
+  .biglietto .titolo { font-family: var(--serif); font-size: 1.35rem; }
+  .biglietto code { font-family: Menlo, Consolas, monospace; font-size: .8rem; word-break: break-all; color: var(--quieto); }
+  .bottoni { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+  .piede { border-top: 1px solid var(--riga); padding-top: 1.5rem; display: flex; flex-direction: column; gap: .7rem; font-size: .84rem; color: var(--quieto); }
+  .piede a { color: var(--quieto); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="foglio">
+
+  <header class="apertura">
+    <svg class="segno" viewBox="0 0 46 34" role="img" aria-label="Due barre che si fermano su una linea">
+      <rect class="barra-teal" x="14" y="2" width="4" height="24"></rect>
+      <rect class="barra-avorio" x="26" y="9" width="4" height="17"></rect>
+      <rect class="linea" x="4" y="27" width="38" height="1.5"></rect>
+    </svg>
+    <h1>La tessera</h1>
+    <p class="sottotitolo">Il bibliotecario ti porta al capitolo in cui la tua cosa è già scritta. Con il biglietto lo leggi per intero, lì, dentro l'app — e dove c'è l'audiolibro lo ascolti. Si compra una volta, scade da sola, e non si rinnova senza che tu lo chieda.</p>
+  </header>
+
+  <!-- Chi ha già una tessera nel telefono -->
+  <section id="gia" hidden>
+    <p class="occhiello">La tua tessera</p>
+    <div class="biglietto">
+      <div class="titolo" id="gia-titolo"></div>
+      <p class="piccola" id="gia-stato"></p>
+      <code id="gia-codice"></code>
+    </div>
+    <div class="bottoni">
+      <a href="app/bibliotecario.html"><button type="button">Vai al bibliotecario</button></a>
+    </div>
+  </section>
+
+  <!-- Il ritorno da Stripe -->
+  <section id="ritiro" hidden>
+    <p class="occhiello">Il pagamento è andato</p>
+    <p id="ritiro-attesa" class="quieta">Un momento: sto ritirando la tessera.</p>
+    <div id="ritiro-fatto" hidden>
+      <div class="biglietto">
+        <div class="titolo" id="ritiro-titolo"></div>
+        <p class="piccola" id="ritiro-cosa"></p>
+        <code id="ritiro-codice"></code>
+      </div>
+      <p class="piccola" style="margin-top:1rem">La tessera è salvata in questo telefono e ti è arrivata anche per email, a <span id="ritiro-email"></span>, con un link che la rimette in qualunque telefono. Se non la vedi, guarda nella posta indesiderata.</p>
+      <div class="bottoni" style="margin-top:1rem">
+        <a href="app/bibliotecario.html"><button type="button">Vai al bibliotecario</button></a>
+      </div>
+    </div>
+    <p id="ritiro-errore" class="avviso" hidden></p>
+  </section>
+
+  <section id="annullato" hidden>
+    <p class="occhiello">Nessun problema</p>
+    <p class="quieta">Il pagamento non è andato avanti, e va bene così. Il bibliotecario resta gratis: ti dice in quale libro e in quale capitolo sta la tua cosa, e la pratica di un minuto dell'app è sempre lì. <a href="app/bibliotecario.html">Torna quando vuoi.</a></p>
+  </section>
+
+  <section id="cosa">
+    <p class="occhiello">Cos'è</p>
+    <p>Il bibliotecario è gratis per tutti, e resta così: tocchi quello che ti sta succedendo e in tre o quattro passi sei sul capitolo del libro in cui è già scritto — il titolo, due righe, il libro da comprare. <strong>La tessera compra le pagine.</strong> Con la tessera quel capitolo lo leggi <strong>per intero</strong>, lì dentro, e dove il libro ha l'audiolibro lo ascolti letto dalla voce.</p>
+    <p class="quieta">Non c'è nessuno che risponde: né una persona, né un programma che parla. Ci sono i libri di Davide Scuderi, e un bibliotecario che li conosce a memoria. Una domanda è una situazione, e apre fino a tre capitoli.</p>
+    <ul>
+      <li><strong>Pagine, non tempo.</strong> Si contano le domande: ogni situazione che apri è una domanda, e apre i suoi capitoli. Un capitolo per volta, a schermo: non è un file, non si scarica. Il libro intero, se lo vuoi sul tuo lettore, si compra.</li>
+      <li><strong>Scade da sola.</strong> La data è dentro la tessera: trenta giorni dal pagamento. Quando passa, non si chiude niente: il bibliotecario resta, gratis, e ti dice dov'è la pagina.</li>
+      <li><strong>Nessun abbonamento.</strong> Si paga una volta. Non si rinnova, non si disdice, non ti scriviamo per fartela ricomprare.</li>
+      <li><strong>Non è un account.</strong> Niente password. La tessera sta nel tuo telefono, e per email ti arriva il link che la rimette in un altro.</li>
+      <li><strong>Quello che tocchi non lo conserviamo.</strong> Il bibliotecario non ha memoria, e non c'è un dato di nessuno. Di chi compra teniamo solo un'impronta dell'email, per rimandarti la tessera se la perdi: l'email intera non la scriviamo da nessuna parte. Il pagamento lo fa Stripe, sulla sua pagina: qui non passa nessun numero di carta.</li>
+    </ul>
+  </section>
+
+  <section id="compra">
+    <p class="occhiello">Scegli</p>
+    <div class="listino" id="listino" role="radiogroup" aria-label="Il capitolo e la tessera"></div>
+    <p class="totale" id="totale"></p>
+    <p class="piccola">Le domande si contano dal pagamento, per trenta giorni. Quando finiscono, o quando la data passa, il bibliotecario resta com'è per tutti: ti dice dov'è la pagina, e la pagina resta nel libro.</p>
+
+    <!-- Chi l'ha provato: parole scritte a Davide nei primi giorni, riportate come sono, senza nome
+         (BRUCALIFFO-RISCONTRI.md § 01 e 05). Si aggiornano a mano, quando ne arrivano altre.
+         Il riscontro 04 (che parlava del foglio di fine conversazione) è stato messo da parte il
+         13/09/2026: la tessera non è più della conversazione, e quella frase non descriverebbe
+         più quello che si compra. Resta in BRUCALIFFO-RISCONTRI.md. -->
+    <p class="occhiello" style="margin-top:1rem">Chi l'ha provato</p>
+    <p class="piccola">Parole scritte a Davide da chi ha fatto, nei primi giorni, la strada dai libri ai capitoli. Riportate come sono arrivate.</p>
+    <div class="voci">
+      <blockquote>
+        <p>«Mi è piaciuto perché dà degli spunti di riflessione, non le soluzioni, e rimanda ai capitoli dei tuoi libri contenenti non solo le parole chiave ma il contenuto più appropriato. Trovo molto professionale il ribadire che è "un ascolto e non una cura".»</p>
+        <footer>una lettrice, settembre 2026</footer>
+      </blockquote>
+      <blockquote>
+        <p>«In base a quello che gli dici ti porta in alcuni capitoli dei tuoi libri e cerca di darti delle risposte che, per quanto mi riguarda, hanno fatto centro. Aiuta a vedersi dentro, ad analizzarsi.»</p>
+        <footer>una persona che l'ha provato una sera, settembre 2026</footer>
+      </blockquote>
+    </div>
+
+    <div class="campo" style="margin-top:.5rem">
+      <label class="occhiello" for="email">La tua email</label>
+      <input type="email" id="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it">
+      <p class="piccola">Ti mandiamo lì la tessera, così se cambi telefono non la perdi. Solo quello: da quell'indirizzo non ti scriviamo altro.</p>
+    </div>
+
+    <label class="spunta"><input type="checkbox" id="subito"><span>Voglio che la tessera parta <strong>subito</strong>, e so che per questo non potrò più ripensarci nei quattordici giorni: il servizio comincia adesso e si consuma usandolo.</span></label>
+    <label class="spunta"><input type="checkbox" id="condizioni"><span>Ho letto <a href="condizioni.html" target="_blank" rel="noopener">le condizioni d'uso</a> e <a href="privacy.html" target="_blank" rel="noopener">come trattiamo quello che tocchi</a>. Sono maggiorenne.</span></label>
+
+    <div class="bottoni">
+      <button type="button" id="vai">Vai al pagamento</button>
+      <span class="esito" id="esito"></span>
+    </div>
+    <p class="piccola">Sulla pagina di Stripe: carta, Apple Pay, Google Pay, PayPal. La ricevuta arriva da Stripe.</p>
+    <p class="avviso" id="spenta" hidden>La tessera non è ancora in vendita. Intanto <a href="app/bibliotecario.html">il bibliotecario</a> c'è, gratis: ti porta al capitolo, e la pagina resta nel libro.</p>
+  </section>
+
+  <section id="persa">
+    <p class="occhiello">Ho perso la tessera</p>
+    <p class="quieta">Hai cambiato telefono, o cancellato i dati del browser. Scrivi l'email con cui l'hai comprata e te la rimandiamo.</p>
+    <div class="campo">
+      <input type="email" id="email-persa" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" aria-label="L'email con cui hai comprato">
+    </div>
+    <label class="spunta"><input type="checkbox" id="informativa-persa"><span>Ho letto <a href="privacy.html" target="_blank" rel="noopener">l'informativa privacy</a>.</span></label>
+    <div class="bottoni">
+      <button type="button" class="quieto" id="rimanda">Rimandamela</button>
+      <span class="esito" id="esito-persa"></span>
+    </div>
+  </section>
+
+  <footer class="piede">
+    <p>Qui non risponde nessuno: il bibliotecario è un elenco di pagine, costruito sui libri di Davide Scuderi, non Davide in tempo reale. Non è una terapia e non è un servizio di emergenza: <b>112</b> · <b>1522</b> · Telefono Amico <b>02 2327 2327</b>.</p>
+    <p><a href="app/bibliotecario.html">Il bibliotecario</a> · <a href="index.html">I libri</a> · <a href="condizioni.html">Condizioni d'uso</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SERVIZIO = "https://conversazione.davidescuderi1981.workers.dev";
+  var CHIAVE_TESSERA = "tessera";   // lo stesso cassetto dell'app: è lo stesso telefono
+
+  // Il listino sta nel worker (TESSERE in worker.js): questo è il ripiego se non risponde.
+  // I tre «mese-*» sono la tessera con le aggiunte: qui si vedono come due spunte sotto la tessera.
+  var LISTINO = [
+    { tipo: "capitolo",      nome: "Il capitolo", prezzo: 190,  messaggi: 1,   finestra: 30, audio: true,  tecniche: false },
+    { tipo: "mese",          nome: "La tessera",  prezzo: 990,  messaggi: 100, finestra: 30, audio: false, tecniche: false },
+    { tipo: "mese-audio",    nome: "La tessera, con l'audio dei capitoli",  prezzo: 1490, messaggi: 100, finestra: 30, audio: true,  tecniche: false },
+    { tipo: "mese-tecniche", nome: "La tessera, con le dodici tecniche",    prezzo: 1490, messaggi: 100, finestra: 30, audio: false, tecniche: true },
+    { tipo: "mese-tutto",    nome: "La tessera, con l'audio e le tecniche", prezzo: 1990, messaggi: 100, finestra: 30, audio: true,  tecniche: true }
+  ];
+  var COSA = {
+    capitolo: "Una situazione: i suoi capitoli per intero, fino a tre, in testo e letti dalla voce dove l'audiolibro c'è. Trenta giorni per leggerli.",
+    mese: "Cento situazioni in trenta giorni: i capitoli per intero, in testo, di tutti i libri — anche quelli che su Amazon non sono ancora usciti."
+  };
+
+  var Q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+
+  function euro(cent) { return (cent / 100).toFixed(2).replace(".", ",") + " €"; }
+  function data(sec) {
+    try { return new Date(sec * 1000).toLocaleString("it-IT", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return ""; }
+  }
+  function leggi() { try { return localStorage.getItem(CHIAVE_TESSERA) || ""; } catch (e) { return ""; } }
+  function salva(t) { try { localStorage.setItem(CHIAVE_TESSERA, t); } catch (e) { /* niente memoria: resta per questa pagina */ } }
+  function scadenza(t) { var p = (t || "").split("."); return p.length === 6 ? Number(p[3]) : 0; }
+  function tipo(t) { var p = (t || "").split("."); return p.length === 6 ? p[1] : ""; }
+  function voce(tp) { for (var i = 0; i < LISTINO.length; i++) if (LISTINO[i].tipo === tp) return LISTINO[i]; return null; }
+  function nome(tp) { var v = voce(tp); return v ? v.nome : "Tessera"; }
+  // Il tipo può avere un trattino (mese-audio): il biglietto resta T1.<tipo>.<inizio>.<scadenza>.<numero>.<firma>.
+  function formaBuona(t) { return /^T1\.[a-z-]+\.\d+\.\d+\.[0-9a-f]+\.[0-9a-f]+$/.test(t || ""); }
+
+  /* Cosa dà una tessera, detto in una riga: per il biglietto a schermo e per «La tua tessera». */
+  function cosaDa(d) {
+    if (d.messaggi === 1) return "Una situazione, con i suoi capitoli per intero — in testo, e letti dalla voce dove l'audiolibro c'è. Quando la data passa, il bibliotecario resta gratis e ti dice dov'è la pagina.";
+    return d.messaggi + " situazioni in trenta giorni, con i capitoli per intero, in testo"
+      + (d.audio ? ", e letti dalla voce dove l'audiolibro c'è" : "")
+      + (d.tecniche ? ", e le dodici tecniche di Davide in ascolto" : "")
+      + ". Quando finiscono, o quando la data passa, il bibliotecario resta gratis e ti dice dov'è la pagina.";
+  }
+
+  /* ---------------------------------------------------------------- il listino */
+  function prezzoAggiunta(chiave) {
+    var base = voce("mese"), con = voce(chiave === "audio" ? "mese-audio" : "mese-tecniche");
+    return base && con ? con.prezzo - base.prezzo : 500;
+  }
+  function tipoScelto() {
+    var base = document.querySelector('input[name="tipo"]:checked');
+    if (!base) return "";
+    if (base.value !== "mese") return base.value;
+    var audio = $("agg-audio") && $("agg-audio").checked, tecniche = $("agg-tecniche") && $("agg-tecniche").checked;
+    var tp = audio && tecniche ? "mese-tutto" : audio ? "mese-audio" : tecniche ? "mese-tecniche" : "mese";
+    return voce(tp) ? tp : "mese";
+  }
+  function aggiornaTotale() {
+    var tp = tipoScelto(); var v = voce(tp);
+    var base = document.querySelector('input[name="tipo"]:checked');
+    var agg = $("aggiunte");
+    if (agg) {
+      var spente = !base || base.value !== "mese";
+      agg.classList.toggle("spente", spente);
+      $("agg-audio").disabled = spente; $("agg-tecniche").disabled = spente;
+    }
+    $("totale").innerHTML = v ? "Totale: <strong>" + euro(v.prezzo) + "</strong> · " + (v.messaggi === 1 ? "una domanda" : v.messaggi + " domande") + " · trenta giorni" : "";
+    $("vai").textContent = v ? "Vai al pagamento · " + euro(v.prezzo) : "Vai al pagamento";
+  }
+  function disegnaListino(lista) {
+    var box = $("listino");
+    box.innerHTML = "";
+    lista.forEach(function (t) {
+      if (t.tipo.indexOf("-") >= 0) return;   // le combinazioni si scelgono con le spunte, non come righe
+      var l = document.createElement("label"); l.className = "voce";
+      var r = document.createElement("input");
+      r.type = "radio"; r.name = "tipo"; r.value = t.tipo; if (t.tipo === "mese") r.checked = true;
+      r.addEventListener("change", aggiornaTotale);
+      var n = document.createElement("span"); n.className = "nome"; n.textContent = t.nome;
+      var p = document.createElement("span"); p.className = "prezzo"; p.textContent = euro(t.prezzo);
+      var c = document.createElement("span"); c.className = "cosa";
+      c.textContent = COSA[t.tipo] || ((t.messaggi === 1 ? "Una domanda" : t.messaggi + " domande") + ", trenta giorni.");
+      l.appendChild(r); l.appendChild(n); l.appendChild(p); l.appendChild(c);
+      box.appendChild(l);
+      if (t.tipo === "mese") box.appendChild(disegnaAggiunte());
+    });
+    aggiornaTotale();
+  }
+  function disegnaAggiunte() {
+    var box = document.createElement("div"); box.className = "aggiunte"; box.id = "aggiunte";
+    var titolo = document.createElement("p"); titolo.className = "titolo-aggiunte"; titolo.textContent = "Alla tessera puoi aggiungere:";
+    box.appendChild(titolo);
+    [
+      { id: "agg-audio", chiave: "audio", nome: "L'audio dei capitoli", cosa: "Gli stessi capitoli letti dalla voce, dei libri che hanno l'audiolibro. In ascolto, senza scaricare." },
+      { id: "agg-tecniche", chiave: "tecniche", nome: "Le dodici tecniche in ascolto", cosa: "Le pratiche di Davide sul corpo, da ascoltare dentro l'app, senza scaricare. Chi vuole il file le compra nel negozio." }
+    ].forEach(function (a) {
+      var l = document.createElement("label");
+      var k = document.createElement("input"); k.type = "checkbox"; k.id = a.id; k.addEventListener("change", aggiornaTotale);
+      var n = document.createElement("span"); n.className = "nome"; n.textContent = a.nome;
+      var p = document.createElement("span"); p.className = "prezzo"; p.textContent = "+ " + euro(prezzoAggiunta(a.chiave));
+      var c = document.createElement("span"); c.className = "cosa"; c.textContent = a.cosa;
+      l.appendChild(k); l.appendChild(n); l.appendChild(p); l.appendChild(c);
+      box.appendChild(l);
+    });
+    return box;
+  }
+  disegnaListino(LISTINO);
+  fetch(SERVIZIO + "/tessera/listino", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.tessere || !d.tessere.length) return;
+    LISTINO = d.tessere;
+    disegnaListino(LISTINO);
+    if (d.accesa === false) { $("spenta").hidden = false; $("vai").disabled = true; }
+  }).catch(function () { /* il ripiego è già disegnato */ });
+
+  /* ---------------------------------------------------------------- comprare */
+  $("vai").addEventListener("click", function () {
+    var scelta = tipoScelto();
+    var email = $("email").value.trim();
+    var esito = $("esito");
+    esito.textContent = "";
+    if (!scelta) { esito.textContent = "Scegli il capitolo o la tessera."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { esito.textContent = "Serve un'email: è lì che arriva la tessera."; $("email").focus(); return; }
+    if (!$("subito").checked) { esito.textContent = "Serve la prima spunta: la tessera parte subito."; return; }
+    if (!$("condizioni").checked) { esito.textContent = "Serve la seconda spunta: le condizioni."; return; }
+    $("vai").disabled = true;
+    esito.textContent = "Apro la pagina del pagamento…";
+    fetch(SERVIZIO + "/tessera/compra", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ tipo: scelta, email: email, subito: true, condizioni: true })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); }).then(function (x) {
+      if (x.ok && x.d.url) { location.href = x.d.url; return; }
+      $("vai").disabled = false;
+      esito.textContent = (x.d && x.d.errore) || "Il pagamento non si apre adesso. Riprova fra poco.";
+    }).catch(function () {
+      $("vai").disabled = false;
+      esito.textContent = "Non riesco a raggiungere il servizio. Riprova fra poco.";
+    });
+  });
+
+  /* ---------------------------------------------------------------- il ritorno da Stripe */
+  function mostraRitiro(d) {
+    $("ritiro-attesa").hidden = true;
+    $("ritiro-fatto").hidden = false;
+    $("ritiro-titolo").textContent = d.nome + " · fino al " + data(d.scadenza);
+    $("ritiro-cosa").textContent = cosaDa(d);
+    $("ritiro-codice").textContent = d.biglietto;
+    $("ritiro-email").textContent = d.email || "l'indirizzo che hai scritto";
+    salva(d.biglietto);
+  }
+  function ritira(sessione, giri) {
+    fetch(SERVIZIO + "/tessera/ritira?s=" + encodeURIComponent(sessione), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.pronta) { mostraRitiro(d); return; }
+        if (d.stato === "in-attesa" && giri < 12) { setTimeout(function () { ritira(sessione, giri + 1); }, 2500); return; }
+        $("ritiro-attesa").hidden = true;
+        var e = $("ritiro-errore");
+        e.hidden = false;
+        e.textContent = d.stato === "scaduta"
+          ? "La pagina del pagamento è scaduta senza pagare. Puoi ricominciare da qui sotto."
+          : d.stato === "in-attesa"
+          ? "Il pagamento risulta ancora in corso. Se hai pagato, la tessera ti arriva per email tra poco: apri il link da lì, oppure usa «Ho perso la tessera» qui sotto."
+          : "Non trovo questo pagamento. Se hai pagato, la tessera ti arriva per email: apri il link da lì, oppure usa «Ho perso la tessera» qui sotto.";
+      })
+      .catch(function () {
+        if (giri < 12) { setTimeout(function () { ritira(sessione, giri + 1); }, 2500); return; }
+        $("ritiro-attesa").hidden = true;
+        var e = $("ritiro-errore"); e.hidden = false;
+        e.textContent = "Non riesco a raggiungere il servizio. Se hai pagato, la tessera ti arriva per email: apri il link da lì.";
+      });
+  }
+
+  /* ---------------------------------------------------------------- ho perso la tessera */
+  $("rimanda").addEventListener("click", function () {
+    var email = $("email-persa").value.trim();
+    var esito = $("esito-persa");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { esito.textContent = "Scrivi l'email con cui hai comprato."; return; }
+    if (!$("informativa-persa").checked) { esito.textContent = "Prima la spunta dell'informativa privacy."; return; }
+    $("rimanda").disabled = true;
+    esito.textContent = "…";
+    fetch(SERVIZIO + "/tessera/persa", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, informativa: true }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { esito.textContent = d.messaggio || d.errore || "Fatto."; $("rimanda").disabled = false; })
+      .catch(function () { esito.textContent = "Non riesco a raggiungere il servizio. Riprova fra poco."; $("rimanda").disabled = false; });
+  });
+
+  /* ---------------------------------------------------------------- all'apertura */
+  var dalLink = Q.get("t") || "";
+  if (formaBuona(dalLink)) {
+    salva(dalLink);
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+  }
+  var sessione = Q.get("ritira") || "";
+  if (sessione) {
+    $("ritiro").hidden = false;
+    $("cosa").hidden = true; $("compra").hidden = true;
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+    ritira(sessione, 0);
+  } else if (Q.get("annullato")) {
+    $("annullato").hidden = false;
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+  }
+
+  var mia = leggi();
+  if (formaBuona(mia) && !sessione) {
+    var sc = scadenza(mia);
+    $("gia").hidden = false;
+    $("gia-titolo").textContent = nome(tipo(mia)) + " · fino al " + data(sc);
+    $("gia-codice").textContent = mia;
+    $("gia-stato").textContent = sc * 1000 > Date.now() ? "Salvata in questo telefono. Se la vuoi anche su un altro, apri il link dell'email da lì." : "È scaduta: il bibliotecario resta gratis e ti dice dov'è la pagina, ma il capitolo intero resta nel libro. Se vuoi, qui sotto ne prendi un'altra.";
+    if (sc * 1000 > Date.now()) {
+      fetch(SERVIZIO + "/tessera/stato", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tessera: mia }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.valida && d.stato === "valida") $("gia-stato").textContent = "Salvata in questo telefono · " + (d.restano === 1 ? "una domanda ancora" : d.restano + " domande ancora") + (d.audio ? ", con l'audio" : "") + (d.tecniche ? ", con le tecniche" : "") + ". Se la vuoi anche su un altro telefono, apri il link dell'email da lì.";
+          else if (d.stato === "finita") $("gia-stato").textContent = "Ha finito le sue domande. Intanto il bibliotecario resta gratis: ti dice dov'è la pagina, e la pagina resta nel libro.";
+          else if (d.stato === "invalida") $("gia-stato").textContent = "Questa tessera non risulta valida. Se l'hai comprata, riaprila dal link dell'email, o chiedila qui sotto.";
+        }).catch(function () {});
+    }
+  }
+})();
+</script>
+</body>
+</html>
