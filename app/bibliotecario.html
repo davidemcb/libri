@@ -78,6 +78,14 @@
     sv:   {cartaceo:C.amazon.svCartaceo,   ebook:N.svEbook || G.svEbook || C.amazon.svEbook, audio:N.svAudio || G.svAudio,   prezzoCartaceo:"19,90 €", prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/senzaveli.jpg"},
     pac:  {cartaceo:C.amazon.pacCartaceo,  ebook:N.pacEbook || G.pacEbook || C.amazon.pacEbook, audio:N.pacAudio || G.pacAudio,  prezzoCartaceo:"9,90 €",  prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/prenditi.jpg"}
   };
+  // Gli altri libri della collana (14/12/2026, «carica tutto»): ebook a 5,99 € e audiolibro a 9,90 €
+  // dal negozio dell'app, con la chiave della scheda in config.js (negozio.<chiave>Ebook / Audio).
+  function venditaDi(k){
+    if (VENDITA[k]) return VENDITA[k];
+    var eb = N[k + "Ebook"] || G[k + "Ebook"], au = N[k + "Audio"] || G[k + "Audio"];
+    if (!eb && !au) return null;
+    return {cartaceo:"", ebook:eb || "", audio:au || "", prezzoCartaceo:"", prezzoEbook:"5,99 €", prezzoAudio:"9,90 €"};
+  }
   var NUMERI = '<div class="numeri"><p class="lbl" style="margin-bottom:.4rem">Prima di tutto</p>' +
     'Se sei in pericolo adesso: <strong>112</strong>.<br>Antiviolenza e stalking: <strong>1522</strong>, gratuito, giorno e notte.<br>' +
     'Telefono Amico: <strong>02 2327 2327</strong>.</div>';
@@ -441,7 +449,7 @@
 
   /* ---------- 5. Il libro, e il capitolo ---------- */
   function bottoniLibro(k, L){
-    var v = VENDITA[k];
+    var v = venditaDi(k);
     if (L.vendita && v) {
       return '<div class="azioni">' +
         (v.ebook ? '<a class="btn btn-pieno" href="' + esc(v.ebook) + '" target="_blank" rel="noopener">Ebook · ' + esc(v.prezzoEbook) + '</a>' : '') +

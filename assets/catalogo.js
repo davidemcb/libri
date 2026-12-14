@@ -1,9 +1,9 @@
 /* GENERATO da MARKETING/APP/servizio-conversazione/costruisci_catalogo_js.py — non si corregge qui.
-   764 capitoli in 29 libri, dalle schede del 2026-12-14.
+   764 capitoli in 29 libri, dalle schede del 2026-12-15.
    Serve al foglio di fine conversazione in parliamone.html: dice quali capitoli esistono davvero,
    quali libri sono in vendita, e quali segni del corpo hanno una pratica nell'app. */
 window.CATALOGO = {
- "generato": "2026-12-14",
+ "generato": "2026-12-15",
  "libri": [
   {
    "chiave": "duau",
@@ -156,7 +156,7 @@ window.CATALOGO = {
   {
    "chiave": "alce",
    "titolo": "L'Alce",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "l'alce",
     "dell'alce",
@@ -165,7 +165,7 @@ window.CATALOGO = {
     "l'uomo tradito",
     "alce"
    ],
-   "config": "",
+   "config": "alce",
    "capitoli": {
     "1": "Non ci credo",
     "2": "L'ultimo a saperlo",
@@ -204,12 +204,12 @@ window.CATALOGO = {
   {
    "chiave": "exnemico",
    "titolo": "L'ex non è un nemico",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "l'ex non e un nemico",
     "ex non e un nemico"
    ],
-   "config": "",
+   "config": "exnemico",
    "capitoli": {
     "1": "Ci siamo lasciati. Ma non abbastanza",
     "2": "L'ultimo litigio non è mai l'ultimo",
@@ -240,11 +240,11 @@ window.CATALOGO = {
   {
    "chiave": "rocco",
    "titolo": "Non sei Rocco",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "non sei rocco"
    ],
-   "config": "",
+   "config": "rocco",
    "capitoli": {
     "1": "Non sei Rocco",
     "2": "Quanto deve durare un uomo?",
@@ -281,13 +281,13 @@ window.CATALOGO = {
   {
    "chiave": "banana",
    "titolo": "La banana guarda in giù",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "la banana guarda in giu",
     "la banana",
     "banana"
    ],
-   "config": "",
+   "config": "banana",
    "capitoli": {
     "1": "La banana guarda in giù",
     "2": "Non si alza",
@@ -324,12 +324,12 @@ window.CATALOGO = {
   {
    "chiave": "amiche",
    "titolo": "Sono uscita con le amiche",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "sono uscita con le amiche",
     "uscita con le amiche"
    ],
-   "config": "",
+   "config": "amiche",
    "capitoli": {
     "1": "Sono uscita con le amiche",
     "2": "Non sto facendo niente di male",
@@ -417,12 +417,12 @@ window.CATALOGO = {
   {
    "chiave": "coraggio",
    "titolo": "Non è coraggio che ti manca",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "non e coraggio che ti manca",
     "non e coraggio"
    ],
-   "config": "",
+   "config": "coraggio",
    "capitoli": {
     "1": "Lo sai da mesi",
     "2": "Le cose che non racconti più",
@@ -513,11 +513,11 @@ window.CATALOGO = {
   {
    "chiave": "tengo",
    "titolo": "Tengo tutto dentro",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "tengo tutto dentro"
    ],
-   "config": "",
+   "config": "tengo",
    "capitoli": {
     "1": "Il bite",
     "2": "«Va bene, come vuoi tu»",
@@ -591,11 +591,11 @@ window.CATALOGO = {
   {
    "chiave": "yogurt",
    "titolo": "Donne yogurt",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "donne yogurt"
    ],
-   "config": "",
+   "config": "yogurt",
    "capitoli": {
     "1": "Donne yogurt",
     "2": "«Che hai?» — «Niente»",
@@ -631,11 +631,11 @@ window.CATALOGO = {
   {
    "chiave": "mamma-moglie",
    "titolo": "Mamma contro moglie",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "mamma contro moglie"
    ],
-   "config": "",
+   "config": "mamma-moglie",
    "capitoli": {
     "1": "Mamma contro moglie",
     "2": "«Mia madre è fatta così»",
@@ -671,12 +671,12 @@ window.CATALOGO = {
   {
    "chiave": "smetto",
    "titolo": "Quando voglio smetto",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "quando voglio smetto",
     "ancora uno"
    ],
-   "config": "",
+   "config": "smetto",
    "capitoli": {
     "1": "Ancora uno",
     "2": "La luce del frigo",
@@ -707,13 +707,13 @@ window.CATALOGO = {
   {
    "chiave": "risica",
    "titolo": "Chi non risica, non rosica",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "chi non risica non rosica",
     "chi non risica, non rosica",
     "chi non risica"
    ],
-   "config": "",
+   "config": "risica",
    "capitoli": {
     "1": "Te l’avevo detto",
     "2": "La saracinesca",
@@ -780,11 +780,11 @@ window.CATALOGO = {
   {
    "chiave": "lui-cambiera",
    "titolo": "Lui cambierà",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "lui cambiera"
    ],
-   "config": "",
+   "config": "lui-cambiera",
    "capitoli": {
     "1": "La Crocerossina",
     "2": "Il cerotto nel portafoglio",
@@ -821,11 +821,11 @@ window.CATALOGO = {
   {
    "chiave": "confezione-anonima",
    "titolo": "Confezione anonima",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "confezione anonima"
    ],
-   "config": "",
+   "config": "confezione-anonima",
    "capitoli": {
     "0": "Prima pagina",
     "1": "Confezione anonima",
@@ -859,12 +859,12 @@ window.CATALOGO = {
   {
    "chiave": "modalita-in-incognito",
    "titolo": "Modalità in incognito",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "modalita in incognito",
     "in incognito"
    ],
-   "config": "",
+   "config": "modalita-in-incognito",
    "capitoli": {
     "0": "Prima pagina",
     "1": "Modalità in incognito",
@@ -898,12 +898,12 @@ window.CATALOGO = {
   {
    "chiave": "tocchi",
    "titolo": "Se ti tocchi non diventi cieco",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "se ti tocchi non diventi cieco",
     "se ti tocchi"
    ],
-   "config": "",
+   "config": "tocchi",
    "capitoli": {
     "0": "Prima pagina",
     "1": "Se ti tocchi non diventi cieco",

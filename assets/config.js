@@ -44,7 +44,42 @@ window.SITO = {
     svAudio:   "https://davidemcb.github.io/libri/app/#negozio?libro=sv_audio",   // Senza veli — audiolibro, 9,90 €
     pacAudio:  "https://davidemcb.github.io/libri/app/#negozio?libro=pac_audio",  // Prenditi a carezze — audiolibro, 9,90 €
     audioTutti:    "https://davidemcb.github.io/libri/app/#negozio?libro=audio_tutti",    // I tre audiolibri insieme, 24,90 €
-    praticheAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=pratiche_tutte"  // Le pratiche, tutte — 49 €
+    praticheAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=pratiche_tutte", // Le pratiche, tutte — 49 €
+
+    /* La collana nel negozio (14/12/2026, Davide: «carica tutto»): gli ebook a 5,99 € e gli
+       audiolibri a 9,90 € dei libri passati per l'officina (correzione riga per riga, epub,
+       interno). La chiave è quella della scheda (MARKETING/APP/schede/<chiave>.md) + Ebook o
+       Audio: bibliotecario, conversazione e app la leggono così. Il cartaceo di questi libri
+       esce su Amazon uno ogni due mesi (regola 1): finché non c'è, il bottone non compare. */
+    alceEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=alce",                       // L'Alce
+    alceAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=alce_audio",
+    exnemicoEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=exnemico",               // L'ex non è un nemico
+    exnemicoAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=exnemico_audio",
+    bananaEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=banana",                   // La banana guarda in giù
+    bananaAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=banana_audio",
+    roccoEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=rocco",                     // Non sei Rocco
+    roccoAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=rocco_audio",
+    coraggioEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=coraggio",               // Non è coraggio che ti manca
+    coraggioAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=coraggio_audio",
+    tengoEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=tengo",                     // Tengo tutto dentro (audiolibro da rifare: il file è rotto)
+    amicheEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=amiche",                   // Sono uscita con le amiche
+    amicheAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=amiche_audio",
+    yogurtEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=yogurt",                   // Donne yogurt
+    yogurtAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=yogurt_audio",
+    "mamma-moglieEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=mamma-moglie",     // Mamma contro moglie
+    "mamma-moglieAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=mamma-moglie_audio",
+    smettoEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=smetto",                   // Quando voglio smetto
+    smettoAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=smetto_audio",
+    risicaEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=risica",                   // Chi non risica, non rosica
+    risicaAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=risica_audio",
+    "confezione-anonimaEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=confezione-anonima",   // Confezione anonima
+    "confezione-anonimaAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=confezione-anonima_audio",
+    "modalita-in-incognitoEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=modalita-in-incognito", // Modalità in incognito (audiolibro non ancora fatto)
+    tocchiEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=tocchi",                   // Se ti tocchi non diventi cieco
+    tocchiAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=tocchi_audio",
+    "lui-cambieraEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=lui-cambiera",     // Lui cambierà
+    "lui-cambieraAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=lui-cambiera_audio",
+    "crisi-di-mezzetaAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=crisi-di-mezzeta_audio" // Crisi di mezz'età: solo l'audiolibro (la copertina dell'ebook la sceglie Davide)
   },
 
   /* ---------- 1c. GUMROAD (storico) -----------------------------

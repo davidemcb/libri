@@ -1,5 +1,5 @@
 {
- "generato": "2026-09-06 11:45",
+ "generato": "2026-12-15 00:01",
  "pratiche": [
   {
    "corpo": "cranio",
@@ -787,13 +787,13 @@
    "chiave": "alce",
    "titolo": "L'Alce",
    "sotto": "Un viaggio dentro la perdita di una certezza. Essere traditi.",
-   "stato": "lavorazione"
+   "stato": "sito"
   },
   {
    "chiave": "exnemico",
    "titolo": "L'ex non è un nemico",
    "sotto": "Quando la separazione finisce, ma la guerra continua.",
-   "stato": "lavorazione"
+   "stato": "sito"
   },
   {
    "chiave": "a-spasso",
@@ -841,13 +841,13 @@
    "chiave": "rocco",
    "titolo": "Non sei Rocco",
    "sotto": "La prestazione sessuale: quando il letto diventa un esame.",
-   "stato": "lavorazione"
+   "stato": "sito"
   },
   {
    "chiave": "banana",
    "titolo": "La banana guarda in giù",
    "sotto": "Quando non si alza, e la testa ci va a vivere.",
-   "stato": "lavorazione"
+   "stato": "sito"
   },
   {
    "chiave": "scappatella",
@@ -858,14 +858,14 @@
   {
    "chiave": "mamma-moglie",
    "titolo": "Mamma contro moglie",
-   "sotto": "Famiglia e coppia",
-   "stato": "cantiere"
+   "sotto": "Sua madre ha sempre una ragione, sua moglie anche: l'uomo in mezzo",
+   "stato": "sito"
   },
   {
    "chiave": "yogurt",
    "titolo": "Donne yogurt",
    "sotto": "Perché nella coppia ci si diventa acidi",
-   "stato": "cantiere"
+   "stato": "sito"
   },
   {
    "chiave": "faccio-io",
@@ -883,7 +883,7 @@
    "chiave": "amiche",
    "titolo": "Sono uscita con le amiche",
    "sotto": "Cosa succede a una donna quando tradisce",
-   "stato": "cantiere"
+   "stato": "sito"
   },
   {
    "chiave": "comodino",
@@ -895,7 +895,7 @@
    "chiave": "coraggio",
    "titolo": "Non è coraggio che ti manca",
    "sotto": "Ha già deciso di chiudere e non sa come dirlo",
-   "stato": "lavorazione"
+   "stato": "sito"
   },
   {
    "chiave": "feste",
@@ -913,6 +913,78 @@
    "chiave": "madre",
    "titolo": "Non sei mia madre",
    "sotto": "I figli del compagno non la accettano",
+   "stato": "cantiere"
+  },
+  {
+   "chiave": "tengo",
+   "titolo": "Tengo tutto dentro",
+   "sotto": "Quando non riesci a dire quello che pensi, e lo senti nel corpo",
+   "stato": "sito"
+  },
+  {
+   "chiave": "smetto",
+   "titolo": "Quando voglio smetto",
+   "sotto": "Quello che facciamo troppo, e cosa fa mentre lo facciamo",
+   "stato": "sito"
+  },
+  {
+   "chiave": "risica",
+   "titolo": "Chi non risica, non rosica",
+   "sotto": "Cosa succede a un uomo quando una cosa sua va male",
+   "stato": "sito"
+  },
+  {
+   "chiave": "confezione-anonima",
+   "titolo": "Confezione anonima",
+   "sotto": "Quello che una donna desidera, e il cartello che ci ha trovato sopra",
+   "stato": "sito"
+  },
+  {
+   "chiave": "modalita-in-incognito",
+   "titolo": "Modalità in incognito",
+   "sotto": "Quello che un uomo desidera, e il cartello che ci ha trovato sopra",
+   "stato": "sito"
+  },
+  {
+   "chiave": "tocchi",
+   "titolo": "Se ti tocchi non diventi cieco",
+   "sotto": "Quello che fai da solo, e la vergogna che ti hanno dato insieme",
+   "stato": "sito"
+  },
+  {
+   "chiave": "lui-cambiera",
+   "titolo": "Lui cambierà",
+   "sotto": "Probabilmente non lo salverai, sicuramente ti perderai",
+   "stato": "sito"
+  },
+  {
+   "chiave": "crisi-di-mezzeta",
+   "titolo": "Crisi di mezz'età",
+   "sotto": "Chi ha avuto il coraggio di cambiare vita a metà, e cosa ci ha messo per farlo (nel negozio c'è l'audiolibro)",
+   "stato": "lavorazione"
+  },
+  {
+   "chiave": "scale",
+   "titolo": "Sono caduto dalle scale",
+   "sotto": "La violenza che un uomo non racconta",
+   "stato": "lavorazione"
+  },
+  {
+   "chiave": "figli-grandi",
+   "titolo": "Figli grandi, problemi grandi",
+   "sotto": "Il genitore di un figlio grande: la porta chiusa, il telefono che non squilla",
+   "stato": "cantiere"
+  },
+  {
+   "chiave": "figli-piccoli",
+   "titolo": "Figli piccoli, problemi piccoli",
+   "sotto": "La comunicazione con i figli e gli adolescenti: cosa arriva dall'altra parte quando parli",
+   "stato": "cantiere"
+  },
+  {
+   "chiave": "talenti",
+   "titolo": "Talenti (titolo di lavoro)",
+   "sotto": "Far emergere i suoi talenti, non creare in lui quello che vuoi tu",
    "stato": "cantiere"
   }
  ],

@@ -39,10 +39,19 @@
            ebook:dalSito("pacEbook", "pac") || C.amazon.pacEbook, prezzoEbook:"4,99 €", ebookDalSito:!!dalSito("pacEbook", "pac"),
            audiolibro:dalSito("pacAudio", "pac_audio") || "#negozio?libro=pac_audio", prezzoAudiolibro:"9,90 €"}
   };
-  LIBRI.alce = {titolo:"L'Alce", cover:"", sotto:"Un viaggio dentro la perdita di una certezza.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
-  LIBRI.exnemico = {titolo:"L'ex non è un nemico", cover:"", sotto:"Quando la separazione finisce, ma la guerra continua.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
-  LIBRI.rocco = {titolo:"Non sei Rocco", cover:"", sotto:"La prestazione sessuale: quando il letto diventa un esame.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
-  LIBRI.banana = {titolo:"La banana guarda in giù", cover:"", sotto:"Quando non si alza, e la testa ci va a vivere.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
+  // I libri della collana con pagine nell'app. Dal 14/12/2026 (Davide: «carica tutto») ebook e
+  // audiolibro si comprano dal negozio dell'app, con la chiave della scheda in config.js
+  // (negozio.<chiave>Ebook / Audio); finché quella chiave manca il libro resta «in lavorazione».
+  function libroNegozio(k, titolo, sotto){
+    var eb = dalSito(k + "Ebook", k), au = dalSito(k + "Audio", k + "_audio");
+    return {titolo:titolo, cover:"", sotto:sotto, cartaceo:"", prezzoCartaceo:"",
+            ebook:eb, prezzoEbook:eb ? "5,99 €" : "", ebookDalSito:!!eb,
+            audiolibro:au, prezzoAudiolibro:au ? "9,90 €" : "", inLavorazione:!eb};
+  }
+  LIBRI.alce = libroNegozio("alce", "L'Alce", "Un viaggio dentro la perdita di una certezza.");
+  LIBRI.exnemico = libroNegozio("exnemico", "L'ex non è un nemico", "Quando la separazione finisce, ma la guerra continua.");
+  LIBRI.rocco = libroNegozio("rocco", "Non sei Rocco", "La prestazione sessuale: quando il letto diventa un esame.");
+  LIBRI.banana = libroNegozio("banana", "La banana guarda in giù", "Quando non si alza, e la testa ci va a vivere.");
   function libroCantiere(chiave){ for (var i = 0; i < (dati.cantiere || []).length; i++) if (dati.cantiere[i].chiave === chiave) return dati.cantiere[i]; return null; }
   // La pagina dell'avviso sul sito: lascia l'email e Brevo se lo segna (MARKETING/NURTURE/AVVISO-LIBRO.md).
   // Prima andava su WhatsApp, cioè sul tempo di Davide: il sistema deve andare da solo.
@@ -309,7 +318,11 @@
       // Il rimando al negozio dell'app compare solo quando il negozio è acceso davvero (09/11/2026:
       // prima mandava a una pagina che rispondeva «non è ancora acceso»).
       '<p class="muted piccolo prosa">L\'ebook comprato dal sito arriva subito, in PDF ed EPUB.' +
-      (NEGOZIO_ACCESO === true ? ' <a href="#negozio">Prova il nuovo modo di comprare</a>, tutto in italiano, dentro l\'app.' : '') + '</p></section>' +
+      (NEGOZIO_ACCESO === true ? ' <a href="#negozio">Prova il nuovo modo di comprare</a>, tutto in italiano, dentro l\'app.' : '') + '</p>' +
+      // La collana intera (14/12/2026, «carica tutto»): gli altri libri non hanno ancora il cartaceo su
+      // Amazon, ma ebook e audiolibro si comprano già dal negozio dell'app.
+      (NEGOZIO_ACCESO === true ? '<div class="azioni"><a class="btn btn-vuoto" href="#negozio">Tutta la collana: gli altri ebook e audiolibri</a></div>' +
+        '<p class="muted piccolo">Quindici ebook a 5,99 € e quattordici audiolibri a 9,90 €, prima che escano su carta.</p>' : '') + '</section>' +
       sezioneCantiere() + piede();
   }
 
