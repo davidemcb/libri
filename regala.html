@@ -262,12 +262,12 @@
 <script src="assets/config.js"></script>
 <script src="assets/sito.js"></script>
 <script>
-/* L'ebook «per te»: un link di testo, non il bottone di Gumroad (data-link lo trasformerebbe). */
+/* L'ebook «per te»: un link di testo, non il bottone (data-link lo trasformerebbe): negozio dell'app, poi Amazon. */
 (function () {
   var C = window.SITO || {};
   document.querySelectorAll("[data-ebook]").forEach(function (a) {
     var k = a.getAttribute("data-ebook");
-    var url = (C.gumroad || {})[k] || (C.amazon || {})[k];
+    var url = (C.negozio || {})[k] || (C.gumroad || {})[k] || (C.amazon || {})[k];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
   });
 })();

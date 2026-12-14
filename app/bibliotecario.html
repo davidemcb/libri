@@ -66,16 +66,17 @@
    vendita da ../assets/config.js, come tutto il sito. */
 (function(){
   "use strict";
-  var C = window.SITO || {amazon:{}, gumroad:{}};
+  var C = window.SITO || {amazon:{}, gumroad:{}, negozio:{}};
+  var N = C.negozio || {}, G = C.gumroad || {};
   var BASE_SITO = new URL("../", location.href).href;
   var vista = document.getElementById("vista");
   var D = null;
 
   // I libri in vendita: dove si comprano, come nell'app.
   var VENDITA = {
-    duau: {cartaceo:C.amazon.duauCartaceo, ebook:C.gumroad.duauEbook || C.amazon.duauEbook, audio:C.gumroad.duauAudio, prezzoCartaceo:"19,90 €", prezzoEbook:"5,99 €", prezzoAudio:"9,90 €", cover:"../img/duau.jpg"},
-    sv:   {cartaceo:C.amazon.svCartaceo,   ebook:C.gumroad.svEbook   || C.amazon.svEbook,   audio:C.gumroad.svAudio,   prezzoCartaceo:"19,90 €", prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/senzaveli.jpg"},
-    pac:  {cartaceo:C.amazon.pacCartaceo,  ebook:C.gumroad.pacEbook  || C.amazon.pacEbook,  audio:C.gumroad.pacAudio,  prezzoCartaceo:"9,90 €",  prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/prenditi.jpg"}
+    duau: {cartaceo:C.amazon.duauCartaceo, ebook:N.duauEbook || G.duauEbook || C.amazon.duauEbook, audio:N.duauAudio || G.duauAudio, prezzoCartaceo:"19,90 €", prezzoEbook:"5,99 €", prezzoAudio:"9,90 €", cover:"../img/duau.jpg"},
+    sv:   {cartaceo:C.amazon.svCartaceo,   ebook:N.svEbook || G.svEbook || C.amazon.svEbook, audio:N.svAudio || G.svAudio,   prezzoCartaceo:"19,90 €", prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/senzaveli.jpg"},
+    pac:  {cartaceo:C.amazon.pacCartaceo,  ebook:N.pacEbook || G.pacEbook || C.amazon.pacEbook, audio:N.pacAudio || G.pacAudio,  prezzoCartaceo:"9,90 €",  prezzoEbook:"4,99 €", prezzoAudio:"9,90 €", cover:"../img/prenditi.jpg"}
   };
   var NUMERI = '<div class="numeri"><p class="lbl" style="margin-bottom:.4rem">Prima di tutto</p>' +
     'Se sei in pericolo adesso: <strong>112</strong>.<br>Antiviolenza e stalking: <strong>1522</strong>, gratuito, giorno e notte.<br>' +

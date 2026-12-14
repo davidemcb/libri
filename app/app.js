@@ -10,17 +10,24 @@
   var WHATSAPP = "393481514382";
   var EMAIL = C.emailPubblica || "davidescuderi1981@gmail.com";
 
+  // Dove si compra dal sito (14/12/2026: il negozio dell'app, in config.js → negozio{}; prima Gumroad).
+  // Dentro l'app il link al negozio è il suo indirizzo locale (#negozio?…), così non si ricarica la pagina.
+  var N = C.negozio || {}, G = C.gumroad || {};
+  function dalSito(chiaveConfig, chiaveProdotto){
+    if (N[chiaveConfig]) return "#negozio?libro=" + chiaveProdotto;
+    return G[chiaveConfig] || "";
+  }
   var LIBRI = {
     duau: {titolo:"Da uomo a uomo", cover:"../img/duau.jpg", pagina:"da-uomo-a-uomo.html",
            sotto:"Per gli uomini che dicono «tutto a posto» e intanto reggono.",
            cartaceo:C.amazon.duauCartaceo, prezzoCartaceo:"19,90 €",
-           ebook:C.gumroad.duauEbook || C.amazon.duauEbook, prezzoEbook:"5,99 €", ebookDalSito:!!C.gumroad.duauEbook,
-           audiolibro:C.gumroad.duauAudio || "#negozio?libro=duau_audio", prezzoAudiolibro:"9,90 €"},
+           ebook:dalSito("duauEbook", "duau") || C.amazon.duauEbook, prezzoEbook:"5,99 €", ebookDalSito:!!dalSito("duauEbook", "duau"),
+           audiolibro:dalSito("duauAudio", "duau_audio") || "#negozio?libro=duau_audio", prezzoAudiolibro:"9,90 €"},
     sv:   {titolo:"Senza veli", cover:"../img/senzaveli.jpg", pagina:"senza-veli.html",
            sotto:"Per la donna che regge tutto.",
            cartaceo:C.amazon.svCartaceo, prezzoCartaceo:"19,90 €",
-           ebook:C.gumroad.svEbook || C.amazon.svEbook, prezzoEbook:"4,99 €", ebookDalSito:!!C.gumroad.svEbook,
-           audiolibro:C.gumroad.svAudio || "#negozio?libro=sv_audio", prezzoAudiolibro:"9,90 €"},
+           ebook:dalSito("svEbook", "sv") || C.amazon.svEbook, prezzoEbook:"4,99 €", ebookDalSito:!!dalSito("svEbook", "sv"),
+           audiolibro:dalSito("svAudio", "sv_audio") || "#negozio?libro=sv_audio", prezzoAudiolibro:"9,90 €"},
     vds:  {titolo:"Vestirsi di sé", cover:"../img/vestirsi.jpg", coverL:700, coverA:1052,
            pagina:"vestirsi-di-se.html",
            sotto:"Il primo libro: l'auto-massaggio consapevole, con gli esercizi per tutto il corpo.",
@@ -29,8 +36,8 @@
     pac:  {titolo:"Prenditi a carezze", cover:"../img/prenditi.jpg", pagina:"prenditi-a-carezze.html",
            sotto:"Una pratica semplice, nessun metodo da imparare.",
            cartaceo:C.amazon.pacCartaceo, prezzoCartaceo:"9,90 €",
-           ebook:C.gumroad.pacEbook || C.amazon.pacEbook, prezzoEbook:"4,99 €", ebookDalSito:!!C.gumroad.pacEbook,
-           audiolibro:C.gumroad.pacAudio || "#negozio?libro=pac_audio", prezzoAudiolibro:"9,90 €"}
+           ebook:dalSito("pacEbook", "pac") || C.amazon.pacEbook, prezzoEbook:"4,99 €", ebookDalSito:!!dalSito("pacEbook", "pac"),
+           audiolibro:dalSito("pacAudio", "pac_audio") || "#negozio?libro=pac_audio", prezzoAudiolibro:"9,90 €"}
   };
   LIBRI.alce = {titolo:"L'Alce", cover:"", sotto:"Un viaggio dentro la perdita di una certezza.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
   LIBRI.exnemico = {titolo:"L'ex non è un nemico", cover:"", sotto:"Quando la separazione finisce, ma la guerra continua.", cartaceo:"", ebook:"", prezzoCartaceo:"", prezzoEbook:"", ebookDalSito:false, inLavorazione:true};
@@ -328,7 +335,7 @@
      spento, si vende su Gumroad»). Il giorno che Stripe si accende questa pagina sparisce da sola,
      perché il catalogo risponde acceso:true. I link stanno in config.js → gumroad{}. */
   function scaffaleGumroad(){
-    var G = C.gumroad || {}, A = C.amazon || {};
+    var A = C.amazon || {};
     return [
       {chiavi:["duau"],       titolo:"Da uomo a uomo",     cosa:"Ebook, PDF ed EPUB",          prezzo:"5,99 €",  link:G.duauEbook},
       {chiavi:["sv"],         titolo:"Senza veli",         cosa:"Ebook, PDF ed EPUB",          prezzo:"4,99 €",  link:G.svEbook},
@@ -350,7 +357,7 @@
         '<div class="azioni"><a class="btn ' + (inEvidenza ? 'btn-pieno' : 'btn-vuoto') + '" href="' + esc(v.link) + '" target="_blank" rel="noopener">Compra, ' + esc(v.prezzo) + ' · subito</a></div></div></div>';
     }
     return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Si compra qui</h1>' +
-      '<p class="sotto">Il negozio dentro l\'app non è ancora aperto. Intanto gli stessi libri si comprano da Gumroad: paghi, e il file arriva subito via email. Nessun account da fare.</p></div>' +
+      '<p class="sotto">' + (voci.length ? 'Il negozio dentro l\'app non è aperto in questo momento. Intanto gli stessi libri si comprano da Gumroad: paghi, e il file arriva subito via email. Nessun account da fare.' : 'Il negozio dentro l\'app non è aperto in questo momento. Riprova fra poco: intanto i libri stanno su Amazon, in «I libri».') + '</p></div>' +
       (avviso || "") +
       (prima.length ? '<p class="lbl" style="margin-bottom:.5rem">Quello che cercavi</p><div class="prosa">' + prima.map(function(v){ return riga(v, true); }).join("") + '</div>' : "") +
       (altre.length ? (prima.length ? '<p class="lbl" style="margin:1.2rem 0 .5rem">Gli altri</p>' : "") + '<div class="prosa">' + altre.map(function(v, i){ return riga(v, !prima.length && i === 0); }).join("") + '</div>' : "") +
@@ -379,6 +386,7 @@
     // da un link che nomina già il prodotto (dal Bibliotecario, o dal bottone Audiolibro nei
     // libri) lo trova con la spunta già messa, invece di dover scegliere. Il confronto è con la
     // chiave del catalogo così com'è: non serve elencare le chiavi qui, vale per qualunque prodotto.
+    // Più chiavi separate da virgola (?libro=duau_audio,sv_audio) arrivano tutte spuntate.
     var preselezionato = qs.get("libro") || "";
     return vistaNegozioAttesa(function(){
       // Negozio spento, o worker che non risponde: si manda a Gumroad invece di dare un errore.
@@ -399,7 +407,7 @@
     var inArrivo = prodotti.filter(function(p){ return p.tipo === "audio" && !p.pronto; });
     var righe = disponibili.map(function(p){
       var L = LIBRI[p.chiave] || {};
-      var spuntato = preselezionato && p.chiave === preselezionato ? " checked" : "";
+      var spuntato = preselezionato && preselezionato.split(",").indexOf(p.chiave) >= 0 ? " checked" : "";
       return '<label class="libro senza-cover" style="cursor:pointer"><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-top:.3rem"' + spuntato + '>' +
         '<div><h3>' + esc(p.titolo) + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
     }).join("");

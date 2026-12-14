@@ -1167,24 +1167,23 @@
     return libro.vendita ? "in vendita" : "sta per uscire";
   }
 
-  // I due libri che il negozio diretto (Stripe, dentro l'app) vende oggi — 09/09/2026, la chiave
-  // è la stessa di libro.config perché così li ha nominati costruisci_negozio.py. Per questi due,
-  // il link dell'ebook "dal sito" porta al negozio nuovo (dove passa il 20% ambassador) invece che
-  // a Gumroad; per tutti gli altri libri resta come prima, perché lì non si comprano ancora.
-  var NEGOZIO_DIRETTO = { duau: true, sv: true };
+  // Dove si compra (14/12/2026, Davide: «passa tutto al negozio»): i link stanno in config.js →
+  // negozio{} (il negozio dell'app, Stripe, dove passa anche il 20% ambassador), con Gumroad come
+  // riserva per quello che il negozio non ha ancora, e Amazon per il cartaceo e per chi è in KDP Select.
+  // È la pagina a mettere i link, mai il modello: il patto del prompt non cambia.
 
   function linkLibro(libro) {
     var fuori = [];
-    // vendita: true = Amazon e sito · "sito" = solo l'ebook dal sito (Gumroad), il cartaceo non è ancora
+    // vendita: true = Amazon e sito · "sito" = solo l'ebook dal sito, il cartaceo non è ancora
     // su Amazon (decisione di Davide dell'08/09/2026, MARKETING/DUE-CANALI-DUE-RITMI.md § 6.2) · false = non ancora.
     if (libro.vendita && libro.config) {
-      var A = SITO.amazon || {}, G = SITO.gumroad || {};
+      var A = SITO.amazon || {}, G = SITO.gumroad || {}, N = SITO.negozio || {};
       var ebookAmazon = A[libro.config + "Ebook"], cartaceo = A[libro.config + "Cartaceo"];
-      var ebookSito = NEGOZIO_DIRETTO[libro.config]
-        ? "app/#negozio?libro=" + encodeURIComponent(libro.config)
-        : G[libro.config + "Ebook"];
+      var ebookSito = N[libro.config + "Ebook"] || G[libro.config + "Ebook"];
+      var audioSito = N[libro.config + "Audio"] || G[libro.config + "Audio"];
       if (ebookSito) fuori.push({ testo: "Ebook, subito, dal sito", href: ebookSito });
       else if (ebookAmazon) fuori.push({ testo: "Ebook su Amazon", href: ebookAmazon });
+      if (audioSito) fuori.push({ testo: "Audiolibro, dal sito", href: audioSito });
       if (cartaceo) fuori.push({ testo: "Cartaceo su Amazon", href: cartaceo });
       if (libro.vendita === "sito" && !cartaceo) fuori.push({ testo: "Il cartaceo sta per uscire · lasciami l'email e ti avviso", href: "avvisami.html?libro=" + encodeURIComponent(libro.chiave) + "&cosa=cartaceo" });
       if (PAGINE_LIBRO[libro.config]) fuori.push({ testo: "La pagina del libro", href: PAGINE_LIBRO[libro.config] });

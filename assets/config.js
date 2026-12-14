@@ -27,24 +27,37 @@ window.SITO = {
     vdsEbook:     "https://www.amazon.it/dp/B0C4RC7N5J"  // Vestirsi di sé — ebook Kindle (4,99 €)
   },
 
-  /* ---------- 1b. EBOOK VENDUTI DAL SITO (Gumroad) ------------
-     Link del prodotto Gumroad. Se compilato, il bottone «Ebook»
-     apre la finestra di acquisto sopra la pagina; se vuoto, il
-     bottone porta all'ebook su Amazon. Dopo il pagamento il lettore
-     scarica PDF ed EPUB, e riceve l'email col link.
+  /* ---------- 1b. EBOOK E AUDIOLIBRI VENDUTI DAL SITO ----------
+     Dal 14/12/2026 (Davide: «passa tutto al negozio») si vende dal
+     negozio dell'app: pagamento Stripe in italiano, il file arriva
+     via email e resta in «I miei libri». Ogni link apre il negozio
+     con quel prodotto già spuntato (più chiavi separate da virgola
+     = più prodotti spuntati). Se una chiave è vuota, il bottone
+     porta ad Amazon. Sito, app, bibliotecario e conversazione
+     leggono tutti da qui.
+  ---------------------------------------------------------- */
+  negozio: {
+    duauEbook: "https://davidemcb.github.io/libri/app/#negozio?libro=duau",       // Da uomo a uomo — ebook, 5,99 €
+    svEbook:   "https://davidemcb.github.io/libri/app/#negozio?libro=sv",         // Senza veli — ebook, 4,99 €
+    pacEbook:  "",   // Prenditi a carezze — resta vuoto finché è in KDP Select (ebook solo su Amazon)
+    duauAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=duau_audio", // Da uomo a uomo — audiolibro, 9,90 €
+    svAudio:   "https://davidemcb.github.io/libri/app/#negozio?libro=sv_audio",   // Senza veli — audiolibro, 9,90 €
+    pacAudio:  "https://davidemcb.github.io/libri/app/#negozio?libro=pac_audio"   // Prenditi a carezze — audiolibro, 9,90 €
+  },
+
+  /* ---------- 1c. GUMROAD (storico) -----------------------------
+     Fino al 14/12/2026 si vendeva qui (account wellfulnessn1). I
+     prodotti restano pubblicati per chi ha un link vecchio, ma il
+     sito non ci manda più nessuno, tranne i due pacchetti che il
+     negozio dell'app non ha ancora (il prezzo lo decide Davide):
+     i tre audiolibri insieme a 24,90 € e le pratiche a 49 €.
+     Storico: duauEbook …/l/da-uomo-a-uomo · svEbook …/l/senza-veli ·
+     duauAudio …/l/hwdrio · svAudio …/l/ofifj · pacAudio …/l/hklwa.
   ---------------------------------------------------------- */
   gumroad: {
-    duauEbook: "https://wellfulnessn1.gumroad.com/l/da-uomo-a-uomo", // Da uomo a uomo — 5,99 €
-    svEbook:   "https://wellfulnessn1.gumroad.com/l/senza-veli", // Senza veli — 4,99 €
-    pacEbook:  "",   // Prenditi a carezze — resta vuoto finché è in KDP Select
-    /* Gli audiolibri (Davide, 13/09/2026: «intanto su Gumroad ci sono i libri,
-       gli ebook e gli audiolibri, da vendere»). Caricati l'11/09 via API. */
-    duauAudio: "https://wellfulnessn1.gumroad.com/l/hwdrio", // Da uomo a uomo — audiolibro, 9,90 €
-    svAudio:   "https://wellfulnessn1.gumroad.com/l/ofifj",  // Senza veli — audiolibro, 9,90 €
-    pacAudio:  "https://wellfulnessn1.gumroad.com/l/hklwa",  // Prenditi a carezze — audiolibro, 9,90 €
+    duauEbook: "", svEbook: "", pacEbook: "",
+    duauAudio: "", svAudio: "", pacAudio: "",
     audioTutti:"https://wellfulnessn1.gumroad.com/l/uuhtcv", // I tre audiolibri insieme, 24,90 €
-    /* Le pratiche a 49 € (dieci audio con la voce di Davide): pagina le-pratiche.html.
-       Il prodotto Gumroad è in bozza finché Davide non dice «pubblica» (18/09/2026). */
     praticheAudio: "https://wellfulnessn1.gumroad.com/l/wxomja" // Le pratiche — 49 €
   },
 
