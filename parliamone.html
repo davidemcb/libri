@@ -391,6 +391,17 @@
   // L'indirizzo del pezzo in mezzo. Vedi ACCENSIONE.md.
   var SERVIZIO = "https://conversazione.davidescuderi1981.workers.dev";
 
+  // Il percorso (15/12/2026): la pagina segna al server i passi che lui non vede — aperta, entrata,
+  // il foglio, la porta della tessera, il clic. Solo il nome del passo, da un elenco chiuso: niente
+  // di chi legge, niente di quello che scrive. Il server tiene un numero per giorno e basta.
+  function segna(nome) {
+    try {
+      fetch(SERVIZIO + "/segno", { method: "POST", body: JSON.stringify({ segno: nome }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  var foglioSegnato = false;
+  segna("apertura");
+
   // La parola dell'invito, presa dal link: ...parliamone.html?p=gloria
   var PAROLA = new URLSearchParams(location.search).get("p") || "";
   // Dentro l'app (…?dentro=1): niente testata, e i link dell'app aprono l'app, non una scheda nuova.
@@ -531,6 +542,7 @@
     soglia.hidden = true;
     conv.hidden = false;
     campo.hidden = false;
+    segna("entrata");
     blocco("turno-libri",
       "Sono un programma, non una persona.\n" +
       "Ti aiuto a dare un nome a quello che senti — le situazioni della vita, il corpo, i sentimenti.\n" +
@@ -922,11 +934,13 @@
     var a = el("a", null, "");
     a.href = "tessera.html?da=conversazione"; a.target = DENTRO ? "_top" : "_self";
     var b = el("button", "quieto", "Continua con la tessera"); b.type = "button";
+    a.addEventListener("click", function () { segna("clic-tessera"); });
     a.appendChild(b);
     d.appendChild(a);
     d.appendChild(el("p", "fine-nota", "Oppure domani, gratis: la pagina ti aspetta."));
     conv.appendChild(d);
     d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    segna("porta-tessera");
   }
 
   faiFoglio.addEventListener("click", function () { mostraFoglio(); });
@@ -1380,6 +1394,7 @@
 
     foglioFine.hidden = false;
     foglioFine.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!foglioSegnato) { foglioSegnato = true; segna("foglio"); }
   }
 
   /* La recensione. Dal 09/11/2026 (studio legale) qui non si chiede più di scrivere a Davide:
@@ -1439,6 +1454,7 @@
     p.appendChild(document.createTextNode("Se vuoi continuare con le pagine c'è "));
     var a = el("a", null, "la tessera");
     a.href = "tessera.html"; a.target = DENTRO ? "_top" : "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function () { segna("clic-tessera-foglio"); });
     p.appendChild(a);
     p.appendChild(document.createTextNode(": dal bibliotecario dell'app, i capitoli sulla tua situazione, per intero, e dove c'è l'audiolibro li ascolti. Il capitolo a 1,90 €, la tessera a 9,90 €, tutta la biblioteca per trenta giorni a 29,90 €. Nessuna fretta: la trovi anche domani, e anche senza."));
     dove.appendChild(p);
