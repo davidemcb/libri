@@ -400,7 +400,43 @@
     } catch (e) {}
   }
   var foglioSegnato = false;
+
+  // Gli UTM (15/12/2026, BOZZA-01-CONVERSAZIONE-TRADIMENTO § 7): letti all'arrivo e tenuti in
+  // sessionStorage con le stesse chiavi di sito.js, così avvisami.html li porta a Brevo da sé
+  // (UTM_SOURCE, UTM_CAMPAIGN, UTM_CONTENUTO); e riattaccati a ogni link in uscita del foglio e
+  // dei capitoli. Non vanno MAI al worker: il server non deve sapere niente della campagna.
+  var UTM = {};
+  (function () {
+    var q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+      var v = q.get(k);
+      if (v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+      if (!v) { try { v = sessionStorage.getItem(k); } catch (e) {} }
+      if (v) UTM[k] = v;
+    });
+  })();
+  function conUTM(href) {
+    var chiavi = Object.keys(UTM);
+    if (!chiavi.length || !href || /^(mailto|tel):/.test(href)) return href;
+    var coda = chiavi.map(function (k) { return k + "=" + encodeURIComponent(UTM[k]); }).join("&");
+    var i = href.indexOf("#");
+    if (i >= 0) {   // app/#negozio?libro=x → dentro il frammento, dove l'app legge i suoi parametri
+      var dopo = href.slice(i + 1);
+      return href.slice(0, i) + "#" + dopo + (dopo.indexOf("?") >= 0 ? "&" : "?") + coda;
+    }
+    return href + (href.indexOf("?") >= 0 ? "&" : "?") + coda;
+  }
+  // Un link verso un libro, con gli UTM e il segno del clic (clic-libro, o clic-avvisami).
+  function linkInUscita(l) {
+    var a = el("a", null, l.testo);
+    a.href = conUTM(l.href); a.rel = "noopener";
+    a.addEventListener("click", function () { segna(/avvisami\.html/.test(l.href) ? "clic-avvisami" : "clic-libro"); });
+    return a;
+  }
+
   segna("apertura");
+  if (UTM.utm_source === "meta") segna("da-meta");
+  if (UTM.utm_source === "google") segna("da-google");
 
   // La parola dell'invito, presa dal link: ...parliamone.html?p=gloria
   var PAROLA = new URLSearchParams(location.search).get("p") || "";
@@ -792,8 +828,8 @@
     var libro = libroDelCatalogo(p.libro);
     if (libro) {
       linkLibro(libro).forEach(function (l) {
-        var a = el("a", null, l.testo);
-        a.href = l.href; a.target = DENTRO && l.href.indexOf("http") !== 0 ? "_top" : "_blank"; a.rel = "noopener";
+        var a = linkInUscita(l);
+        a.target = DENTRO && l.href.indexOf("http") !== 0 ? "_top" : "_blank";
         fondo.appendChild(a);
       });
       // L'assaggio audio (§ ASSAGGIO_AUDIO sopra): stesso tono sobrio dei link di lettura, mai un
@@ -1156,7 +1192,8 @@
       if (link) {
         var a = document.createElement("a");
         a.textContent = pezzo;
-        a.href = link.href;
+        a.href = conUTM(link.href);
+        a.addEventListener("click", function () { segna("clic-libro"); });
         a.target = DENTRO && link.href.indexOf("http") !== 0 ? "_top" : "_blank";
         a.rel = "noopener";
         frag.appendChild(a);
@@ -1313,8 +1350,8 @@
         });
         var link = el("div", "fine-link");
         linkLibro(g.libro).forEach(function (l) {
-          var a = el("a", null, l.testo);
-          a.href = l.href; a.target = "_blank"; a.rel = "noopener";
+          var a = linkInUscita(l);
+          a.target = "_blank";
           link.appendChild(a);
         });
         box.appendChild(link);
@@ -1332,7 +1369,7 @@
       var link3 = el("div", "fine-link");
       corpo.forEach(function (segno) {
         var a = el("a", null, segno.voce + (segno.audio ? " · con la voce di Davide" : ""));
-        a.href = "app/#pratica/" + segno.chiave; a.target = DENTRO ? "_top" : "_blank"; a.rel = "noopener";
+        a.href = conUTM("app/#pratica/" + segno.chiave); a.target = DENTRO ? "_top" : "_blank"; a.rel = "noopener";
         link3.appendChild(a);
       });
       s3.appendChild(link3);
@@ -1366,7 +1403,7 @@
       var p5 = el("p", "fine-nota", "");
       p5.appendChild(document.createTextNode("Ci sono anche domani. Intanto c'è "));
       var a5 = el("a", null, "la pagina della settimana");
-      a5.href = "app/#settimana"; a5.target = DENTRO ? "_top" : "_blank"; a5.rel = "noopener";
+      a5.href = conUTM("app/#settimana"); a5.target = DENTRO ? "_top" : "_blank"; a5.rel = "noopener";
       p5.appendChild(a5);
       p5.appendChild(document.createTextNode(": un tema a settimana, dai libri, con una riga al giorno."));
       s5.appendChild(p5);

@@ -952,8 +952,9 @@
       case "archivio": html = vistaArchivio(); break;
       case "trova": html = vistaTrova(h[1], h[2]); break;
       case "pagina": html = vistaPagina((h[1] || "").split("?")[0]); break;
-      case "pratica": html = vistaPratica(h[1]); break;
-      case "pratiche": html = vistaPratiche(h[1]); break;
+      // (15/12/2026) la chiave senza l'eventuale coda «?utm_…» che parliamone.html attacca ai link.
+      case "pratica": html = vistaPratica((h[1] || "").split("?")[0]); break;
+      case "pratiche": html = vistaPratiche((h[1] || "").split("?")[0]); break;
       case "parla": html = vistaParla(); break;
       case "libri": html = vistaLibri(); break;
       case "negozio": html = vistaNegozio(((h[0] || "").split("?")[1] || "")); break;
