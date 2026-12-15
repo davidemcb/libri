@@ -1398,20 +1398,23 @@
     s.appendChild(el("p", "fine-nota", "Domani ci sono di nuovo, gratis: cinque messaggi al giorno, per tutti, sempre."));
     // Il paragrafo della tessera va qui dentro, ma solo se il listino del worker dice che è in
     // vendita: lo riempie riempiTessera(), adesso se il listino è già arrivato, o quando arriva.
-    s.appendChild(el("div", "fine-tessera-vendita"));
-    riempiTessera();
+    // (15/12/2026: si passa il contenitore, perché a questo punto la sezione non è ancora dentro
+    // il foglio e cercarla lì non la trovava: la tessera non compariva mai.)
+    var dove = el("div", "fine-tessera-vendita");
+    s.appendChild(dove);
+    riempiTessera(dove);
     return s;
   }
 
-  function riempiTessera() {
-    var dove = foglioFine.querySelector(".fine-tessera-vendita");
+  function riempiTessera(dove) {
+    dove = dove || foglioFine.querySelector(".fine-tessera-vendita");
     if (!dove || !tesseraInVendita || dove.firstChild) return;
     var p = el("p", "fine-nota", "");
-    p.appendChild(document.createTextNode("Se vuoi leggere le pagine c'è "));
+    p.appendChild(document.createTextNode("Se vuoi continuare con le pagine c'è "));
     var a = el("a", null, "la tessera");
     a.href = "tessera.html"; a.target = DENTRO ? "_top" : "_blank"; a.rel = "noopener";
     p.appendChild(a);
-    p.appendChild(document.createTextNode(": dal bibliotecario dell'app, i capitoli sulla tua situazione, per intero. Il capitolo a 1,90 €, la tessera a 9,90 €. Nessuna fretta: la trovi anche domani, e anche senza."));
+    p.appendChild(document.createTextNode(": dal bibliotecario dell'app, i capitoli sulla tua situazione, per intero, e dove c'è l'audiolibro li ascolti. Il capitolo a 1,90 €, la tessera a 9,90 €, tutta la biblioteca per trenta giorni a 29,90 €. Nessuna fretta: la trovi anche domani, e anche senza."));
     dove.appendChild(p);
   }
 
@@ -1436,7 +1439,7 @@
     if (finita) {
       r.push("", "Se vuoi tornare: domani ci sono di nuovo, gratis, cinque messaggi al giorno.");
       if (tesseraValida()) r.push("Hai una tessera fino al " + dataTessera(scadenzaTessera(TESSERA)) + ".");
-      else r.push("Se vuoi leggere le pagine c'è la tessera del bibliotecario (i capitoli sulla tua situazione, per intero): il capitolo a 1,90 €, la tessera a 9,90 €: https://davidemcb.github.io/libri/tessera.html");
+      else r.push("Se vuoi continuare con le pagine c'è la tessera del bibliotecario (i capitoli sulla tua situazione, per intero): il capitolo a 1,90 €, la tessera a 9,90 €, tutta la biblioteca per trenta giorni a 29,90 €: https://davidemcb.github.io/libri/tessera.html");
     }
     r.push("", "La conversazione, com'è andata:", "");
     tutti.forEach(function (x) {
