@@ -261,6 +261,10 @@
   }
   .fine-riscontro { display: flex; flex-direction: column; gap: .6rem; }
   .fine-tessera { display: flex; flex-direction: column; gap: .6rem; }
+  /* La porta per continuare adesso, al «per oggi basta»: quieta, dopo l'ultima risposta. */
+  .porta-tessera { margin: 1.2rem 0 .4rem; padding: 1rem 1.1rem; border: 1px solid var(--quieto); border-radius: 10px; display: flex; flex-direction: column; gap: .7rem; }
+  .porta-tessera p { margin: 0; }
+  .porta-tessera a { align-self: flex-start; text-decoration: none; }
   /* La pagina del libro, per chi ha la tessera: arriva dopo la risposta, si legge qui. */
   .pagina-libro {
     border: 1px solid var(--riga); border-left: 3px solid var(--teal); border-radius: 2px;
@@ -897,10 +901,32 @@
       scrivi.disabled = true;
       manda.disabled = true;
       scrivi.placeholder = "Ci sono anche domani.";
+      portaTessera();
       mostraFoglio(true);
       return;
     }
     armaDomanda();
+  }
+
+  /* Al «per oggi basta» la porta per continuare adesso (Davide, 15/12/2026: «voglio che ci sia la
+   * possibilità»): la tessera, che conta le sue domande e non il giorno. Senza il prezzo, che sta
+   * su tessera.html e nel foglio; solo se il worker la dà in vendita e questa persona non ce l'ha. */
+  function portaTessera() {
+    var grave = tutti.some(function (x) { return x.role === "assistant" && /\b1522\b/.test(x.content); });
+    if (!tesseraInVendita || grave) return;
+    if (tesseraValida() && statoTessera !== "finita") return;
+    var d = el("div", "porta-tessera");
+    d.appendChild(el("p", null, tesseraValida()
+      ? "La tessera ha finito le sue domande per questo periodo. Se vuoi continuare adesso, ne prendi un'altra: la conversazione riparte da qui, e a ogni domanda ti apre le pagine."
+      : "Se invece vuoi continuare adesso, c'è la tessera: la conversazione va avanti, e a ogni domanda ti apre le pagine dei libri, per intero."));
+    var a = el("a", null, "");
+    a.href = "tessera.html?da=conversazione"; a.target = DENTRO ? "_top" : "_self";
+    var b = el("button", "quieto", "Continua con la tessera"); b.type = "button";
+    a.appendChild(b);
+    d.appendChild(a);
+    d.appendChild(el("p", "fine-nota", "Oppure domani, gratis: la pagina ti aspetta."));
+    conv.appendChild(d);
+    d.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   faiFoglio.addEventListener("click", function () { mostraFoglio(); });

@@ -265,6 +265,23 @@
   var Q = new URLSearchParams(location.search);
   var $ = function (id) { return document.getElementById(id); };
 
+  // Chi arriva dal «per oggi basta» della conversazione (15/12/2026) deve tornarci dopo il
+  // pagamento: Stripe rimanda qui senza il parametro, quindi il segno resta nel telefono.
+  var CHIAVE_DA = "tessera:da";
+  try {
+    if (Q.get("da") === "conversazione") localStorage.setItem(CHIAVE_DA, "conversazione");
+  } catch (e) {}
+  function tornaAllaConversazione() {
+    var da = ""; try { da = localStorage.getItem(CHIAVE_DA) || ""; } catch (e) {}
+    if (da !== "conversazione") return;
+    ["gia-bibliotecario", "ritiro-bibliotecario"].forEach(function (id) {
+      var b = $(id); if (!b || !b.parentNode || b.parentNode.tagName !== "A") return;
+      b.parentNode.href = "parliamone.html";
+      b.textContent = "Torna alla conversazione";
+    });
+  }
+  tornaAllaConversazione();
+
   function euro(cent) { return (cent / 100).toFixed(2).replace(".", ",") + " €"; }
   function data(sec) {
     try { return new Date(sec * 1000).toLocaleString("it-IT", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
@@ -394,6 +411,8 @@
     $("ritiro-email").textContent = d.email || "l'indirizzo che hai scritto";
     if (d.biblioteca) { $("ritiro-biblio").hidden = false; $("ritiro-bibliotecario").className = "quieto"; }
     salva(d.biglietto);
+    tornaAllaConversazione();
+    try { localStorage.removeItem(CHIAVE_DA); } catch (e) {}
   }
   function ritira(sessione, giri) {
     fetch(SERVIZIO + "/tessera/ritira?s=" + encodeURIComponent(sessione), { cache: "no-store" })
