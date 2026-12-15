@@ -1,5 +1,5 @@
 /* GENERATO da MARKETING/APP/servizio-conversazione/costruisci_catalogo_js.py — non si corregge qui.
-   764 capitoli in 29 libri, dalle schede del 2026-12-15.
+   739 capitoli in 28 libri, dalle schede del 2026-12-15.
    Serve al foglio di fine conversazione in parliamone.html: dice quali capitoli esistono davvero,
    quali libri sono in vendita, e quali segni del corpo hanno una pratica nell'app. */
 window.CATALOGO = {
@@ -549,43 +549,6 @@ window.CATALOGO = {
     "28": "Otto parole",
     "29": "E se poi si arrabbia",
     "30": "Il bite nel cassetto"
-   }
-  },
-  {
-   "chiave": "scale",
-   "titolo": "Sono caduto dalle scale",
-   "vendita": false,
-   "alias": [
-    "sono caduto dalle scale",
-    "caduto dalle scale"
-   ],
-   "config": "",
-   "capitoli": {
-    "0": "Prima di cominciare",
-    "1": "Sono caduto dalle scale",
-    "2": "Il colletto tirato su",
-    "3": "«Beato te»",
-    "4": "Trenta centimetri e quaranta chili",
-    "5": "La parola cancellata",
-    "6": "La mattina dopo",
-    "7": "I cocci",
-    "8": "Chi è questa",
-    "9": "La carta che non passa",
-    "10": "Le tre e venti",
-    "11": "«Se te ne vai»",
-    "12": "Dalla mia parte del letto",
-    "13": "Provo a dirlo ad alta voce",
-    "14": "Le mani",
-    "15": "Anche io ho urlato",
-    "16": "Cosa direbbe mio padre",
-    "17": "In corridoio, in pigiama",
-    "18": "Il numero che non chiamo",
-    "19": "Il quaderno da due euro",
-    "20": "Una persona sola",
-    "21": "Non è un brutto carattere",
-    "22": "Restare, per adesso",
-    "23": "La porta",
-    "24": "Non sono caduto dalle scale"
    }
   },
   {
