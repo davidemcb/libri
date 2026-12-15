@@ -322,7 +322,9 @@
       // La collana intera (14/12/2026, «carica tutto»): gli altri libri non hanno ancora il cartaceo su
       // Amazon, ma ebook e audiolibro si comprano già dal negozio dell'app.
       (NEGOZIO_ACCESO === true ? '<div class="azioni"><a class="btn btn-vuoto" href="#negozio">Tutta la collana: gli altri ebook e audiolibri</a></div>' +
-        '<p class="muted piccolo">Quindici ebook a 5,99 € e quattordici audiolibri a 9,90 €, prima che escano su carta.</p>' : '') + '</section>' +
+        '<p class="muted piccolo">Quindici ebook a 5,99 € e quattordici audiolibri a 9,90 €, prima che escano su carta.</p>' +
+        // «Tutta la biblioteca» (15/12/2026, Davide: «falla a 29,90 €»): trenta giorni per leggere e ascoltare tutto, dentro l'app.
+        '<p class="muted piccolo">Oppure <a href="../tessera.html">tutta la biblioteca per trenta giorni</a>, a 29,90 €: la leggi e la ascolti qui dentro, senza scaricare niente. Chi l\'ha già presa <a href="biblioteca.html">entra da qui</a>.</p>' : '') + '</section>' +
       sezioneCantiere() + piede();
   }
 

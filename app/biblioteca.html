@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La biblioteca — Davide Scuderi</title>
+<meta name="description" content="Tutti i libri di Davide Scuderi da leggere e da ascoltare dentro l'app, per trenta giorni, con il pass «Tutta la biblioteca».">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="icona-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css?v=11">
+<style>
+  /* Solo quello che l'app non ha già. */
+  .indietro{font-family:Archivo,system-ui,sans-serif;font-size:.78rem;color:var(--muted);text-decoration:none}
+  .scaffale{list-style:none;padding:0;margin:0;display:grid;gap:.2rem}
+  .scaffale li{border-bottom:1px solid var(--line)}
+  .scaffale li:last-child{border-bottom:0}
+  .scaffale a{display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;align-items:center;padding:.9rem 0;text-decoration:none;color:inherit}
+  .scaffale a:active{background:var(--raise)}
+  .scaffale img,.scaffale .vuota{width:4.2rem;height:4.2rem;display:block;object-fit:cover;border-radius:2px;box-shadow:0 8px 18px -10px rgba(58,49,40,.45);background:var(--sabbia)}
+  .scaffale .titolo{display:block;font-size:1.3rem;line-height:1.2}
+  .scaffale .riga{display:block;font-family:Archivo,system-ui,sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--muted);margin-top:.25rem}
+  .capitoli{list-style:none;padding:0;margin:0}
+  .capitoli li{display:grid;grid-template-columns:2.2rem 1fr auto;gap:.6rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .capitoli li:last-child{border-bottom:0}
+  .capitoli .n{font-family:Archivo,system-ui,sans-serif;font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+  .capitoli a{text-decoration:none;color:inherit;font-size:1.15rem;line-height:1.3}
+  .capitoli .sotto{display:block;font-size:.95rem;margin-top:.15rem}
+  .capitoli .durata{font-family:Archivo,system-ui,sans-serif;font-size:.7rem;color:var(--muted);white-space:nowrap}
+  .capitoli li.qui a{color:var(--terra)}
+  .lettura{font-size:clamp(1.14rem,3.6vw,1.36rem);line-height:1.6;white-space:pre-line}
+  .lettura .sezione{display:block;font-family:Archivo,system-ui,sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:1.6rem 0 .4rem}
+  .player-audio{width:100%}
+  .solo-audio{background:var(--raise);border-left:3px solid var(--sabbia-line);padding:.9rem 1rem;line-height:1.6}
+  .fine-cap{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+  .fine-cap .btn{flex:1 1 auto}
+  .scadenza{font-family:Archivo,system-ui,sans-serif;font-size:.7rem;letter-spacing:.06em;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="testa">
+  <a class="marchio" href="#">La biblioteca</a>
+  <a class="indietro" href="index.html" style="margin-left:auto">Torna all'app</a>
+</header>
+
+<main id="vista" class="vista" aria-live="polite">
+  <p class="attesa muted">Un attimo.</p>
+</main>
+
+<script>
+/* La sala di lettura e d'ascolto (15/12/2026, Davide: «Sì, falla a 29,90 €»). Con il pass «Tutta la
+   biblioteca» la persona legge e ascolta tutti i libri del negozio qui dentro, per trenta giorni, senza
+   scaricare. Il testo arriva dal worker un capitolo per volta (POST /tessera/leggi), l'audio a pezzi
+   (GET /tessera/ascolta, lo chiede il lettore del telefono). Il biglietto sta nello stesso cassetto della
+   tessera («tessera», in localStorage): è lo stesso telefono. Niente account, niente dati di nessuno:
+   il segnalibro e il punto dell'ascolto restano nel telefono. */
+(function(){
+  "use strict";
+  var SERVIZIO = "https://conversazione.davidescuderi1981.workers.dev";
+  var CHIAVE_TESSERA = "tessera";
+  var BASE_SITO = "../";
+  try { BASE_SITO = new URL("../", location.href).href; } catch (e) { /* un'anteprima senza indirizzo: va bene il relativo */ }
+  var vista = document.getElementById("vista");
+  var S = null;          // lo scaffale dal worker: {nome, scadenza, libri:[…]}
+  var testi = {};        // capitoli già letti in questa visita: "libro:n" → risposta
+  var biglietto = "";
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function leggi(k){ try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function salva(k, v){ try { localStorage.setItem(k, v); } catch (e) { /* niente memoria */ } }
+  function formaBuona(t){ return /^T1\.[a-z-]+\.\d+\.\d+\.[0-9a-f]+\.[0-9a-f]+$/.test(t || ""); }
+  function tipoDi(t){ var p = (t || "").split("."); return p.length === 6 ? p[1] : ""; }
+  function data(sec){ try { return new Date(sec * 1000).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
+  function durata(sec){ if (!sec) return ""; var m = Math.round(sec / 60); return m < 1 ? "meno di un minuto" : m === 1 ? "1 min" : m + " min"; }
+  function libro(k){ for (var i = 0; S && i < S.libri.length; i++) if (S.libri[i].chiave === k) return S.libri[i]; return null; }
+  function copertina(l){ return l.copertina ? '<img src="' + esc(SERVIZIO + "/tessera/copertina?libro=" + encodeURIComponent(l.chiave)) + '" alt="" loading="lazy" width="120" height="120">' : '<span class="vuota" aria-hidden="true"></span>'; }
+  function piede(){
+    return '<section class="sez" style="margin-top:3rem"><p class="muted piccolo" style="text-align:center;line-height:1.9">' +
+      '<em>Il corpo è il primo posto.</em><br>Un capitolo per volta, a schermo: non è un file, non si scarica. Il segnalibro e il punto dell\'ascolto restano in questo telefono, e non partono verso nessuno.<br>' +
+      '<a href="index.html">L\'app</a> · <a href="' + esc(BASE_SITO) + 'tessera.html">La tessera</a> · <a href="' + esc(BASE_SITO) + '" target="_blank" rel="noopener">Il sito</a> · ' +
+      '<a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">Privacy</a></p></section>';
+  }
+
+  /* ---------- senza pass ---------- */
+  function vistaSenza(messaggio){
+    return '<section class="sez"><div class="testata"><p class="lbl">La biblioteca</p><h1>Tutti i libri, qui dentro.</h1>' +
+      '<p class="sotto">Per trenta giorni li leggi per intero e li ascolti dove l\'audiolibro c\'è, senza scaricare niente.</p></div>' +
+      (messaggio ? '<p class="solo-audio">' + esc(messaggio) + '</p>' : '') +
+      '<p>Il pass «Tutta la biblioteca» costa 29,90 €, si paga una volta e scade da solo dopo trenta giorni: non si rinnova senza che tu lo chieda. Dentro c\'è anche la tessera del bibliotecario, con l\'audio e le tecniche.</p>' +
+      '<div class="azioni"><a class="btn btn-pieno" href="' + esc(BASE_SITO) + 'tessera.html">Prendi il pass · 29,90 €</a>' +
+      '<a class="btn btn-vuoto" href="bibliotecario.html">Il bibliotecario, gratis</a></div>' +
+      '<p class="muted piccolo">Se l\'hai già preso e qui non si apre: apri il link dell\'email che ti è arrivata, da questo telefono. Il pass si rimette da solo.</p></section>' + piede();
+  }
+
+  /* ---------- lo scaffale ---------- */
+  function vistaScaffale(){
+    var seg = leggi("biblioteca:segnalibro");
+    var ripresa = "";
+    if (seg) {
+      var p = seg.split(":"), l = libro(p[0]);
+      if (l) ripresa = '<div class="azioni"><a class="btn btn-vuoto" href="#c/' + esc(p[0]) + '/' + esc(p[1]) + '">Riprendi: ' + esc(l.titolo) + ', capitolo ' + esc(p[1]) + '</a></div>';
+    }
+    var h = '<section class="sez"><div class="testata"><p class="lbl">La biblioteca</p><h1>Tutti i libri.</h1>' +
+      '<p class="sotto">Tocca un libro, poi un capitolo. Dove c\'è l\'audio lo ascolti; dove c\'è il testo lo leggi, per intero.</p>' +
+      '<p class="scadenza">Il pass vale fino al ' + esc(data(S.scadenza)) + '. Non si rinnova da solo.</p></div>' + ripresa +
+      '<ul class="scaffale">';
+    S.libri.forEach(function(l){
+      var cosa = [];
+      if (l.testo) cosa.push("testo");
+      if (l.audio) cosa.push("audio");
+      h += '<li><a href="#l/' + esc(l.chiave) + '">' + copertina(l) + '<span><span class="titolo">' + esc(l.titolo) + '</span>' +
+        '<span class="riga">' + l.capitoli.length + ' capitoli · ' + cosa.join(" e ") + '</span></span></a></li>';
+    });
+    return h + '</ul></section>' + piede();
+  }
+
+  /* ---------- i capitoli di un libro ---------- */
+  function vistaLibro(k){
+    var l = libro(k);
+    if (!l) return nonTrovato();
+    var seg = leggi("biblioteca:segnalibro"), qui = seg.indexOf(k + ":") === 0 ? seg.split(":")[1] : "";
+    var h = '<section class="sez"><p class="perche scala"><a href="#">La biblioteca</a> › ' + esc(l.titolo) + '</p>' +
+      '<div class="testata"><p class="lbl">di Davide Scuderi</p><h1>' + esc(l.titolo) + '</h1>' +
+      '<p class="sotto">' + (l.testo && l.audio ? "Da leggere e da ascoltare, capitolo per capitolo." : l.testo ? "Da leggere, capitolo per capitolo. Di questo libro l\'audio non c\'è ancora." : "Da ascoltare, capitolo per capitolo. Il testo di questo libro sta nel libro.") + '</p></div>' +
+      '<ol class="capitoli">';
+    l.capitoli.forEach(function(c){
+      h += '<li' + (String(c.n) === qui ? ' class="qui"' : '') + '><span class="n">' + esc(c.n) + '</span>' +
+        '<a href="#c/' + esc(k) + '/' + esc(c.n) + '">' + esc(c.titolo) + (c.sotto ? '<span class="sotto">' + esc(c.sotto) + '</span>' : '') + '</a>' +
+        '<span class="durata">' + (c.audio ? "♪ " + esc(durata(c.sec)) : (l.audio ? "solo testo" : "")) + '</span></li>';
+    });
+    h += '</ol>';
+    if (l.tracce && l.tracce.length) {
+      h += '<div class="testata" style="margin-top:1.5rem"><p class="lbl">Le altre tracce</p><p class="sotto">Apertura, dedica, prologo, chiusura: quello che nell\'audiolibro sta prima e dopo i capitoli.</p></div><ol class="capitoli">';
+      l.tracce.forEach(function(t){
+        h += '<li><span class="n">♪</span><a href="#t/' + esc(k) + '/' + encodeURIComponent(t.file) + '">' + esc(t.titolo) + '</a><span class="durata">' + esc(durata(t.sec)) + '</span></li>';
+      });
+      h += '</ol>';
+    }
+    return h + '<div class="azioni" style="margin-top:1rem"><a class="btn btn-linea" href="#">Torna alla biblioteca</a></div></section>' + piede();
+  }
+
+  /* ---------- un capitolo: il testo e la voce ---------- */
+  function lettore(src, chiave){
+    return '<audio class="player-audio" controls preload="metadata" src="' + esc(src) + '" data-chiave="' + esc(chiave) + '"></audio>';
+  }
+  function srcAudio(k, n, file){
+    return SERVIZIO + "/tessera/ascolta?libro=" + encodeURIComponent(k) + (file ? "&traccia=" + encodeURIComponent(file) : "&capitolo=" + encodeURIComponent(n)) + "&t=" + encodeURIComponent(biglietto);
+  }
+  function vistaCapitolo(k, n){
+    var l = libro(k);
+    if (!l) return nonTrovato();
+    var i = -1;
+    l.capitoli.forEach(function(c, j){ if (String(c.n) === String(n)) i = j; });
+    if (i < 0) return nonTrovato();
+    var c = l.capitoli[i], prima = l.capitoli[i - 1], dopo = l.capitoli[i + 1];
+    salva("biblioteca:segnalibro", k + ":" + c.n);
+    var h = '<section class="sez"><p class="perche scala"><a href="#">La biblioteca</a> › <a href="#l/' + esc(k) + '">' + esc(l.titolo) + '</a> › capitolo ' + esc(c.n) + '</p>' +
+      '<div class="testata"><p class="lbl">' + esc(l.titolo) + ' · capitolo ' + esc(c.n) + '</p><h1>' + esc(c.titolo) + '</h1>' + (c.sotto ? '<p class="sotto">' + esc(c.sotto) + '</p>' : '') + '</div>';
+    if (c.audio) h += lettore(srcAudio(k, c.n), k + ":" + c.n);
+    if (l.testo) h += '<div class="lettura" id="testo"><span class="muted">Un attimo, prendo la pagina.</span></div>';
+    else h += '<p class="solo-audio">Di questo libro qui c\'è la voce. Il testo sta nel libro' + (k === "pac" ? ', che su Amazon c\'è anche in ebook' : '') + '.</p>';
+    h += '<div class="fine-cap">' + (prima ? '<a class="btn btn-vuoto" href="#c/' + esc(k) + '/' + esc(prima.n) + '">← ' + esc(prima.titolo) + '</a>' : '') +
+      (dopo ? '<a class="btn btn-pieno" href="#c/' + esc(k) + '/' + esc(dopo.n) + '">' + esc(dopo.titolo) + ' →</a>' : '<a class="btn btn-vuoto" href="#l/' + esc(k) + '">Fine del libro: torna all\'indice</a>') + '</div>';
+    h += '<div class="azioni" style="margin-top:1rem"><a class="btn btn-linea" href="#l/' + esc(k) + '">Tutti i capitoli</a></div></section>' + piede();
+    if (l.testo) prendiTesto(k, c.n);
+    return h;
+  }
+  function vistaTraccia(k, file){
+    var l = libro(k);
+    if (!l) return nonTrovato();
+    var t = null;
+    (l.tracce || []).forEach(function(x){ if (x.file === file) t = x; });
+    if (!t) return nonTrovato();
+    return '<section class="sez"><p class="perche scala"><a href="#">La biblioteca</a> › <a href="#l/' + esc(k) + '">' + esc(l.titolo) + '</a></p>' +
+      '<div class="testata"><p class="lbl">' + esc(l.titolo) + '</p><h1>' + esc(t.titolo) + '</h1></div>' + lettore(srcAudio(k, null, file), k + ":" + file) +
+      '<div class="azioni" style="margin-top:1rem"><a class="btn btn-linea" href="#l/' + esc(k) + '">Tutti i capitoli</a></div></section>' + piede();
+  }
+  function mostraTesto(d){
+    var box = $("testo");
+    if (!box) return;
+    box.textContent = "";
+    // Le sezioni dentro il capitolo arrivano come righe «§ Titolo», come nella conversazione.
+    String(d.testo || "").split("\n").forEach(function(riga, i){
+      if (riga.indexOf("§ ") === 0) { var s = document.createElement("span"); s.className = "sezione"; s.textContent = riga.slice(2); box.appendChild(s); return; }
+      if (i) box.appendChild(document.createTextNode("\n"));
+      box.appendChild(document.createTextNode(riga));
+    });
+  }
+  function prendiTesto(k, n){
+    var chiave = k + ":" + n;
+    if (testi[chiave]) { setTimeout(function(){ mostraTesto(testi[chiave]); }, 0); return; }
+    fetch(SERVIZIO + "/tessera/leggi", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tessera: biglietto, libro: k, capitolo: n }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        var box = $("testo");
+        if (!box || box.getAttribute("data-per") && box.getAttribute("data-per") !== chiave) return;
+        if (!x.ok) { box.innerHTML = '<span class="muted">' + esc(x.d.errore || "La pagina non arriva. Riprova fra poco.") + '</span>'; return; }
+        testi[chiave] = x.d;
+        mostraTesto(x.d);
+      })
+      .catch(function(){ var box = $("testo"); if (box) box.innerHTML = '<span class="muted">Non riesco a raggiungere la biblioteca. Riprova fra poco.</span>'; });
+  }
+  function nonTrovato(){
+    return '<section class="sez"><div class="testata"><h1>Qui non c\'è niente.</h1></div><div class="azioni"><a class="btn btn-vuoto" href="#">Torna alla biblioteca</a></div></section>' + piede();
+  }
+
+  /* ---------- il lettore ricorda dove eri, e va avanti da solo ---------- */
+  function agganciaAudio(){
+    var a = vista.querySelector("audio");
+    if (!a) return;
+    var chiave = "biblioteca:pos:" + a.getAttribute("data-chiave");
+    var pos = Number(leggi(chiave) || 0);
+    a.addEventListener("loadedmetadata", function(){ if (pos > 5 && pos < a.duration - 5) a.currentTime = pos; });
+    var ultimo = 0;
+    a.addEventListener("timeupdate", function(){ var t = Math.floor(a.currentTime); if (t !== ultimo && t % 5 === 0) { ultimo = t; salva(chiave, String(t)); } });
+    a.addEventListener("ended", function(){
+      salva(chiave, "0");
+      // Alla fine del capitolo si passa al prossimo con l'audio, e si continua a sentire.
+      var h = (location.hash || "").slice(1).split("/");
+      if (h[0] !== "c") return;
+      var l = libro(h[1]); if (!l) return;
+      var i = -1; l.capitoli.forEach(function(c, j){ if (String(c.n) === h[2]) i = j; });
+      for (var j = i + 1; j < l.capitoli.length; j++) if (l.capitoli[j].audio) { location.hash = "#c/" + h[1] + "/" + l.capitoli[j].n; setTimeout(function(){ var b = vista.querySelector("audio"); if (b) b.play().catch(function(){}); }, 300); return; }
+    });
+  }
+
+  /* ---------- rotte ---------- */
+  function mostra(){
+    if (!S) return;
+    var h = (location.hash || "#").slice(1).split("/");
+    var html;
+    switch (h[0]) {
+      case "l": html = vistaLibro(h[1]); break;
+      case "c": html = vistaCapitolo(h[1], h[2]); break;
+      case "t": html = vistaTraccia(h[1], decodeURIComponent(h[2] || "")); break;
+      case "": html = vistaScaffale(); break;
+      default: html = nonTrovato();
+    }
+    vista.innerHTML = html;
+    var box = $("testo"); if (box) box.setAttribute("data-per", h[1] + ":" + h[2]);
+    agganciaAudio();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", mostra);
+
+  /* ---------- all'apertura: il biglietto, poi lo scaffale ---------- */
+  var Q = new URLSearchParams(location.search);
+  var dalLink = Q.get("t") || "";
+  if (formaBuona(dalLink)) { salva(CHIAVE_TESSERA, dalLink); if (history.replaceState) history.replaceState(null, "", location.pathname + location.hash); }
+  biglietto = leggi(CHIAVE_TESSERA);
+  if (!formaBuona(biglietto)) { vista.innerHTML = vistaSenza(""); return; }
+  if (tipoDi(biglietto) !== "biblioteca") { vista.innerHTML = vistaSenza("La tessera che hai in questo telefono apre i capitoli della tua situazione, dal bibliotecario: la biblioteca intera è un altro pass."); return; }
+  fetch(SERVIZIO + "/tessera/biblioteca", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tessera: biglietto }) })
+    .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+    .then(function(x){
+      if (!x.ok || !x.d.valida) { vista.innerHTML = vistaSenza(x.d.errore || "Il pass non si apre."); return; }
+      S = x.d;
+      mostra();
+    })
+    .catch(function(){ vista.innerHTML = vistaSenza("Non riesco a raggiungere la biblioteca. Riprova fra poco."); });
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La tessera — Il bibliotecario — Davide Scuderi</title>
-<meta name="description" content="I capitoli interi dei libri di Davide Scuderi, dentro il bibliotecario dell'app: il capitolo a 1,90 €, la tessera a 9,90 €. Si contano le domande, mai il tempo.">
+<meta name="description" content="I capitoli interi dei libri di Davide Scuderi, dentro il bibliotecario dell'app: il capitolo a 1,90 €, la tessera a 9,90 €, tutta la biblioteca per trenta giorni a 29,90 €. Si paga una volta, non si rinnova da sola.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +136,8 @@
       <code id="gia-codice"></code>
     </div>
     <div class="bottoni">
-      <a href="app/bibliotecario.html"><button type="button">Vai al bibliotecario</button></a>
+      <a href="app/biblioteca.html" id="gia-biblio" hidden><button type="button">Vai alla biblioteca</button></a>
+      <a href="app/bibliotecario.html"><button type="button" class="quieto" id="gia-bibliotecario">Vai al bibliotecario</button></a>
     </div>
   </section>
 
@@ -152,7 +153,8 @@
       </div>
       <p class="piccola" style="margin-top:1rem">La tessera è salvata in questo telefono e ti è arrivata anche per email, a <span id="ritiro-email"></span>, con un link che la rimette in qualunque telefono. Se non la vedi, guarda nella posta indesiderata.</p>
       <div class="bottoni" style="margin-top:1rem">
-        <a href="app/bibliotecario.html"><button type="button">Vai al bibliotecario</button></a>
+        <a href="app/biblioteca.html" id="ritiro-biblio" hidden><button type="button">Vai alla biblioteca</button></a>
+        <a href="app/bibliotecario.html"><button type="button" id="ritiro-bibliotecario">Vai al bibliotecario</button></a>
       </div>
     </div>
     <p id="ritiro-errore" class="avviso" hidden></p>
@@ -169,6 +171,7 @@
     <p class="quieta">Non c'è nessuno che risponde: né una persona, né un programma che parla. Ci sono i libri di Davide Scuderi, e un bibliotecario che li conosce a memoria. Una domanda è una situazione, e apre fino a tre capitoli.</p>
     <ul>
       <li><strong>Pagine, non tempo.</strong> Si contano le domande: ogni situazione che apri è una domanda, e apre i suoi capitoli. Un capitolo per volta, a schermo: non è un file, non si scarica. Il libro intero, se lo vuoi sul tuo lettore, si compra.</li>
+      <li><strong>Oppure tutta la biblioteca.</strong> Dal 15 dicembre 2026 c'è anche il pass che per trenta giorni apre <strong>tutti i libri</strong>, dentro l'app: li leggi per intero, dalla prima pagina all'ultima, e li ascolti dove l'audiolibro c'è, senza scaricare niente. Dentro c'è anche la tessera con l'audio e le tecniche. Quando i trenta giorni passano, i libri restano nel negozio e il bibliotecario resta gratis.</li>
       <li><strong>Scade da sola.</strong> La data è dentro la tessera: trenta giorni dal pagamento. Quando passa, non si chiude niente: il bibliotecario resta, gratis, e ti dice dov'è la pagina.</li>
       <li><strong>Nessun abbonamento.</strong> Si paga una volta. Non si rinnova, non si disdice, non ti scriviamo per fartela ricomprare.</li>
       <li><strong>Non è un account.</strong> Niente password. La tessera sta nel tuo telefono, e per email ti arriva il link che la rimette in un altro.</li>
@@ -250,11 +253,13 @@
     { tipo: "mese",          nome: "La tessera",  prezzo: 990,  messaggi: 100, finestra: 30, audio: false, tecniche: false },
     { tipo: "mese-audio",    nome: "La tessera, con l'audio dei capitoli",  prezzo: 1490, messaggi: 100, finestra: 30, audio: true,  tecniche: false },
     { tipo: "mese-tecniche", nome: "La tessera, con le dodici tecniche",    prezzo: 1490, messaggi: 100, finestra: 30, audio: false, tecniche: true },
-    { tipo: "mese-tutto",    nome: "La tessera, con l'audio e le tecniche", prezzo: 1990, messaggi: 100, finestra: 30, audio: true,  tecniche: true }
+    { tipo: "mese-tutto",    nome: "La tessera, con l'audio e le tecniche", prezzo: 1990, messaggi: 100, finestra: 30, audio: true,  tecniche: true },
+    { tipo: "biblioteca",    nome: "Tutta la biblioteca", prezzo: 2990, messaggi: 100, finestra: 30, audio: true, tecniche: true, biblioteca: true }
   ];
   var COSA = {
     capitolo: "Una situazione: i suoi capitoli per intero, fino a tre, in testo e letti dalla voce dove l'audiolibro c'è. Trenta giorni per leggerli.",
-    mese: "Cento situazioni in trenta giorni: i capitoli per intero, in testo, di tutti i libri — anche quelli che su Amazon non sono ancora usciti."
+    mese: "Cento situazioni in trenta giorni: i capitoli per intero, in testo, di tutti i libri — anche quelli che su Amazon non sono ancora usciti.",
+    biblioteca: "Tutti i libri, per trenta giorni, dentro l'app: li leggi per intero e li ascolti dove l'audiolibro c'è, senza scaricare. Dentro c'è anche la tessera con l'audio e le tecniche."
   };
 
   var Q = new URLSearchParams(location.search);
@@ -276,6 +281,7 @@
 
   /* Cosa dà una tessera, detto in una riga: per il biglietto a schermo e per «La tua tessera». */
   function cosaDa(d) {
+    if (d.biblioteca) return "Tutti i libri dentro l'app, per trenta giorni: da leggere per intero e da ascoltare dove l'audiolibro c'è, senza scaricare. Più il bibliotecario con cento situazioni, l'audio e le tecniche. Quando la data passa non si chiude niente: i libri restano nel negozio, e il bibliotecario resta gratis.";
     if (d.messaggi === 1) return "Una situazione, con i suoi capitoli per intero — in testo, e letti dalla voce dove l'audiolibro c'è. Quando la data passa, il bibliotecario resta gratis e ti dice dov'è la pagina.";
     return d.messaggi + " situazioni in trenta giorni, con i capitoli per intero, in testo"
       + (d.audio ? ", e letti dalla voce dove l'audiolibro c'è" : "")
@@ -305,7 +311,7 @@
       agg.classList.toggle("spente", spente);
       $("agg-audio").disabled = spente; $("agg-tecniche").disabled = spente;
     }
-    $("totale").innerHTML = v ? "Totale: <strong>" + euro(v.prezzo) + "</strong> · " + (v.messaggi === 1 ? "una domanda" : v.messaggi + " domande") + " · trenta giorni" : "";
+    $("totale").innerHTML = v ? "Totale: <strong>" + euro(v.prezzo) + "</strong> · " + (v.biblioteca ? "tutti i libri, da leggere e da ascoltare" : v.messaggi === 1 ? "una domanda" : v.messaggi + " domande") + " · trenta giorni" : "";
     $("vai").textContent = v ? "Vai al pagamento · " + euro(v.prezzo) : "Vai al pagamento";
   }
   function disegnaListino(lista) {
@@ -386,6 +392,7 @@
     $("ritiro-cosa").textContent = cosaDa(d);
     $("ritiro-codice").textContent = d.biglietto;
     $("ritiro-email").textContent = d.email || "l'indirizzo che hai scritto";
+    if (d.biblioteca) { $("ritiro-biblio").hidden = false; $("ritiro-bibliotecario").className = "quieto"; }
     salva(d.biglietto);
   }
   function ritira(sessione, giri) {
@@ -449,11 +456,13 @@
     $("gia-titolo").textContent = nome(tipo(mia)) + " · fino al " + data(sc);
     $("gia-codice").textContent = mia;
     $("gia-stato").textContent = sc * 1000 > Date.now() ? "Salvata in questo telefono. Se la vuoi anche su un altro, apri il link dell'email da lì." : "È scaduta: il bibliotecario resta gratis e ti dice dov'è la pagina, ma il capitolo intero resta nel libro. Se vuoi, qui sotto ne prendi un'altra.";
+    if (tipo(mia) === "biblioteca" && sc * 1000 > Date.now()) { $("gia-biblio").hidden = false; $("gia-bibliotecario").className = "quieto"; }
     if (sc * 1000 > Date.now()) {
       fetch(SERVIZIO + "/tessera/stato", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tessera: mia }) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d.valida && d.stato === "valida") $("gia-stato").textContent = "Salvata in questo telefono · " + (d.restano === 1 ? "una domanda ancora" : d.restano + " domande ancora") + (d.audio ? ", con l'audio" : "") + (d.tecniche ? ", con le tecniche" : "") + ". Se la vuoi anche su un altro telefono, apri il link dell'email da lì.";
+          if (d.valida && d.biblioteca) $("gia-stato").textContent = "Salvata in questo telefono · apre tutta la biblioteca, da leggere e da ascoltare, e il bibliotecario con " + (d.restano === 1 ? "una domanda ancora" : d.restano + " domande ancora") + ". Se la vuoi anche su un altro telefono, apri il link dell'email da lì.";
+          else if (d.valida && d.stato === "valida") $("gia-stato").textContent = "Salvata in questo telefono · " + (d.restano === 1 ? "una domanda ancora" : d.restano + " domande ancora") + (d.audio ? ", con l'audio" : "") + (d.tecniche ? ", con le tecniche" : "") + ". Se la vuoi anche su un altro telefono, apri il link dell'email da lì.";
           else if (d.stato === "finita") $("gia-stato").textContent = "Ha finito le sue domande. Intanto il bibliotecario resta gratis: ti dice dov'è la pagina, e la pagina resta nel libro.";
           else if (d.stato === "invalida") $("gia-stato").textContent = "Questa tessera non risulta valida. Se l'hai comprata, riaprila dal link dell'email, o chiedila qui sotto.";
         }).catch(function () {});
