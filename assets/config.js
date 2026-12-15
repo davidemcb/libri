@@ -79,7 +79,8 @@ window.SITO = {
     tocchiAudio: "https://davidemcb.github.io/libri/app/#negozio?libro=tocchi_audio",
     "lui-cambieraEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=lui-cambiera",     // Lui cambierà
     "lui-cambieraAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=lui-cambiera_audio",
-    "crisi-di-mezzetaAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=crisi-di-mezzeta_audio" // Crisi di mezz'età: solo l'audiolibro (la copertina dell'ebook la sceglie Davide)
+    "crisi-di-mezzetaEbook": "https://davidemcb.github.io/libri/app/#negozio?libro=crisi-di-mezzeta", // Crisi di mezz'età (ebook dal 15/12/2026, copertina B scelta da Davide)
+    "crisi-di-mezzetaAudio": "https://davidemcb.github.io/libri/app/#negozio?libro=crisi-di-mezzeta_audio"
   },
 
   /* ---------- 1c. GUMROAD (storico) -----------------------------

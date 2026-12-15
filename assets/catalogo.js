@@ -707,12 +707,12 @@ window.CATALOGO = {
   {
    "chiave": "crisi-di-mezzeta",
    "titolo": "Crisi di mezz'età",
-   "vendita": false,
+   "vendita": "sito",
    "alias": [
     "crisi di mezz'eta",
     "crisi di mezzeta"
    ],
-   "config": "",
+   "config": "crisi-di-mezzeta",
    "capitoli": {
     "1": "Il cassetto in fondo",
     "2": "La fototessera",
