@@ -355,6 +355,8 @@
       '<button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button></div>' +
       '</div></div>';
   }
+  // La pagina del regalo sul sito, col libro giusto (18/12/2026: da L'Alce portava a Da uomo a uomo).
+  function urlRegala(k, L){ return BASE_SITO + "regala.html?libro=" + encodeURIComponent(k) + "&titolo=" + encodeURIComponent(L.titolo) + "#" + encodeURIComponent(k); }
   function presentazione(k){ return (dati && dati.presentazioni && dati.presentazioni[k]) || null; }
   // La pagina del libro: riassunto, temi, perché leggerlo, per chi, una riga dal libro, e i bottoni.
   function vistaLibro(k){
@@ -366,7 +368,7 @@
       '<div class="libro-pagina">' + immagineCover(L, "libro-cover") +
       '<div>' + bottoniLibro(L, false) +
       '<p class="muted piccolo">' + (L.ebookDalSito ? 'L\'ebook arriva subito, in PDF ed EPUB' + (L.audiolibro ? '; l\'audiolibro in MP3 e M4B' : '') + '. Si paga in italiano, qui dentro.' : 'Su Amazon, per Kindle e su carta.') + '</p>' +
-      '<div class="azioni-mini"><a class="btn btn-linea" href="' + BASE_SITO + 'regala.html">Regalalo</a>' +
+      '<div class="azioni-mini"><a class="btn btn-linea" href="' + urlRegala(k, L) + '">Regalalo</a>' +
       '<button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Mandalo a qualcuno</button></div></div></div></section>';
     if (P) {
       h += '<section class="sez prosa"><p class="lbl">Di cosa parla</p>' + par(P.parla) + '</section>' +
@@ -381,8 +383,8 @@
     // acquistarlo o regalarlo a qualcuno o inviarlo»): per sé, in regalo, o mandato a chi serve.
     h += '<section class="sez"><div class="testata"><p class="lbl">E adesso</p><h2>Per te, da regalare, o da mandare a qualcuno.</h2></div>' +
       '<div class="carta"><p class="lbl">Per te</p>' + bottoniLibro(L, false) + '</div>' +
-      '<div class="carta"><p class="lbl">Da regalare</p><p class="muted piccolo">A chi non sai come dirlo: l\'ebook o il cartaceo, con due righe sulla prima pagina.</p>' +
-      '<div class="azioni"><a class="btn btn-vuoto" href="' + BASE_SITO + 'regala.html">Regalalo: a chi, e cosa scrivere</a></div></div>' +
+      '<div class="carta"><p class="lbl">Da regalare</p><p class="muted piccolo">' + (L.cartaceo ? 'A chi non sai come dirlo: il cartaceo, con due righe sulla prima pagina, o l\'ebook.' : 'A chi non sai come dirlo: paghi tu, e alla sua email arrivano subito l\'ebook e la ricevuta.') + '</p>' +
+      '<div class="azioni">' + (L.cartaceo ? '<a class="btn btn-vuoto" href="' + urlRegala(k, L) + '">Regalalo: a chi, e cosa scrivere</a>' : '<a class="btn btn-vuoto" href="#negozio?libro=' + esc(k) + '&regalo">Regala l\'ebook' + (L.prezzoEbook ? ', ' + L.prezzoEbook : '') + '</a><a class="btn btn-linea" href="' + urlRegala(k, L) + '">Come si regala</a>') + '</div></div>' +
       '<div class="carta"><p class="lbl">Da mandare</p><p class="muted piccolo">Il titolo, due righe e il link, su WhatsApp o dove vuoi. Qui non resta niente.</p>' +
       '<div class="azioni"><button class="btn btn-pieno" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Mandalo a qualcuno</button></div></div></section>';
     return h + piede();
@@ -475,7 +477,7 @@
       // Negozio spento, o worker che non risponde: si manda a Gumroad invece di dare un errore.
       return leggiStatoNegozio().then(function(d){
         if (!d.acceso) return vistaNegozioChiuso(preselezionato, avviso);
-        return vistaNegozioScelta(d.prodotti || [], avviso, preselezionato);
+        return vistaNegozioScelta(d.prodotti || [], avviso, preselezionato, qs.has("regalo"));
       });
     }, "Un attimo, apriamo il negozio…");
   }
@@ -485,7 +487,7 @@
     return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Negozio</h1></div><p class="attesa muted">' + esc(testoAttesa) + '</p></section>';
   }
 
-  function vistaNegozioScelta(prodotti, avviso, preselezionato){
+  function vistaNegozioScelta(prodotti, avviso, preselezionato, regalo){
     var disponibili = prodotti.filter(function(p){ return p.pronto !== false; });
     var inArrivo = prodotti.filter(function(p){ return p.pronto === false; });
     function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
@@ -518,8 +520,10 @@
       if (perChiave.pratiche_tutte && base !== "pratiche_tutte") { presi.pratiche_tutte = true; proposte.push(riga(perChiave.pratiche_tutte, scelti.indexOf("pratiche_tutte") >= 0, "Le pratiche di un minuto, tutte")); }
       var altri = disponibili.filter(function(p){ return !presi[p.chiave] && scelti.indexOf(p.chiave) < 0; });
       var altriScelti = disponibili.filter(function(p){ return !presi[p.chiave] && scelti.indexOf(p.chiave) >= 0; });
-      titolo = /_audio$/.test(scelti[0]) ? "Il tuo audiolibro" : "Il tuo libro";
-      sotto = "Paghi in italiano, arriva via email, e resta sempre tuo in «I miei libri».";
+      titolo = regalo ? "Un regalo" : (/_audio$/.test(scelti[0]) ? "Il tuo audiolibro" : "Il tuo libro");
+      // In regalo (18/12/2026): si paga qui, e l'email è quella di chi lo riceve. Il worker non fa
+      // differenza: consegna all'indirizzo che gli arriva, e la ricevuta di Stripe va a chi paga.
+      sotto = regalo ? "Paghi tu, e alla sua email arrivano subito il libro, in PDF ed EPUB, e la ricevuta. Se vuoi dirglielo, glielo dici tu." : "Paghi in italiano, arriva via email, e resta sempre tuo in «I miei libri».";
       righe = '<p class="lbl">Nel carrello</p><div class="prosa">' + carrello.join("") + altriScelti.map(function(p){ return riga(p, true, ""); }).join("") + '</div>' +
         (proposte.length ? '<p class="lbl" style="margin-top:1.4rem">Prima di pagare, se vuoi</p><div class="prosa">' + proposte.join("") + '</div>' : '') +
         (altri.length ? '<details class="altri-libri"><summary class="muted piccolo">Gli altri libri (' + altri.length + ')</summary><div class="prosa">' + altri.map(function(p){ return riga(p, false, ""); }).join("") + '</div></details>' : '');
@@ -532,7 +536,7 @@
       (avviso || "") +
       '<form id="modulo-negozio" class="sez">' +
       righe + rigaInArrivo +
-      '<div class="modulo-email"><input type="email" name="email" placeholder="La tua email, dove arriva il libro" required>' +
+      '<div class="modulo-email"><input type="email" name="email" placeholder="' + (regalo ? "L\'email di chi lo riceve" : "La tua email, dove arriva il libro") + '" required>' +
       '<label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">l\'informativa privacy</a>: l\'email serve a consegnare il libro.</span></label>' +
       '<label class="consenso"><input type="checkbox" name="subito" required><span>Voglio il libro subito, e so che così rinuncio al diritto di recesso di 14 giorni (l\'articolo 59 del Codice del Consumo: vale per ogni contenuto digitale che parte prima).</span></label>' +
       '<div class="azioni"><button class="btn btn-pieno" type="submit">Vai al pagamento</button></div>' +

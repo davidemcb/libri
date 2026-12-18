@@ -79,9 +79,14 @@
   <section class="a-surface">
     <div class="wrap">
       <div class="dono">
+        <!-- Il libro arrivato dal link (18/12/2026, Davide: «ero sull'Alce, ho cliccato regala e mi ha portato
+             su Da uomo a uomo»): regala.html?libro=<chiave>&titolo=<titolo>. Per i tre qui sotto scorre alla
+             loro scheda; per gli altri della collana, che il cartaceo non ce l'hanno ancora, mostra come si
+             regala l'ebook: nel negozio dell'app si mette l'email di chi lo riceve. Lo riempie lo script in fondo. -->
+        <div class="libro" id="dal-link" hidden></div>
 
         <!-- ── Da uomo a uomo ── -->
-        <div class="libro">
+        <div class="libro" id="duau">
           <img src="img/duau.jpg" alt="Copertina di Da uomo a uomo" width="600" height="960" loading="lazy">
           <h3>Da uomo a uomo</h3>
           <p class="a-chi">A tuo marito, a tuo padre, a tuo fratello, a un amico.</p>
@@ -112,7 +117,7 @@
         </div>
 
         <!-- ── Senza veli ── -->
-        <div class="libro">
+        <div class="libro" id="sv">
           <img src="img/senzaveli.jpg" alt="Copertina di Senza veli" width="600" height="960" loading="lazy">
           <h3>Senza veli</h3>
           <p class="a-chi">A tua sorella, a tua madre, a tua figlia, a un'amica.</p>
@@ -143,7 +148,7 @@
         </div>
 
         <!-- ── Prenditi a carezze ── -->
-        <div class="libro">
+        <div class="libro" id="pac">
           <img src="img/prenditi.jpg" alt="Copertina di Prenditi a carezze" width="600" height="960" loading="lazy">
           <h3>Prenditi a carezze</h3>
           <p class="a-chi">A chi non si ferma mai. A chi dice «non ho tempo».</p>
@@ -261,6 +266,28 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/sito.js"></script>
+<script>
+/* Il libro arrivato dal link: ?libro=<chiave>&titolo=<titolo> (dall'app e dalle pagine dei libri). */
+(function () {
+  var q = new URLSearchParams(location.search), k = q.get("libro"), titolo = q.get("titolo") || "";
+  if (!k) return;
+  if (document.getElementById(k)) { document.getElementById(k).scrollIntoView(); return; }
+  var C = window.SITO || {}, N = C.negozio || {};
+  if (!N[k + "Ebook"] || !/^[\w-]+$/.test(k)) return;
+  var el = document.getElementById("dal-link"), e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var app = "app/#negozio?libro=" + encodeURIComponent(k) + "&regalo";
+  el.innerHTML = '<img src="img/copertine/' + e(k) + '.jpg" alt="Copertina di ' + e(titolo) + '" width="600" height="960" loading="eager">' +
+    '<h3>' + e(titolo || "Questo libro") + '</h3>' +
+    '<p class="muted">Il cartaceo di questo libro arriva su Amazon, un libro alla volta. Intanto si regala l\'ebook: si paga qui, e nel negozio metti <strong>l\'email di chi lo riceve</strong>. Alla sua email arrivano subito il libro, in PDF ed EPUB, e la ricevuta del pagamento.</p>' +
+    '<p class="lbl" style="margin-top:1.4rem">Le due righe, se vuoi dirglielo tu</p>' +
+    '<p class="muted">Un messaggio basta: «Ti ho mandato un libro. Non devi leggerlo adesso, e non devi dirmi niente.»</p>' +
+    '<p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-pieno" href="' + app + '">Regala l\'ebook, 5,99 €</a>' +
+    '<a class="btn btn-vuoto" href="avvisami.html?titolo=' + encodeURIComponent(titolo) + '">Avvisami quando esce il cartaceo</a></p>' +
+    '<p class="muted" style="font-size:.9rem;margin-top:.8rem">Per te, invece: <a href="' + e(N[k + "Ebook"]) + '">l\'ebook a 5,99 €</a>, subito.</p>';
+  el.hidden = false;
+  el.scrollIntoView();
+})();
+</script>
 <script>
 /* L'ebook «per te»: un link di testo, non il bottone (data-link lo trasformerebbe): negozio dell'app, poi Amazon. */
 (function () {
