@@ -383,8 +383,8 @@
     // acquistarlo o regalarlo a qualcuno o inviarlo»): per sé, in regalo, o mandato a chi serve.
     h += '<section class="sez"><div class="testata"><p class="lbl">E adesso</p><h2>Per te, da regalare, o da mandare a qualcuno.</h2></div>' +
       '<div class="carta"><p class="lbl">Per te</p>' + bottoniLibro(L, false) + '</div>' +
-      '<div class="carta"><p class="lbl">Da regalare</p><p class="muted piccolo">' + (L.cartaceo ? 'A chi non sai come dirlo: il cartaceo, con due righe sulla prima pagina, o l\'ebook.' : 'A chi non sai come dirlo: paghi tu, e alla sua email arrivano subito l\'ebook e la ricevuta.') + '</p>' +
-      '<div class="azioni">' + (L.cartaceo ? '<a class="btn btn-vuoto" href="' + urlRegala(k, L) + '">Regalalo: a chi, e cosa scrivere</a>' : '<a class="btn btn-vuoto" href="#negozio?libro=' + esc(k) + '&regalo">Regala l\'ebook' + (L.prezzoEbook ? ', ' + L.prezzoEbook : '') + '</a><a class="btn btn-linea" href="' + urlRegala(k, L) + '">Come si regala</a>') + '</div></div>' +
+      '<div class="carta"><p class="lbl">Da regalare</p><p class="muted piccolo">' + (L.cartaceo ? 'A chi non sai come dirlo: il cartaceo, con due righe sulla prima pagina; oppure l\'ebook, con un biglietto che mandi tu, senza bisogno della sua email.' : 'A chi non sai come dirlo: paghi tu e ti arriva un biglietto, un link da mandare su WhatsApp o dove vuoi. Non serve la sua email.') + '</p>' +
+      '<div class="azioni">' + ('<a class="btn btn-vuoto" href="#negozio?libro=' + esc(k) + '&regalo">Regala l\'ebook' + (L.prezzoEbook ? ', ' + L.prezzoEbook : '') + '</a>' + (L.audiolibro && /^#negozio/.test(L.audiolibro) ? '<a class="btn btn-vuoto" href="#negozio?libro=' + esc(k) + '_audio&regalo">Regala l\'audiolibro</a>' : '') + '<a class="btn btn-linea" href="' + urlRegala(k, L) + '">' + (L.cartaceo ? 'Il cartaceo, e cosa scrivere' : 'Come si regala') + '</a>') + '</div></div>' +
       '<div class="carta"><p class="lbl">Da mandare</p><p class="muted piccolo">Il titolo, due righe e il link, su WhatsApp o dove vuoi. Qui non resta niente.</p>' +
       '<div class="azioni"><button class="btn btn-pieno" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Mandalo a qualcuno</button></div></div></section>';
     return h + piede();
@@ -483,14 +483,16 @@
   }
 
   function vistaNegozioAttesa(promessa, testoAttesa){
-    promessa().then(function(html){ if ((location.hash || "").indexOf("#negozio") === 0) { vista.innerHTML = html; window.scrollTo(0,0); } });
+    // Si mette il risultato solo se la persona è ancora sulla stessa pagina (negozio, regalo, …):
+    // se nel frattempo ha cambiato scheda, non le si scrive sopra (18/12/2026: prima guardava solo #negozio).
+    var paginaDiPartenza = location.hash || "";
+    promessa().then(function(html){ if ((location.hash || "") === paginaDiPartenza) { vista.innerHTML = html; window.scrollTo(0,0); } });
     return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Negozio</h1></div><p class="attesa muted">' + esc(testoAttesa) + '</p></section>';
   }
 
   function vistaNegozioScelta(prodotti, avviso, preselezionato, regalo){
     var disponibili = prodotti.filter(function(p){ return p.pronto !== false; });
     var inArrivo = prodotti.filter(function(p){ return p.pronto === false; });
-    function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
     // Una riga del negozio: copertina del libro, spunta, titolo e prezzo. `nota` è la riga piccola
     // sopra («Aggiungi anche…», «Va spesso insieme a…»).
     function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
@@ -523,7 +525,7 @@
       titolo = regalo ? "Un regalo" : (/_audio$/.test(scelti[0]) ? "Il tuo audiolibro" : "Il tuo libro");
       // In regalo (18/12/2026): si paga qui, e l'email è quella di chi lo riceve. Il worker non fa
       // differenza: consegna all'indirizzo che gli arriva, e la ricevuta di Stripe va a chi paga.
-      sotto = regalo ? "Paghi tu, e alla sua email arrivano subito il libro, in PDF ed EPUB, e la ricevuta. Se vuoi dirglielo, glielo dici tu." : "Paghi in italiano, arriva via email, e resta sempre tuo in «I miei libri».";
+      sotto = regalo ? "Paghi tu, e ti arriva un biglietto: un link da mandare a chi vuoi, su WhatsApp o dove preferisci. Chi lo apre scarica il libro subito, senza lasciare niente. Non serve la sua email." : "Paghi in italiano, arriva via email, e resta sempre tuo in «I miei libri».";
       righe = '<p class="lbl">Nel carrello</p><div class="prosa">' + carrello.join("") + altriScelti.map(function(p){ return riga(p, true, ""); }).join("") + '</div>' +
         (proposte.length ? '<p class="lbl" style="margin-top:1.4rem">Prima di pagare, se vuoi</p><div class="prosa">' + proposte.join("") + '</div>' : '') +
         (altri.length ? '<details class="altri-libri"><summary class="muted piccolo">Gli altri libri (' + altri.length + ')</summary><div class="prosa">' + altri.map(function(p){ return riga(p, false, ""); }).join("") + '</div></details>' : '');
@@ -536,7 +538,8 @@
       (avviso || "") +
       '<form id="modulo-negozio" class="sez">' +
       righe + rigaInArrivo +
-      '<div class="modulo-email"><input type="email" name="email" placeholder="' + (regalo ? "L\'email di chi lo riceve" : "La tua email, dove arriva il libro") + '" required>' +
+      '<div class="modulo-email">' + (regalo ? '<input type="text" name="da" maxlength="40" placeholder="Da parte di… (facoltativo: il tuo nome, se vuoi che lo sappia)" autocomplete="off">' : '') +
+      '<input type="email" name="email" placeholder="' + (regalo ? "La tua email: qui arriva il biglietto da mandare" : "La tua email, dove arriva il libro") + '" required>' +
       '<label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">l\'informativa privacy</a>: l\'email serve a consegnare il libro.</span></label>' +
       '<label class="consenso"><input type="checkbox" name="subito" required><span>Voglio il libro subito, e so che così rinuncio al diritto di recesso di 14 giorni (l\'articolo 59 del Codice del Consumo: vale per ogni contenuto digitale che parte prima).</span></label>' +
       '<div class="azioni"><button class="btn btn-pieno" type="submit">Vai al pagamento</button></div>' +
@@ -558,6 +561,7 @@
     ev.preventDefault();
     var prodotti = Array.prototype.map.call(f.querySelectorAll('input[name="prodotto"]:checked'), function(i){ return i.value; });
     var email = f.querySelector('input[name="email"]').value.trim();
+    var campoDa = f.querySelector('input[name="da"]'), regalo = !!campoDa, da = campoDa ? campoDa.value.trim() : "";
     var subito = f.querySelector('input[name="subito"]').checked;
     var informativa = f.querySelector('input[name="informativa"]').checked;   // presa visione (studio legale, 01/11/2026)
     var erroreEl = f.querySelector("#negozio-errore");
@@ -570,7 +574,7 @@
     var rif = (function(){ try { return localStorage.getItem("negozio-rif") || ""; } catch (e) { return ""; } })();
     fetch(SERVIZIO + "/negozio/compra", {
       method: "POST", headers: {"content-type":"application/json"},
-      body: JSON.stringify({prodotti: prodotti, email: email, subito: subito, informativa: informativa, rif: rif}),
+      body: JSON.stringify({prodotti: prodotti, email: email, subito: subito, informativa: informativa, rif: rif, regalo: regalo, da: da}),
     }).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
       .then(function(res){
         if (!res.ok || !res.d.url) throw new Error((res.d && res.d.errore) || "Errore");
@@ -619,12 +623,100 @@
         if (!d.pronta) return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Un momento ancora</h1></div>' +
           '<p class="sotto">Il pagamento non risulta ancora concluso. Se hai appena pagato, aspetta qualche secondo e <a href="' + esc(location.hash) + '" onclick="location.reload();return false">riprova</a>.</p></section>' + piede();
         var titoli = d.prodotti.map(function(k){ return NEGOZIO_TITOLI[k] || k; });
+        if (d.regalo && d.biglietto) return vistaRegaloPronto(d.biglietto, titoli, d.da || "");
         return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Fatto</h1></div>' +
           '<p class="sotto">' + (titoli.length > 1 ? "I tuoi libri (" + esc(titoli.join(", ")) + ") sono" : "«" + esc(titoli[0]) + "» è") + ' in arrivo via email. Controlla anche la posta indesiderata.</p>' +
           '<p class="muted piccolo">L\'email porta anche il link a «I miei libri»: da lì li ritrovi quando vuoi, senza password.</p>' +
           '<div class="azioni"><a class="btn btn-vuoto" href="#negozio">Torna al negozio</a></div></section>' + piede();
       });
   }
+
+  /* ---------- il regalo (18/12/2026): chi paga riceve un biglietto e lo manda; chi lo apre scarica ---------- */
+  function testoRegalo(titoli, biglietto, da){
+    var link = BASE_SITO + "app/#regalo?b=" + encodeURIComponent(biglietto);
+    return "Ti ho mandato un libro: «" + titoli.join("», «") + "». Non devi leggerlo adesso, e non devi dirmi niente.\nLo apri qui: " + link + (da ? "\n— " + da : "");
+  }
+  function vistaRegaloPronto(biglietto, titoli, da){
+    var testo = testoRegalo(titoli, biglietto, da);
+    var link = BASE_SITO + "app/#regalo?b=" + encodeURIComponent(biglietto);
+    return '<section class="sez"><div class="testata"><p class="lbl">Il regalo</p><h1>Il tuo regalo è pronto</h1>' +
+      '<p class="sotto">Questo è il biglietto: un link. Lo mandi tu, a chi vuoi, su WhatsApp o dove preferisci. Chi lo apre trova «' + esc(titoli.join(", ")) + '» e lo scarica subito, senza lasciare niente. Vale sei mesi.</p></div>' +
+      '<div class="carta"><p class="lbl">Il messaggio, già scritto</p><p id="testo-regalo" style="white-space:pre-line;line-height:1.6">' + esc(testo) + '</p>' +
+      '<div class="azioni"><button class="btn btn-pieno" type="button" data-manda-regalo="' + esc(biglietto) + '" data-titoli="' + esc(titoli.join("|")) + '" data-da="' + esc(da) + '">Mandalo</button>' +
+      '<a class="btn btn-vuoto" href="https://wa.me/?text=' + encodeURIComponent(testo) + '" target="_blank" rel="noopener">Su WhatsApp</a>' +
+      '<button class="btn btn-linea" type="button" data-copia-testo="' + esc(testo) + '">Copia il testo</button></div></div>' +
+      '<div class="carta"><p class="lbl">Solo il link</p><p class="muted piccolo" style="word-break:break-all">' + esc(link) + '</p>' +
+      '<div class="azioni"><button class="btn btn-linea" type="button" data-copia-testo="' + esc(link) + '">Copia il link</button></div></div>' +
+      '<p class="muted piccolo">Lo stesso biglietto è nella tua email, con la ricevuta: puoi mandarlo anche da lì, quando vuoi. Si tiene una volta sola.</p>' +
+      '<div class="azioni"><a class="btn btn-vuoto" href="#libri">Torna ai libri</a></div></section>' + piede();
+  }
+  function vistaRegaloDaBiglietto(query){
+    var qs = new URLSearchParams(query || ""), b = qs.get("b") || "";
+    if (!b) return nonTrovato();
+    return vistaNegozioAttesa(function(){
+      return fetch(SERVIZIO + "/negozio/regalo?b=" + encodeURIComponent(b)).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+        .then(function(res){
+          if (!res.ok) return '<section class="sez"><div class="testata"><p class="lbl">Il regalo</p><h1>Questo biglietto non vale più</h1></div><p class="sotto">' + esc((res.d && res.d.errore) || "") + '</p></section>' + piede();
+          return vistaRegaloPronto(b, (res.d.prodotti || []).map(function(p){ return p.titolo; }), res.d.da || "");
+        });
+    }, "Un attimo…");
+  }
+  function vistaRegalo(query){
+    var qs = new URLSearchParams(query || ""), b = qs.get("b") || "";
+    if (!b) return nonTrovato();
+    return vistaNegozioAttesa(function(){
+      return fetch(SERVIZIO + "/negozio/regalo?b=" + encodeURIComponent(b))
+        .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+        .then(function(res){
+          if (!res.ok) return '<section class="sez"><div class="testata"><p class="lbl">Il regalo</p><h1>Questo biglietto non vale più</h1></div>' +
+            '<p class="sotto">' + esc((res.d && res.d.errore) || "È scaduto, o il link è arrivato storto.") + ' Chiedi a chi te l\'ha mandato di rimandartelo, oppure <a href="#aiuto">scrivici</a>.</p></section>' + piede();
+          var lista = res.d.prodotti || [], da = res.d.da || "";
+          var righe = lista.map(function(p){
+            var Lc = LIBRI[String(p.chiave).replace(/_audio$/, "")] || {};
+            var base = SERVIZIO + '/negozio/regalo/scarica?b=' + encodeURIComponent(b) + '&prodotto=' + esc(p.chiave) + '&formato=';
+            var bottoni = p.tipo === "audio"
+              ? '<a class="btn btn-pieno" href="' + base + 'm4b">Scarica l\'audiolibro</a>'
+              : '<a class="btn btn-pieno" href="' + base + 'pdf">Scarica il PDF</a><a class="btn btn-vuoto" href="' + base + 'epub">Scarica l\'EPUB</a>';
+            return '<div class="libro' + (Lc.cover ? '' : ' senza-cover') + '">' + immagineCover(Lc, "") + '<div><h3>' + esc(p.titolo) + '</h3>' +
+              (Lc.sotto ? '<p class="muted piccolo">' + esc(Lc.sotto) + '</p>' : '') + '<div class="azioni">' + bottoni + '</div>' +
+              (Lc.pagina ? '<p class="piccolo"><a href="#libro/' + esc(String(p.chiave).replace(/_audio$/, "")) + '">Di cosa parla</a></p>' : '') + '</div></div>';
+          }).join("");
+          return '<section class="sez"><div class="testata"><p class="lbl">Un regalo</p><h1>' + (da ? esc(da) + ' ti ha regalato un libro' : 'Qualcuno ti ha regalato un libro') + '</h1>' +
+            '<p class="sotto">Non devi fare niente: scaricalo e basta. Il PDF ha le pagine del libro di carta, l\'EPUB si adatta allo schermo; l\'audiolibro è un file con i capitoli. Qui non resta niente di tuo.</p></div>' +
+            '<div class="prosa">' + righe + '</div>' +
+            '<div class="carta"><p class="lbl">Se vuoi averlo anche in «I miei libri»</p><p class="muted piccolo">Facoltativo. Con la tua email lo ritrovi quando vuoi, anche da un altro telefono. Si tiene una volta sola.</p>' +
+            (res.d.tenuto ? '<p class="piccolo">Questo regalo è già stato tenuto. Puoi scaricare i file da qui finché il biglietto vale.</p>' :
+            '<form id="modulo-tieni-regalo" class="modulo-email" data-biglietto="' + esc(b) + '"><input type="email" name="email" placeholder="La tua email" required>' +
+            '<label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">l\'informativa privacy</a>: l\'email serve a ritrovare il libro.</span></label>' +
+            '<div class="azioni"><button class="btn btn-vuoto" type="submit">Tienilo con la mia email</button></div><p class="piccolo muted" id="tieni-esito"></p></form>') + '</div>' +
+            '<p class="muted piccolo">Gli altri libri di Davide Scuderi stanno in <a href="#libri">I libri</a>.</p></section>' + piede();
+        });
+    }, "Un attimo, apriamo il regalo…");
+  }
+
+  vista.addEventListener("click", function(ev){
+    var m = ev.target.closest("[data-manda-regalo]"), c = ev.target.closest("[data-copia-testo]");
+    if (m) {
+      var testo = testoRegalo(m.getAttribute("data-titoli").split("|"), m.getAttribute("data-manda-regalo"), m.getAttribute("data-da") || "");
+      if (navigator.share) { navigator.share({text: testo}).catch(function(){}); }
+      else { copia(testo); m.textContent = "Copiato: incollalo dove vuoi"; }
+    }
+    if (c) { copia(c.getAttribute("data-copia-testo")); var prima = c.textContent; c.textContent = "Copiato"; setTimeout(function(){ c.textContent = prima; }, 1500); }
+  });
+  function copia(testo){ try { navigator.clipboard.writeText(testo); } catch (e) { var t = document.createElement("textarea"); t.value = testo; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e2) {} document.body.removeChild(t); } }
+
+  vista.addEventListener("submit", function(ev){
+    var f = ev.target.closest("#modulo-tieni-regalo");
+    if (!f) return;
+    ev.preventDefault();
+    var esito = f.querySelector("#tieni-esito"), email = f.querySelector('input[name="email"]').value.trim(), informativa = f.querySelector('input[name="informativa"]').checked;
+    if (!informativa) { esito.textContent = "Prima la spunta dell'informativa privacy."; return; }
+    var bottone = f.querySelector("button"); bottone.disabled = true; esito.textContent = "Un attimo…";
+    fetch(SERVIZIO + "/negozio/regalo/tieni", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({b: f.getAttribute("data-biglietto"), email: email, informativa: true})})
+      .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+      .then(function(res){ esito.textContent = (res.d && (res.d.messaggio || res.d.errore)) || (res.ok ? "Fatto." : "Qualcosa non ha funzionato."); if (!res.ok) bottone.disabled = false; })
+      .catch(function(){ esito.textContent = "Qualcosa non ha funzionato. Riprova fra poco."; bottone.disabled = false; });
+  });
 
   function apriMieiLibri(link){
     return fetch(SERVIZIO + "/negozio/apri?t=" + encodeURIComponent(link))
@@ -1143,6 +1235,7 @@
       case "email": html = vistaEmail(); break;
       case "installa": html = vistaInstalla(); break;
       case "aiuto": html = vistaAiuto((h[1] || "").split("?")[0]); break;
+      case "regalo": html = (h[1] || "").split("?")[0] === "pronto" ? vistaRegaloDaBiglietto(((h[1] || "").split("?")[1] || "")) : vistaRegalo(((h[0] || "").split("?")[1] || "")); break;
       default: html = nonTrovato();
     }
     vista.innerHTML = html;

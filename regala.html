@@ -83,7 +83,7 @@
         <!-- Il libro arrivato dal link (18/12/2026, Davide: «ero sull'Alce, ho cliccato regala e mi ha portato
              su Da uomo a uomo»): regala.html?libro=<chiave>&titolo=<titolo>. Per i tre qui sotto scorre alla
              loro scheda; per gli altri della collana, che il cartaceo non ce l'hanno ancora, mostra come si
-             regala l'ebook: nel negozio dell'app si mette l'email di chi lo riceve. Lo riempie lo script in fondo. -->
+             regala l'ebook: paghi e ti arriva un biglietto da mandare, senza l'email di chi riceve. Lo riempie lo script in fondo. -->
         <div class="libro" id="dal-link" hidden></div>
 
         <!-- ── Da uomo a uomo ── -->
@@ -110,6 +110,7 @@
           <p class="prezzo-riga" style="margin-top:1.4rem">Cartaceo 19,90 € su Amazon · 352 pagine</p>
           <p style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
             <a class="btn btn-pieno" data-link="duauCartaceo" data-attesa="In arrivo">Regala il cartaceo</a>
+            <a class="btn btn-vuoto" href="app/#negozio?libro=duau&amp;regalo">Regala l'ebook, con un biglietto</a>
             <a class="btn btn-vuoto" href="capitoli/da-uomo-a-uomo-capitolo-solitudine.pdf" target="_blank" rel="noopener">Mandagli un capitolo, gratis</a>
           </p>
           <p class="muted" style="font-size:.9rem;margin-top:.8rem">Per te, invece: <a data-ebook="duauEbook" href="index.html#libri">l'ebook a 5,99 €</a>, subito.</p>
@@ -141,6 +142,7 @@
           <p class="prezzo-riga" style="margin-top:1.4rem">Cartaceo 19,90 € su Amazon · 376 pagine</p>
           <p style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap">
             <a class="btn btn-pieno" data-link="svCartaceo" data-attesa="In arrivo">Regala il cartaceo</a>
+            <a class="btn btn-vuoto" href="app/#negozio?libro=sv&amp;regalo">Regala l'ebook, con un biglietto</a>
             <a class="btn btn-vuoto" href="capitoli/senza-veli-capitolo-la-donna-che-regge-tutto.pdf" target="_blank" rel="noopener">Mandale un capitolo, gratis</a>
           </p>
           <p class="muted" style="font-size:.9rem;margin-top:.8rem">Per te, invece: <a data-ebook="svEbook" href="index.html#libri">l'ebook a 4,99 €</a>, subito.</p>
@@ -279,9 +281,9 @@
   var app = "app/#negozio?libro=" + encodeURIComponent(k) + "&regalo";
   el.innerHTML = '<img src="img/copertine/' + e(k) + '.jpg" alt="Copertina di ' + e(titolo) + '" width="600" height="960" loading="eager">' +
     '<h3>' + e(titolo || "Questo libro") + '</h3>' +
-    '<p class="muted">Il cartaceo di questo libro arriva su Amazon, un libro alla volta. Intanto si regala l\'ebook: si paga qui, e nel negozio metti <strong>l\'email di chi lo riceve</strong>. Alla sua email arrivano subito il libro, in PDF ed EPUB, e la ricevuta del pagamento.</p>' +
-    '<p class="lbl" style="margin-top:1.4rem">Le due righe, se vuoi dirglielo tu</p>' +
-    '<p class="muted">Un messaggio basta: «Ti ho mandato un libro. Non devi leggerlo adesso, e non devi dirmi niente.»</p>' +
+    '<p class="muted">Il cartaceo di questo libro arriva su Amazon, un libro alla volta. Intanto si regala l\'ebook: paghi tu, e ti arriva <strong>un biglietto</strong>, cioè un link, che mandi a chi vuoi su WhatsApp o dove preferisci. Chi lo apre scarica il libro subito, in PDF ed EPUB, senza lasciare niente. Non serve la sua email, non serve il suo numero.</p>' +
+    '<p class="lbl" style="margin-top:1.4rem">Le due righe</p>' +
+    '<p class="muted">Sono già scritte nel biglietto, e le puoi cambiare: «Ti ho mandato un libro. Non devi leggerlo adesso, e non devi dirmi niente.»</p>' +
     '<p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-pieno" href="' + app + '">Regala l\'ebook, 5,99 €</a>' +
     '<a class="btn btn-vuoto" href="avvisami.html?titolo=' + encodeURIComponent(titolo) + '">Avvisami quando esce il cartaceo</a></p>' +
     '<p class="muted" style="font-size:.9rem;margin-top:.8rem">Per te, invece: <a href="' + e(N[k + "Ebook"]) + '">l\'ebook a 5,99 €</a>, subito.</p>';

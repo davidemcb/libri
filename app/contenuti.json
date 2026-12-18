@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-18 07:02",
+ "generato": "2026-12-18 07:55",
  "pratiche": [
   {
    "corpo": "cranio",
@@ -7956,20 +7956,30 @@
     {
      "id": "d20",
      "domanda": "Come regalo un ebook o un audiolibro?",
-     "risposta": "<p>Dal libro, tocca <strong>Regalalo</strong>: si apre il negozio in modo regalo. Paghi tu, e al posto della tua email scrivi quella di chi lo riceve: il libro gli arriva subito, in PDF ed EPUB, insieme alla ricevuta. Se vuoi dirgli qualcosa, glielo dici tu, con un messaggio: lì dentro non c'è spazio per due righe tue, per adesso.</p>"
+     "risposta": "<p>Dal libro, tocca <strong>Regala l'ebook</strong> (o <strong>Regala l'audiolibro</strong>): si apre il negozio in modo regalo. Paghi tu, con la tua email, e ti arriva <strong>un biglietto</strong>: un link, con due righe già scritte. Lo mandi tu a chi vuoi, con <strong>Mandalo</strong>, su WhatsApp o dove preferisci. Chi lo apre trova «Qualcuno ti ha regalato…» e scarica il libro subito, senza lasciare niente; se vuole, lo tiene anche in <strong>I miei libri</strong> con la sua email. Il biglietto vale sei mesi e si tiene una volta sola. Il tuo nome compare solo se lo scrivi tu in «Da parte di».</p>"
     },
     {
      "id": "d21",
      "domanda": "Non ho l'email della persona",
-     "risposta": "<p>Allora hai due strade. Il libro di carta da Amazon, con l'indirizzo di casa sua come destinazione e, se vuoi, l'opzione regalo di Amazon. Oppure scrivici su WhatsApp: troviamo il modo insieme.</p>"
+     "risposta": "<p>Non serve, e non serve nemmeno il numero: il biglietto è un link, e lo mandi tu da dove vuoi, scegliendo il contatto dalla tua rubrica. Il programma non vede né l'email né il telefono di chi riceve. Se preferisci il libro di carta, da Amazon metti l'indirizzo di casa sua.</p>"
     },
     {
      "id": "d22",
+     "domanda": "Ho perso il biglietto che ho pagato",
+     "risposta": "<p>È nella tua email di conferma, con la ricevuta: cerca «Il tuo regalo è pronto». Se non la trovi, scrivici su WhatsApp con l'ora del pagamento: lo ritroviamo dalla ricevuta di Stripe.</p>"
+    },
+    {
+     "id": "d23",
      "domanda": "Posso regalare il libro di carta?",
      "risposta": "<p>Sì, da Amazon: metti l'indirizzo di chi lo riceve e, se vuoi, l'opzione regalo. Le righe da scrivere sulla prima pagina, se non sai cosa scrivere, stanno in <a href=\"https://davidemcb.github.io/libri/regala.html\">Un libro da regalare</a>.</p>"
     },
     {
-     "id": "d23",
+     "id": "d24",
+     "domanda": "Mi hanno mandato un link con un libro: cosa devo fare?",
+     "risposta": "<p>Niente di speciale: aprilo e scarica il libro, in PDF o in EPUB, o l'audiolibro. Non devi registrarti e non lasci nessun dato. Se vuoi ritrovarlo anche da un altro telefono, in fondo alla pagina puoi tenerlo in <strong>I miei libri</strong> con la tua email: è facoltativo.</p>"
+    },
+    {
+     "id": "d25",
      "domanda": "A chi si regala, e cosa scrivo?",
      "risposta": "<p>A qualcuno a cui non sai come dirlo. Nella pagina <a href=\"https://davidemcb.github.io/libri/regala.html\">Un libro da regalare</a> ci sono i libri, le righe da copiare sulla prima pagina e tre gesti senza fretta. Nessuno dei libri chiede a chi lo riceve di cambiare.</p>"
     }
@@ -7979,37 +7989,37 @@
    "gruppo": "L'app",
    "domande": [
     {
-     "id": "d24",
+     "id": "d26",
      "domanda": "Cos'è l'app? Costa qualcosa?",
      "risposta": "<p>È gratis. Dentro c'è una pagina di un libro a settimana, una riga al giorno da passare a qualcuno, il bibliotecario che dalla tua situazione arriva al capitolo giusto, le pratiche di un minuto, e il negozio. Si apre dal browser: [davidemcb.github.io/libri/app]().</p>"
     },
     {
-     "id": "d25",
+     "id": "d27",
      "domanda": "Come la metto sul telefono?",
      "risposta": "<p>Su iPhone: apri l'app in Safari → <strong>Condividi</strong> → <strong>Aggiungi alla schermata Home</strong>. Su Android: aprila in Chrome → i tre puntini → <strong>Installa app</strong> (o <strong>Aggiungi a schermata Home</strong>). Da lì in poi è un'icona come le altre, e funziona anche senza rete per le cose già viste. La spiegazione passo per passo è in <a href=\"#installa\">Metti l'app sul telefono</a>.</p>"
     },
     {
-     "id": "d26",
+     "id": "d28",
      "domanda": "L'app mostra cose vecchie, o non si aggiorna",
      "risposta": "<p>Chiudila del tutto e riaprila: si aggiorna da sola al secondo avvio. Se resta indietro, toglila dalla schermata Home e rimettila. Non perdi niente: i libri comprati si ritrovano sempre con la tua email.</p>"
     },
     {
-     "id": "d27",
+     "id": "d29",
      "domanda": "Il bibliotecario è una persona?",
      "risposta": "<p>No. È una serie di bivi: scegli l'area, poi la situazione, poi la frase che ti somiglia, e arrivi al capitolo di un libro di Davide in cui quella cosa è già scritta. Le pagine le ha scritte lui; a trovarle è un programma. Non legge niente di tuo e non conserva niente.</p>"
     },
     {
-     "id": "d28",
+     "id": "d30",
      "domanda": "La finestra «Cosa ti sta succedendo?»: chi risponde?",
      "risposta": "<p>Un sistema automatico, non una persona e non Davide. Sopra il campo per scrivere c'è detto chiaro. Non è una terapia, non fa diagnosi, non decide niente al posto tuo: ti porta ai capitoli dei libri. Quello che scrivi non viene conservato. Oggi ci si entra con un invito, e serve essere maggiorenni.</p>"
     },
     {
-     "id": "d29",
+     "id": "d31",
      "domanda": "Le tessere: cosa comprano?",
      "risposta": "<p>Pagine, non tempo. <strong>Il capitolo</strong> (1,90 €) apre i capitoli di una situazione, per intero, in testo e letti dalla voce dove l'audiolibro c'è. <strong>La tessera</strong> (9,90 €) apre cento situazioni in trenta giorni. <strong>Tutta la biblioteca</strong> (29,90 €) è l'unica che compra tempo: trenta giorni per leggere e ascoltare tutti i libri dentro l'app. Nessuna si rinnova da sola: tre giorni prima della scadenza ti arriva una sola email, e se vuoi ricompri tu.</p>"
     },
     {
-     "id": "d30",
+     "id": "d32",
      "domanda": "Le pratiche: cosa sono?",
      "risposta": "<p>Un minuto di attenzione a una parte del corpo, con la voce di Davide. Nell'app ce n'è una gratis per ogni parte; la pratica intera costa 2,99 €, e tutte insieme 49 €. Non sono esercizi e non curano niente: sono un modo di tornare nel corpo per un minuto.</p>"
     }
@@ -8019,22 +8029,22 @@
    "gruppo": "Email e privacy",
    "domande": [
     {
-     "id": "d31",
+     "id": "d33",
      "domanda": "Cos'è «Una pagina il lunedì»?",
      "risposta": "<p>Un'email a settimana, il lunedì alle sette, con una pagina di un libro e nient'altro. Niente sconti, niente conti alla rovescia. Ti iscrivi <a href=\"#email\">dall'app</a> o dal sito, e in fondo a ogni email c'è il link per smettere.</p>"
     },
     {
-     "id": "d32",
+     "id": "d34",
      "domanda": "Cosa conservate di me?",
      "risposta": "<p>Il meno possibile, ed è scritto tutto nell'<a href=\"https://davidemcb.github.io/libri/privacy.html\">informativa privacy</a>. Del negozio: un'impronta della tua email, non l'indirizzo. Della finestra per scrivere: niente. Della newsletter: l'email che ci hai dato, finché resti iscritto.</p>"
     },
     {
-     "id": "d33",
+     "id": "d35",
      "domanda": "Come cancello i miei dati?",
      "risposta": "<p>Scrivi a davidescuderi1981@gmail.com dall'indirizzo che vuoi cancellare. Per la newsletter basta il link in fondo a qualsiasi email.</p>"
     },
     {
-     "id": "d34",
+     "id": "d36",
      "domanda": "Bisogna essere maggiorenni?",
      "risposta": "<p>Sì, diciotto anni. I libri parlano anche di sesso e di corpo con parole da adulti, e la finestra per scrivere è per adulti.</p>"
     }
@@ -8044,17 +8054,17 @@
    "gruppo": "Amazon e i libri di carta",
    "domande": [
     {
-     "id": "d35",
+     "id": "d37",
      "domanda": "Dove compro il libro di carta?",
      "risposta": "<p>Su Amazon: da ogni libro, nell'app e sul sito, il bottone <strong>Cartaceo</strong> porta alla sua pagina. Lì il venditore è Amazon, e spedizione e resi sono i suoi.</p>"
     },
     {
-     "id": "d36",
+     "id": "d38",
      "domanda": "Quando esce il prossimo libro di carta?",
      "risposta": "<p>Uno ogni due mesi, nell'ordine deciso da Davide. Gli ebook e gli audiolibri, invece, entrano nel negozio appena sono pronti. Se aspetti un titolo preciso, lascia l'email in <a href=\"https://davidemcb.github.io/libri/avvisami.html\">Avvisami</a>: ti scriviamo il giorno che esce, e basta.</p>"
     },
     {
-     "id": "d37",
+     "id": "d39",
      "domanda": "Posso lasciare una recensione?",
      "risposta": "<p>Se il libro ti ha dato qualcosa, sì, su Amazon: è il modo in cui un libro piccolo trova chi lo sta cercando. Non è dovuta, e nessuno te la chiederà due volte.</p>"
     }
@@ -8064,17 +8074,17 @@
    "gruppo": "Parlare con Davide",
    "domande": [
     {
-     "id": "d38",
+     "id": "d40",
      "domanda": "Davide risponde di persona?",
      "risposta": "<p>Sì, per tutto quello che riguarda il negozio, i file, i libri: su WhatsApp e per email. Non per consulenze: lo studio di massoterapia è un altro mestiere, e da qui non si prendono appuntamenti e non comincia nessun percorso.</p>"
     },
     {
-     "id": "d39",
+     "id": "d41",
      "domanda": "Questo è un servizio di aiuto psicologico?",
      "risposta": "<p>No. Né il sito, né l'app, né i libri. Non si fanno diagnosi e non si cura niente. Se hai un problema di salute, fisico o psicologico, la persona giusta è un medico o uno psicologo.</p>"
     },
     {
-     "id": "d40",
+     "id": "d42",
      "domanda": "È una cosa grave, adesso",
      "risposta": "<p>Allora non è il posto giusto, e il posto giusto esiste: <strong>112</strong> per le emergenze; <strong>1522</strong>, antiviolenza e stalking, gratuito, giorno e notte; <strong>Telefono Amico 02 2327 2327</strong>.</p>"
     }
