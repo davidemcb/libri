@@ -42,9 +42,11 @@
   // I libri della collana con pagine nell'app. Dal 14/12/2026 (Davide: «carica tutto») ebook e
   // audiolibro si comprano dal negozio dell'app, con la chiave della scheda in config.js
   // (negozio.<chiave>Ebook / Audio); finché quella chiave manca il libro resta «in lavorazione».
+  // La copertina sta in img/copertine/<chiave>.jpg (600×960, dalle copertine ebook di COPERTINE/):
+  // dal 18/12/2026 (Davide: «deve essere caricata anche la copertina») ogni libro della collana ce l'ha.
   function libroNegozio(k, titolo, sotto){
     var eb = dalSito(k + "Ebook", k), au = dalSito(k + "Audio", k + "_audio");
-    return {titolo:titolo, cover:"", sotto:sotto, cartaceo:"", prezzoCartaceo:"",
+    return {titolo:titolo, cover:eb ? "../img/copertine/" + k + ".jpg" : "", sotto:sotto, cartaceo:"", prezzoCartaceo:"",
             ebook:eb, prezzoEbook:eb ? "5,99 €" : "", ebookDalSito:!!eb,
             audiolibro:au, prezzoAudiolibro:au ? "9,90 €" : "", inLavorazione:!eb};
   }
@@ -53,6 +55,19 @@
   LIBRI.rocco = libroNegozio("rocco", "Non sei Rocco", "La prestazione sessuale: quando il letto diventa un esame.");
   LIBRI.banana = libroNegozio("banana", "La banana guarda in giù", "Quando non si alza, e la testa ci va a vivere.");
   function libroCantiere(chiave){ for (var i = 0; i < (dati.cantiere || []).length; i++) if (dati.cantiere[i].chiave === chiave) return dati.cantiere[i]; return null; }
+  // Tutta la collana in vendita (18/12/2026, Davide: «guarda se sono stati caricati tutti i libri»):
+  // ogni riga di CANTIERE.md con stato «sito» diventa un libro di LIBRI, nell'ordine della tabella,
+  // con la sua copertina e i link del negozio. Prima «I libri» ne mostrava quattro e per gli altri
+  // sedici rimandava a un link: La banana, per dire, non c'era.
+  var COLLANA = [];
+  function caricaCollana(){
+    COLLANA = [];
+    (dati.cantiere || []).forEach(function(x){
+      if (x.stato !== "sito" || !x.chiave) return;
+      if (!LIBRI[x.chiave] || !LIBRI[x.chiave].ebook) LIBRI[x.chiave] = libroNegozio(x.chiave, x.titolo, x.sotto);
+      if (LIBRI[x.chiave].ebook) COLLANA.push(x.chiave);
+    });
+  }
   // La pagina dell'avviso sul sito: lascia l'email e Brevo se lo segna (MARKETING/NURTURE/AVVISO-LIBRO.md).
   // Prima andava su WhatsApp, cioè sul tempo di Davide: il sistema deve andare da solo.
   function urlAvvisami(titolo){ return "../avvisami.html?titolo=" + encodeURIComponent(titolo); }
@@ -195,8 +210,12 @@
   /* ---------- pezzi ---------- */
   function bottoniLibro(L, compatti){
     var out = "";
-    if (L.ebook) out += '<a class="btn btn-pieno" href="' + esc(L.ebook) + '" target="_blank" rel="noopener">Ebook' + (L.prezzoEbook ? ", " + L.prezzoEbook : "") + (L.ebookDalSito ? " · subito" : " · Kindle") + '</a>';
-    if (L.audiolibro) out += '<a class="btn btn-vuoto" href="' + esc(L.audiolibro) + '"' + (L.audiolibro.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : '') + '>Audiolibro' + (L.prezzoAudiolibro ? ", " + L.prezzoAudiolibro : "") + (L.audiolibro.indexOf("http") === 0 ? " · subito" : "") + '</a>';
+    // Il negozio è dentro l'app (#negozio?…): si apre nella stessa pagina, mai in una scheda nuova.
+    // Nell'app installata sul telefono un link «#…» con target _blank non apre niente (Davide,
+    // 18/12/2026: «io clicco e non si apre niente»). Fuori (Amazon, Gumroad) resta la scheda nuova.
+    function fuori(h){ return h.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : ''; }
+    if (L.ebook) out += '<a class="btn btn-pieno" href="' + esc(L.ebook) + '"' + fuori(L.ebook) + '>Ebook' + (L.prezzoEbook ? ", " + L.prezzoEbook : "") + (L.ebookDalSito ? " · subito" : " · Kindle") + '</a>';
+    if (L.audiolibro) out += '<a class="btn btn-vuoto" href="' + esc(L.audiolibro) + '"' + fuori(L.audiolibro) + '>Audiolibro' + (L.prezzoAudiolibro ? ", " + L.prezzoAudiolibro : "") + (L.audiolibro.indexOf("http") === 0 ? " · subito" : "") + '</a>';
     if (L.cartaceo) out += '<a class="btn btn-vuoto" href="' + esc(L.cartaceo) + '" target="_blank" rel="noopener">Cartaceo su Amazon' + (L.prezzoCartaceo ? ", " + L.prezzoCartaceo : "") + '</a>';
     else if (!compatti) out += '<span class="btn btn-vuoto muted" aria-disabled="true">Cartaceo in arrivo</span>';
     return '<div class="azioni">' + out + '</div>';
@@ -310,22 +329,24 @@
       // cartoline da mandare nello stato e le righe da scrivere sulla prima pagina.
       '<div class="azioni"><a class="btn btn-pieno" href="' + BASE_SITO + 'regala.html">Regala un libro a qualcuno</a></div>' +
       '<p class="muted piccolo">Per chi non sa come dirlo: a chi si regala, le righe per la prima pagina, e le cartoline da mettere nello stato.</p></div>' +
-      ordine.map(function(k){ var L = LIBRI[k];
-        return '<div class="libro' + (L.cover ? '' : ' senza-cover') + '">' + immagineCover(L, "") + '<div><h3>' + esc(L.titolo) + '</h3><p class="muted piccolo">' + esc(L.sotto) + '</p>' + bottoniLibro(L, true) +
-          '<div class="azioni-mini"><button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button></div>' +
-          '</div></div>';
-      }).join("") +
-      // Il rimando al negozio dell'app compare solo quando il negozio è acceso davvero (09/11/2026:
-      // prima mandava a una pagina che rispondeva «non è ancora acceso»).
-      '<p class="muted piccolo prosa">L\'ebook comprato dal sito arriva subito, in PDF ed EPUB.' +
-      (NEGOZIO_ACCESO === true ? ' <a href="#negozio">Prova il nuovo modo di comprare</a>, tutto in italiano, dentro l\'app.' : '') + '</p>' +
-      // La collana intera (14/12/2026, «carica tutto»): gli altri libri non hanno ancora il cartaceo su
-      // Amazon, ma ebook e audiolibro si comprano già dal negozio dell'app.
-      (NEGOZIO_ACCESO === true ? '<div class="azioni"><a class="btn btn-vuoto" href="#negozio">Tutta la collana: gli altri ebook e audiolibri</a></div>' +
-        '<p class="muted piccolo">Quindici ebook a 5,99 € e quattordici audiolibri a 9,90 €, prima che escano su carta.</p>' +
+      ordine.map(schedaLibro).join("") +
+      '<p class="muted piccolo prosa">L\'ebook comprato qui arriva subito, in PDF ed EPUB; l\'audiolibro in MP3 e M4B. Si paga in italiano, dentro l\'app, e il libro resta tuo in «I miei libri».</p>' +
+      '</section>' +
+      // La collana intera (14/12/2026, «carica tutto»; in elenco dal 18/12/2026): gli altri libri non
+      // hanno ancora il cartaceo su Amazon, ma ebook e audiolibro si comprano già dal negozio dell'app.
+      (COLLANA.length ? '<section class="sez"><div class="testata"><p class="lbl">La collana</p><h2>Gli altri libri, prima che escano su carta</h2>' +
+        '<p class="sotto">Ebook a 5,99 € e audiolibro a 9,90 €, subito. Il cartaceo arriva su Amazon un libro alla volta.</p></div>' +
+        COLLANA.map(schedaLibro).join("") +
         // «Tutta la biblioteca» (15/12/2026, Davide: «falla a 29,90 €»): trenta giorni per leggere e ascoltare tutto, dentro l'app.
-        '<p class="muted piccolo">Oppure <a href="../tessera.html">tutta la biblioteca per trenta giorni</a>, a 29,90 €: la leggi e la ascolti qui dentro, senza scaricare niente. Chi l\'ha già presa <a href="biblioteca.html">entra da qui</a>.</p>' : '') + '</section>' +
+        '<p class="muted piccolo prosa">Oppure <a href="../tessera.html">tutta la biblioteca per trenta giorni</a>, a 29,90 €: la leggi e la ascolti qui dentro, senza scaricare niente. Chi l\'ha già presa <a href="biblioteca.html">entra da qui</a>.</p>' +
+        '</section>' : '') +
       sezioneCantiere() + piede();
+  }
+  function schedaLibro(k){
+    var L = LIBRI[k];
+    return '<div class="libro' + (L.cover ? '' : ' senza-cover') + '">' + immagineCover(L, "") + '<div><h3>' + esc(L.titolo) + '</h3><p class="muted piccolo">' + esc(L.sotto) + '</p>' + bottoniLibro(L, true) +
+      '<div class="azioni-mini"><button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button></div>' +
+      '</div></div>';
   }
 
   /* ---------- il negozio (09/09/2026): checkout Stripe in italiano, senza uscire dall'app ---------- */
@@ -422,8 +443,10 @@
     var righe = disponibili.map(function(p){
       var L = LIBRI[p.chiave] || {};
       var spuntato = preselezionato && preselezionato.split(",").indexOf(p.chiave) >= 0 ? " checked" : "";
-      return '<label class="libro senza-cover" style="cursor:pointer"><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-top:.3rem"' + spuntato + '>' +
-        '<div><h3>' + esc(p.titolo) + (prezzo(p) ? ' <span class="muted piccolo" style="font-weight:400">· ' + esc(prezzo(p)) + '</span>' : '') + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
+      // La copertina anche qui (18/12/2026): quella del libro, per l'ebook come per l'audiolibro.
+      var Lc = LIBRI[String(p.chiave).replace(/_audio$/, "")] || L;
+      return '<label class="libro' + (Lc.cover ? '' : ' senza-cover') + '" style="cursor:pointer">' + immagineCover(Lc, "") +
+        '<div><h3><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-right:.5rem"' + spuntato + '>' + esc(p.titolo) + (prezzo(p) ? ' <span class="muted piccolo" style="font-weight:400">· ' + esc(prezzo(p)) + '</span>' : '') + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
     }).join("");
     var rigaInArrivo = inArrivo.length ? '<p class="muted piccolo">In arrivo: ' + esc(inArrivo.map(function(p){ return p.titolo; }).join(", ")) + '.</p>' : "";
     return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Scegli e compra</h1>' +
@@ -554,7 +577,7 @@
     var c = dati.cantiere || [];
     if (!c.length) return "";
     var lav = c.filter(function(x){ return x.stato === "lavorazione"; }), cant = c.filter(function(x){ return x.stato === "cantiere"; });
-    var h = '<section class="sez"><div class="testata"><p class="lbl">I prossimi</p><h2>Quali vuoi leggere?</h2><p class="sotto">Libri sulle scene della vita di un uomo, non sui suoi problemi. Li scrivo uno alla volta: dimmi quali, e comincio da quelli.</p></div>';
+    var h = '<section class="sez"><div class="testata"><p class="lbl">I prossimi</p><h2>Quali vuoi leggere?</h2><p class="sotto">Libri sulle scene della vita di un uomo, non sui suoi problemi. Non sono ancora scritti: li scrivo uno alla volta. Tocca quelli che vorresti leggere e mandameli col bottone in fondo: comincio da quelli.</p></div>';
     if (lav.length) h += '<div class="prosa">' + lav.map(function(x){ return '<div class="cantiere-libro"><p class="lbl">In lavorazione</p><p class="titolo">' + esc(x.titolo) + '</p><p class="muted piccolo">' + esc(x.sotto) + '</p><div class="azioni-mini"><a class="btn btn-linea" href="' + esc(urlAvvisami(x.titolo)) + '" target="_blank" rel="noopener">Avvisami quando esce</a></div></div>'; }).join("") + '</div>';
     h += '<form id="modulo-cantiere" class="sez"><div class="scelte scelte-lunghe">' +
       cant.map(function(x){ return '<label><input type="checkbox" name="libro" value="' + esc(x.titolo) + '">' + esc(x.titolo) + '</label>'; }).join("") + '</div>' +
@@ -976,7 +999,7 @@
   fetch("contenuti.json", {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
       if (!d.settimane || !d.settimane.length) throw new Error("vuoto");
-      dati = d; mostra();
+      dati = d; caricaCollana(); mostra();
     })
     .catch(function(){
       vista.innerHTML = '<section class="sez"><div class="testata"><h1>Non riesco a leggere le pagine.</h1><p class="sotto">Controlla la rete e riprova tra un momento.</p></div><div class="azioni"><button class="btn btn-vuoto" type="button" onclick="location.reload()">Riprova</button></div></section>';
