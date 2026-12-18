@@ -366,23 +366,40 @@
       '<div class="libro-pagina">' + immagineCover(L, "libro-cover") +
       '<div>' + bottoniLibro(L, false) +
       '<p class="muted piccolo">' + (L.ebookDalSito ? 'L\'ebook arriva subito, in PDF ed EPUB' + (L.audiolibro ? '; l\'audiolibro in MP3 e M4B' : '') + '. Si paga in italiano, qui dentro.' : 'Su Amazon, per Kindle e su carta.') + '</p>' +
-      '<div class="azioni-mini"><button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button>' +
-      '<a class="btn btn-linea" href="' + BASE_SITO + 'regala.html">Regalalo</a></div></div></div></section>';
+      '<div class="azioni-mini"><a class="btn btn-linea" href="' + BASE_SITO + 'regala.html">Regalalo</a>' +
+      '<button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Mandalo a qualcuno</button></div></div></div></section>';
     if (P) {
       h += '<section class="sez prosa"><p class="lbl">Di cosa parla</p>' + par(P.parla) + '</section>' +
         '<section class="sez"><p class="lbl">I temi</p><ul class="temi">' + P.temi.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></section>' +
         '<section class="sez prosa"><p class="lbl">Perché leggerlo</p>' + par(P.perche) + '</section>' +
         '<section class="sez prosa"><p class="lbl">Per chi</p>' + par(P.per_chi) + '</section>' +
-        (P.riga ? '<section class="sez"><div class="carta"><p class="lbl">Una riga dal libro</p><p class="versi">' + esc(P.riga) + '</p>' + (P.riga_dove ? '<p class="firma">«' + esc(L.titolo) + '», ' + esc(P.riga_dove) + '</p>' : '') + '</div></section>' : '') +
-        '<section class="sez">' + bottoniLibro(L, true) + '</section>';
+        (P.riga ? '<section class="sez"><div class="carta"><p class="lbl">Una riga dal libro</p><p class="versi">' + esc(P.riga) + '</p>' + (P.riga_dove ? '<p class="firma">«' + esc(L.titolo) + '», ' + esc(P.riga_dove) + '</p>' : '') + '</div></section>' : '');
     } else {
       h += '<section class="sez prosa"><p class="muted">La presentazione di questo libro arriva fra poco.</p></section>';
     }
+    // Subito dopo il riassunto, le tre porte (Davide, 18/12/2026: «collega subito il fatto di
+    // acquistarlo o regalarlo a qualcuno o inviarlo»): per sé, in regalo, o mandato a chi serve.
+    h += '<section class="sez"><div class="testata"><p class="lbl">E adesso</p><h2>Per te, da regalare, o da mandare a qualcuno.</h2></div>' +
+      '<div class="carta"><p class="lbl">Per te</p>' + bottoniLibro(L, false) + '</div>' +
+      '<div class="carta"><p class="lbl">Da regalare</p><p class="muted piccolo">A chi non sai come dirlo: l\'ebook o il cartaceo, con due righe sulla prima pagina.</p>' +
+      '<div class="azioni"><a class="btn btn-vuoto" href="' + BASE_SITO + 'regala.html">Regalalo: a chi, e cosa scrivere</a></div></div>' +
+      '<div class="carta"><p class="lbl">Da mandare</p><p class="muted piccolo">Il titolo, due righe e il link, su WhatsApp o dove vuoi. Qui non resta niente.</p>' +
+      '<div class="azioni"><button class="btn btn-pieno" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Mandalo a qualcuno</button></div></div></section>';
     return h + piede();
   }
 
   /* ---------- il negozio (09/09/2026): checkout Stripe in italiano, senza uscire dall'app ---------- */
   var SERVIZIO = "https://conversazione.davidescuderi1981.workers.dev";
+  // Quale libro va con quale (18/12/2026, Davide: «un libro simile che potrebbe interessargli in base
+  // all'argomento che ha scelto»): per ogni chiave, i due più vicini per argomento. Si corregge qui.
+  var AFFINI = {
+    duau:["alce","tengo"], sv:["lui-cambiera","confezione-anonima"], pac:["sv","tengo"],
+    alce:["exnemico","coraggio"], exnemico:["alce","coraggio"], coraggio:["exnemico","alce"],
+    rocco:["banana","tocchi"], banana:["rocco","tocchi"], tocchi:["modalita-in-incognito","rocco"],
+    "modalita-in-incognito":["tocchi","rocco"], "confezione-anonima":["amiche","sv"], amiche:["confezione-anonima","lui-cambiera"],
+    "lui-cambiera":["sv","amiche"], "mamma-moglie":["yogurt","duau"], yogurt:["mamma-moglie","tengo"],
+    tengo:["smetto","yogurt"], smetto:["tengo","tocchi"], risica:["crisi-di-mezzeta","duau"], "crisi-di-mezzeta":["risica","duau"]
+  };
   var NEGOZIO_TITOLI = {};   // riempito dal catalogo del worker, mano a mano che lo si legge — così «I miei libri» sa i nomi anche a freddo
   var NEGOZIO_ACCESO = null; // null = non si sa ancora; true/false lo dice il catalogo del worker (`acceso`)
 
@@ -472,20 +489,49 @@
     var disponibili = prodotti.filter(function(p){ return p.pronto !== false; });
     var inArrivo = prodotti.filter(function(p){ return p.pronto === false; });
     function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
-    var righe = disponibili.map(function(p){
+    // Una riga del negozio: copertina del libro, spunta, titolo e prezzo. `nota` è la riga piccola
+    // sopra («Aggiungi anche…», «Va spesso insieme a…»).
+    function prezzo(p){ return typeof p.prezzo === "number" ? (p.prezzo / 100).toFixed(2).replace(".", ",") + " €" : ""; }
+    function riga(p, spuntato, nota){
       var L = LIBRI[p.chiave] || {};
-      var spuntato = preselezionato && preselezionato.split(",").indexOf(p.chiave) >= 0 ? " checked" : "";
-      // La copertina anche qui (18/12/2026): quella del libro, per l'ebook come per l'audiolibro.
       var Lc = LIBRI[String(p.chiave).replace(/_audio$/, "")] || L;
       return '<label class="libro' + (Lc.cover ? '' : ' senza-cover') + '" style="cursor:pointer">' + immagineCover(Lc, "") +
-        '<div><h3><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-right:.5rem"' + spuntato + '>' + esc(p.titolo) + (prezzo(p) ? ' <span class="muted piccolo" style="font-weight:400">· ' + esc(prezzo(p)) + '</span>' : '') + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
-    }).join("");
+        '<div>' + (nota ? '<p class="lbl">' + esc(nota) + '</p>' : '') +
+        '<h3><input type="checkbox" name="prodotto" value="' + esc(p.chiave) + '" style="margin-right:.5rem"' + (spuntato ? ' checked' : '') + '>' + esc(p.titolo) + (prezzo(p) ? ' <span class="muted piccolo" style="font-weight:400">· ' + esc(prezzo(p)) + '</span>' : '') + '</h3><p class="muted piccolo">' + esc(p.sotto || L.sotto || "") + '</p></div></label>';
+    }
+    var scelti = preselezionato ? preselezionato.split(",") : [];
+    var perChiave = {}; disponibili.forEach(function(p){ perChiave[p.chiave] = p; });
+    var base = scelti.length ? scelti[0].replace(/_audio$/, "") : "";
+    var righe, titolo = "Scegli e compra", sotto = "Pagamento in italiano, il libro arriva via email, e resta sempre tuo in «I miei libri».";
+    if (base && (perChiave[base] || perChiave[base + "_audio"])) {
+      // Chi arriva da un libro (18/12/2026, Davide: «non può avere la lista di tutti quanti gli altri,
+      // diventa lungo e noioso»): il suo libro, l'audiolibro accanto, il pagamento subito. Sotto, se
+      // vuole, due libri affini all'argomento e le pratiche; tutto il resto chiuso in «Gli altri».
+      var presi = {};
+      var carrello = [base, base + "_audio"].filter(function(k){ return perChiave[k]; }).map(function(k){
+        presi[k] = true; var e = perChiave[k], scelto = scelti.indexOf(k) >= 0;
+        return riga(e, scelto, scelto ? "" : (/_audio$/.test(k) ? "Aggiungi anche l'audiolibro, se vuoi" : "Aggiungi anche l'ebook, se vuoi"));
+      });
+      var proposte = (AFFINI[base] || []).filter(function(k){ return perChiave[k] && !presi[k]; }).slice(0, 2).map(function(k){
+        presi[k] = true; return riga(perChiave[k], scelti.indexOf(k) >= 0, "Sullo stesso argomento");
+      });
+      if (perChiave.pratiche_tutte && base !== "pratiche_tutte") { presi.pratiche_tutte = true; proposte.push(riga(perChiave.pratiche_tutte, scelti.indexOf("pratiche_tutte") >= 0, "Le pratiche di un minuto, tutte")); }
+      var altri = disponibili.filter(function(p){ return !presi[p.chiave] && scelti.indexOf(p.chiave) < 0; });
+      var altriScelti = disponibili.filter(function(p){ return !presi[p.chiave] && scelti.indexOf(p.chiave) >= 0; });
+      titolo = /_audio$/.test(scelti[0]) ? "Il tuo audiolibro" : "Il tuo libro";
+      sotto = "Paghi in italiano, arriva via email, e resta sempre tuo in «I miei libri».";
+      righe = '<p class="lbl">Nel carrello</p><div class="prosa">' + carrello.join("") + altriScelti.map(function(p){ return riga(p, true, ""); }).join("") + '</div>' +
+        (proposte.length ? '<p class="lbl" style="margin-top:1.4rem">Prima di pagare, se vuoi</p><div class="prosa">' + proposte.join("") + '</div>' : '') +
+        (altri.length ? '<details class="altri-libri"><summary class="muted piccolo">Gli altri libri (' + altri.length + ')</summary><div class="prosa">' + altri.map(function(p){ return riga(p, false, ""); }).join("") + '</div></details>' : '');
+    } else {
+      righe = '<div class="prosa">' + disponibili.map(function(p){ return riga(p, scelti.indexOf(p.chiave) >= 0, ""); }).join("") + '</div>';
+    }
     var rigaInArrivo = inArrivo.length ? '<p class="muted piccolo">In arrivo: ' + esc(inArrivo.map(function(p){ return p.titolo; }).join(", ")) + '.</p>' : "";
-    return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>Scegli e compra</h1>' +
-      '<p class="sotto">Pagamento in italiano, il libro arriva via email, e resta sempre tuo in «I miei libri».</p></div>' +
+    return '<section class="sez"><div class="testata"><p class="lbl">Negozio</p><h1>' + esc(titolo) + '</h1>' +
+      '<p class="sotto">' + esc(sotto) + '</p></div>' +
       (avviso || "") +
       '<form id="modulo-negozio" class="sez">' +
-      '<div class="prosa">' + righe + '</div>' + rigaInArrivo +
+      righe + rigaInArrivo +
       '<div class="modulo-email"><input type="email" name="email" placeholder="La tua email, dove arriva il libro" required>' +
       '<label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">l\'informativa privacy</a>: l\'email serve a consegnare il libro.</span></label>' +
       '<label class="consenso"><input type="checkbox" name="subito" required><span>Voglio il libro subito, e so che così rinuncio al diritto di recesso di 14 giorni (l\'articolo 59 del Codice del Consumo: vale per ogni contenuto digitale che parte prima).</span></label>' +
