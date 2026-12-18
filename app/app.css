@@ -208,3 +208,14 @@ audio{margin-block:.3rem}
 .azioni-pratica{display:flex;gap:.6rem;flex-wrap:wrap}
 .azioni-pratica .btn{flex:1 1 auto;font-size:.78rem;padding:.7rem .9rem}
 .player-audio{display:block;margin-block:1rem;accent-color:var(--terra)}
+
+/* La pagina del libro (18/12/2026): copertina grande, bottoni, poi riassunto, temi, perché leggerlo. */
+.libro-titolo{color:inherit;text-decoration:none;display:block}
+.libro-titolo h3{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+.libro-pagina{display:grid;grid-template-columns:8.6rem 1fr;gap:1.2rem;align-items:start}
+.libro-pagina img{width:100%;height:auto;display:block;box-shadow:0 10px 22px -12px rgba(58,49,40,.5)}
+.libro-pagina .azioni{display:grid;gap:.5rem;margin-top:0}
+.libro-pagina .azioni-mini{display:flex;gap:1.2rem;margin-top:.6rem;flex-wrap:wrap}
+.temi{list-style:none;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.temi li{border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;font-size:.92rem;line-height:1.3}
+@media (max-width:360px){.libro-pagina{grid-template-columns:1fr}.libro-pagina img{max-width:11rem}}

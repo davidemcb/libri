@@ -47,6 +47,7 @@
   function libroNegozio(k, titolo, sotto){
     var eb = dalSito(k + "Ebook", k), au = dalSito(k + "Audio", k + "_audio");
     return {titolo:titolo, cover:eb ? "../img/copertine/" + k + ".jpg" : "", sotto:sotto, cartaceo:"", prezzoCartaceo:"",
+            pagina:eb ? "libri/" + k + ".html" : "",   // la pagina del libro sul sito (costruisci_pagine_libri.py)
             ebook:eb, prezzoEbook:eb ? "5,99 €" : "", ebookDalSito:!!eb,
             audiolibro:au, prezzoAudiolibro:au ? "9,90 €" : "", inLavorazione:!eb};
   }
@@ -342,11 +343,42 @@
         '</section>' : '') +
       sezioneCantiere() + piede();
   }
+  // La scheda in elenco (18/12/2026, Davide: «ogni libro cliccabile»): copertina e titolo portano
+  // alla pagina del libro, #libro/<chiave>, con riassunto, temi, perché leggerlo.
   function schedaLibro(k){
-    var L = LIBRI[k];
-    return '<div class="libro' + (L.cover ? '' : ' senza-cover') + '">' + immagineCover(L, "") + '<div><h3>' + esc(L.titolo) + '</h3><p class="muted piccolo">' + esc(L.sotto) + '</p>' + bottoniLibro(L, true) +
-      '<div class="azioni-mini"><button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button></div>' +
+    var L = LIBRI[k], ha = !!presentazione(k);
+    var dentro = '<h3>' + esc(L.titolo) + '</h3><p class="muted piccolo">' + esc(L.sotto) + '</p>';
+    return '<div class="libro' + (L.cover ? '' : ' senza-cover') + '">' +
+      (L.cover ? '<a href="#libro/' + esc(k) + '" aria-label="' + esc(L.titolo) + '">' + immagineCover(L, "") + '</a>' : '') +
+      '<div><a class="libro-titolo" href="#libro/' + esc(k) + '">' + dentro + '</a>' + bottoniLibro(L, true) +
+      '<div class="azioni-mini"><a class="btn btn-linea" href="#libro/' + esc(k) + '">' + (ha ? 'Di cosa parla' : 'Il libro') + '</a>' +
+      '<button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button></div>' +
       '</div></div>';
+  }
+  function presentazione(k){ return (dati && dati.presentazioni && dati.presentazioni[k]) || null; }
+  // La pagina del libro: riassunto, temi, perché leggerlo, per chi, una riga dal libro, e i bottoni.
+  function vistaLibro(k){
+    var L = LIBRI[k];
+    if (!L) return nonTrovato();
+    var P = presentazione(k);
+    function par(lista){ return (lista || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join(""); }
+    var h = '<section class="sez"><div class="testata"><p class="lbl"><a href="#libri">I libri</a> · il libro</p><h1>' + esc(L.titolo) + '</h1><p class="sotto">' + esc(L.sotto) + '</p></div>' +
+      '<div class="libro-pagina">' + immagineCover(L, "libro-cover") +
+      '<div>' + bottoniLibro(L, false) +
+      '<p class="muted piccolo">' + (L.ebookDalSito ? 'L\'ebook arriva subito, in PDF ed EPUB' + (L.audiolibro ? '; l\'audiolibro in MP3 e M4B' : '') + '. Si paga in italiano, qui dentro.' : 'Su Amazon, per Kindle e su carta.') + '</p>' +
+      '<div class="azioni-mini"><button class="btn btn-linea" type="button" data-condividi="libro" data-libro="' + esc(k) + '">Passalo a qualcuno</button>' +
+      '<a class="btn btn-linea" href="' + BASE_SITO + 'regala.html">Regalalo</a></div></div></div></section>';
+    if (P) {
+      h += '<section class="sez prosa"><p class="lbl">Di cosa parla</p>' + par(P.parla) + '</section>' +
+        '<section class="sez"><p class="lbl">I temi</p><ul class="temi">' + P.temi.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul></section>' +
+        '<section class="sez prosa"><p class="lbl">Perché leggerlo</p>' + par(P.perche) + '</section>' +
+        '<section class="sez prosa"><p class="lbl">Per chi</p>' + par(P.per_chi) + '</section>' +
+        (P.riga ? '<section class="sez"><div class="carta"><p class="lbl">Una riga dal libro</p><p class="versi">' + esc(P.riga) + '</p>' + (P.riga_dove ? '<p class="firma">«' + esc(L.titolo) + '», ' + esc(P.riga_dove) + '</p>' : '') + '</div></section>' : '') +
+        '<section class="sez">' + bottoniLibro(L, true) + '</section>';
+    } else {
+      h += '<section class="sez prosa"><p class="muted">La presentazione di questo libro arriva fra poco.</p></section>';
+    }
+    return h + piede();
   }
 
   /* ---------- il negozio (09/09/2026): checkout Stripe in italiano, senza uscire dall'app ---------- */
@@ -980,6 +1012,7 @@
       case "pratiche": html = vistaPratiche((h[1] || "").split("?")[0]); break;
       case "parla": html = vistaParla(); break;
       case "libri": html = vistaLibri(); break;
+      case "libro": html = vistaLibro((h[1] || "").split("?")[0]); break;
       case "negozio": html = vistaNegozio(((h[0] || "").split("?")[1] || "")); break;
       case "dimmi": html = vistaDimmi(); break;
       case "email": html = vistaEmail(); break;
@@ -989,7 +1022,7 @@
     vista.innerHTML = html;
     document.querySelectorAll(".barra a").forEach(function(a){
       var mia = a.getAttribute("data-sez");
-      var attiva = mia === sez || (mia === "settimana" && (sez === "post" || sez === "archivio")) || (mia === "trova" && (sez === "pagina" || sez === "pratica" || sez === "parla"));
+      var attiva = mia === sez || (mia === "libri" && sez === "libro") || (mia === "settimana" && (sez === "post" || sez === "archivio")) || (mia === "trova" && (sez === "pagina" || sez === "pratica" || sez === "parla"));
       if (attiva) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);

@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-15 02:38",
+ "generato": "2026-12-18 06:26",
  "pratiche": [
   {
    "corpo": "cranio",
@@ -7377,5 +7377,466 @@
  "conversazione": {
   "aperta": false,
   "pagina": "../parliamone.html"
+ },
+ "presentazioni": {
+  "alce": {
+   "titolo": "L'Alce",
+   "stato": "bozza",
+   "parla": [
+    "Il frigorifero continua a ronzare. La televisione è accesa su un quiz. Il cane è davanti alla porta con il guinzaglio in bocca. E tu hai appena scoperto che la persona con cui hai costruito una parte della tua vita è stata con qualcun altro. Fuori non cambia niente. Non parte nessuna sirena."
+   ],
+   "temi": [
+    "il telefono guardato di notte, e trovare quello che cercavi",
+    "le trecentoquaranta foto dell'altro, e una gara che nessuno ha fischiato",
+    "la palestra alle sei del mattino per battere uno sconosciuto",
+    "l'amico al bar che chiede «tutto bene?»",
+    "il messaggio perfetto scritto in macchina, col dito sopra «invia»",
+    "il martedì in cui ti accorgi che non ci hai pensato tutto il giorno"
+   ],
+   "perche": [
+    "Trentadue momenti, dalla sera in cui non ci credi al giorno in cui non pensi all'altro per ore. Righe brevi, e un'ironia che serve: da certe cose si passa solo ridendo di sé. Non spiega il tradimento, non ti dice se restare o andartene. Separa due cose che tieni nella stessa mano: quello che è successo tra due persone, e quello che comincia a succedere dentro di te."
+   ],
+   "per_chi": [
+    "Per te, se ti è caduta una certezza e ti senti ridicolo. Da regalare a un amico che risponde «tutto bene» e non lo è."
+   ],
+   "riga": "Potresti stare combattendo una guerra che lui non sa nemmeno di aver dichiarato.",
+   "riga_dove": "capitolo 13, L'altro uomo"
+  },
+  "amiche": {
+   "titolo": "Sono uscita con le amiche",
+   "stato": "bozza",
+   "parla": [
+    "Sono le otto e dieci di un giovedì. Sulla soglia dici «esco con le amiche», e non stai andando dalle amiche. La frase esce liscia, come «ho preso il pane». Il corpo è calmo. Ed è la calma che ti resta addosso mentre scendi le scale, non la colpa. Venti capitoli dentro la testa e il corpo di una donna che tradisce."
+   ],
+   "temi": [
+    "la bugia sulla porta che era già pronta",
+    "la password cambiata in tre secondi",
+    "il giovedì finto scritto sul calendario del frigo",
+    "la schiena dritta allo specchio dell'ingresso, fuori casa",
+    "la frase che a casa ti finiscono a metà",
+    "la valigia mentale, se resti e se vai"
+   ],
+   "perche": [
+    "Il libro non ti assolve e non ti condanna. Non decide se resti o vai. Sposta la domanda: non «cosa ho fatto», ma «cosa mi mancava». Alla fine non era un uomo. Era uno spazio. Quello che ne fai resta tuo."
+   ],
+   "per_chi": [
+    "Per te, se lo stai vivendo e non lo diresti a nessuno. Per un'amica a cui vuoi dire che hai capito, senza chiederle niente: si regala."
+   ],
+   "riga": "Stai cercando un posto dove il tuo corpo non deve rimpicciolirsi per stare comodo.",
+   "riga_dove": "capitolo 11"
+  },
+  "banana": {
+   "titolo": "La banana guarda in giù",
+   "stato": "bozza",
+   "parla": [
+    "Una sera aspetti che succeda, e non succede. In tre secondi la testa ha già scritto la sentenza: non sono più un uomo, non la desidero, è cominciata la fine. Il fatto dura qualche minuto. Il racconto può durare anni."
+   ],
+   "temi": [
+    "la cucina alle tre di notte, a cercare una causa",
+    "la volta dopo, che entra al ristorante prima del dolce",
+    "la mattina che non è più quella di una volta",
+    "il foglietto delle pastiglie prese per altro, letto a letto",
+    "il divano fino a mezzanotte, per salire quando lei dorme",
+    "la frase che torna giù in gola, in macchina"
+   ],
+   "perche": [
+    "Il libro tiene separate due cose: il fatto e il racconto del fatto. Il fatto, quando serve, lo guarda un medico. Il racconto lo scrivi tu, da solo, e non lo fai rileggere a nessuno. Queste pagine stanno lì, nella sera dopo, dove i siti di medicina non arrivano. Non fanno diagnosi e non promettono."
+   ],
+   "per_chi": [
+    "Per te, a trenta o a sessant'anni, se la serata storta è entrata nel letto anche la sera dopo. Da regalare a un uomo che non ne parla: il libro sta dalla sua parte del letto."
+   ],
+   "riga": "Una volta non è una biografia.",
+   "riga_dove": "capitolo 2"
+  },
+  "confezione-anonima": {
+   "titolo": "Confezione anonima",
+   "stato": "bozza",
+   "parla": [
+    "Il corriere alle undici, una scatola senza scritte. La porti in camera col passo di chi ha ricevuto le cartucce della stampante, e la metti nell'armadio dietro i maglioni, in una casa dove non c'è nessuno. La scheda in incognito alle 23:50. Il polso tenuto un secondo di troppo. E sopra ognuna di queste cose, una frase: «una come me, no»."
+   ],
+   "temi": [
+    "la scatola nascosta dietro i maglioni",
+    "il profilo letto quattro volte e mai scritto",
+    "i due secondi nello spogliatoio della piscina",
+    "«noi non siamo così», detto prima che lui apra bocca",
+    "il secondo prima del no, quando il corpo ha già risposto",
+    "il sì, detto prima e ritirabile dopo"
+   ],
+   "perche": [
+    "Non è un libro erotico e non è un manuale: non racconta nessuna scena e non ti dice cosa fare. Ventiquattro capitoli brevi ti portano nel secondo prima del «no». Poi guardano il cartello, e leggono la calligrafia: non è la tua. Quello che fai con la scatola resta tuo."
+   ],
+   "per_chi": [
+    "Per te, da leggere stasera, con la luminosità al minimo se vuoi. Da regalare a qualcuna a cui non sai come dirlo: non giudica nessuno."
+   ],
+   "riga": "Il desiderio non ha letto i tuoi libri.",
+   "riga_dove": "capitolo 10, Con tutto quello che ho letto"
+  },
+  "coraggio": {
+   "titolo": "Non è coraggio che ti manca",
+   "stato": "bozza",
+   "parla": [
+    "Apparecchi per due con la mano che va da sola. Hai deciso mesi fa, e continui a chiamarla una cosa su cui stai ancora pensando. Sotto la doccia rifai il discorso e vinci sempre. La sera ti dici che non ci riesci. Il libro di chi ha già deciso di chiudere una relazione e non sa come dirlo."
+   ],
+   "temi": [
+    "l'elenco delle ragioni sotto la doccia, arrivato a nove punti",
+    "il calendario sul frigo e il momento giusto che non arriva",
+    "la frase provata in macchina, a motore spento",
+    "il pollice fermo sopra l'invio",
+    "i quaranta secondi di silenzio dopo che l'hai detto",
+    "il sabato in cui non aspetti niente"
+   ],
+   "perche": [
+    "Quasi sempre non è coraggio che manca: mancano le parole. Il libro tiene ferma una differenza sola: far male non è ferire. Il male della fine non è in mano a chi chiude. Il resto sì: la bugia gentile, il «restiamo amici», l'elenco a tavola. Non ti dice se chiudere. Quello l'hai già deciso tu."
+   ],
+   "per_chi": [
+    "Per te, se lo sai da mesi e non l'hai ancora detto. Per chi ti racconta la stessa storia per la terza volta: si regala, e non spinge nessuno."
+   ],
+   "riga": "Far male succede quando una cosa finisce; ferire è quello che ci aggiungi sopra.",
+   "riga_dove": "capitolo 18"
+  },
+  "crisi-di-mezzeta": {
+   "titolo": "Crisi di mezz'età",
+   "stato": "bozza",
+   "parla": [
+    "In fondo a un armadio c'è un cassetto, e dentro una cosa a cui hai smesso di pensare: un pennello con le setole secche, un quaderno di ricette, un paio di scarponi mai piegati da un passo vero. Non l'hai mai buttato. Lo tieni chiuso insieme a una frase che ti ripeti da anni: «adesso non è il momento». Che vuol dire, in fondo, «è troppo tardi»."
+   ],
+   "temi": [
+    "la fototessera in cui non riconosci la tua faccia",
+    "il compleanno con lo zero, e il conto dietro il sorriso",
+    "«cambierei tutto», detto solo ridendo",
+    "i conti di quanto costerebbe, lasciati a metà",
+    "il numero sul frigo e il dito fermo sul tasto verde",
+    "il giorno dopo il sì, che non è come lo immaginavi"
+   ],
+   "perche": [
+    "Il libro non ti dice se conviene cambiare vita: non ha i tuoi conti in tasca e non decide per te. Sta dentro il momento in cui qualcuno smette di dire «più avanti», e resta anche dopo: la fatica, il conto che si assottiglia, chi non capisce ancora. Nessun metodo, nessuna promessa che cambiare risolva tutto."
+   ],
+   "per_chi": [
+    "Per te, se hai un cassetto così. Da regalare a chi sta a metà della propria vita: non dice a nessuno cosa fare."
+   ],
+   "riga": "Hai smesso prima di finirlo, per non scoprire che magari tornava.",
+   "riga_dove": "capitolo 7, Il mutuo e la lista della spesa"
+  },
+  "duau": {
+   "titolo": "Da uomo a uomo",
+   "stato": "bozza",
+   "parla": [
+    "Vai al lavoro, paghi le bollette, aggiusti quello che si rompe. Finché arriva qualcosa che non si aggiusta: una separazione, un tradimento, un padre che invecchia, un corpo che comincia a non rispondere come ha sempre fatto. E una sera non c'è più niente da fare. Resti con te stesso, e non sai cosa fartene."
+   ],
+   "temi": [
+    "la mandibola stretta a tavola, e il «sono stanco» che copre «ho paura»",
+    "il messaggio che aspetti e non arriva",
+    "il tradimento che capisci prima di avere una prova",
+    "la casa dove, dopo la separazione, nessuno ti aspetta",
+    "il figlio che cresce e chiude la porta",
+    "il funerale in cui organizzi tutto e non senti niente"
+   ],
+   "perche": [
+    "Diciassette luoghi in cui un uomo incontra sé stesso. Il libro nomina per primo quello che vivi nel corpo, e ti toglie l'onere di confessarlo. La domanda che torna non è come ti senti: è come cambia il tuo corpo qui. Nessun metodo, nessun esercizio. Non ti chiede di diventare un uomo migliore. Ti chiede solo di leggere, dieci minuti alla volta."
+   ],
+   "per_chi": [
+    "Per te, se stai attraversando un passaggio e un libro di psicologia non l'hai mai comprato. Da regalare a un uomo, compagno, padre, figlio, fratello, a cui non sai come dirlo."
+   ],
+   "riga": "Essere necessario non è la stessa cosa che essere amato.",
+   "riga_dove": "capitolo 5, Il ruolo che impara"
+  },
+  "exnemico": {
+   "titolo": "L'ex non è un nemico",
+   "stato": "bozza",
+   "parla": [
+    "Vi siete lasciati. Poi c'è da organizzare il mercoledì. Una discussione sulle scarpe del bambino, e in dieci minuti siete di nuovo dentro quindici anni. Il messaggio delle undici di sera, letto e riletto. Lo scontrino da trentotto euro e cinquanta. La coppia è finita. La guerra no."
+   ],
+   "temi": [
+    "whatsapp che diventa un tribunale, punteggiatura compresa",
+    "il figlio che porta i messaggi da una casa all'altra",
+    "il bambino già vestito alle 16:47, che aspetta",
+    "i parenti e gli amici che si schierano e danno consigli",
+    "il primo natale con una sedia vuota",
+    "la persona nuova dell'ex, e la foto in cui sembra felice"
+   ],
+   "perche": [
+    "Il libro tiene separate due cose che nella testa stanno insieme: avere ragione e vivere meglio. Non dice chi ha torto, non sta con nessuno dei due. Sta con la guerra che c'è in mezzo, e con chi vorrebbe uscirne. E una regola che non si sposta mai: i figli non sono corrieri, giudici, alleati, spie, premi."
+   ],
+   "per_chi": [
+    "Per te, se hai chiuso o se la notizia l'hai ricevuta, e il telefono si accende ancora sulla sedia accanto. Da regalare a chi si sta separando e passa le sere a scrivere la risposta perfetta."
+   ],
+   "riga": "Una fotografia non è una radiografia della vita.",
+   "riga_dove": "capitolo 20"
+  },
+  "lui-cambiera": {
+   "titolo": "Lui cambierà",
+   "stato": "bozza",
+   "parla": [
+    "Il suo numero, in rubrica, non ha il suo nome: c'è scritto «Emergenza». Quando squilla alle due rispondi prima di aprire gli occhi. Paghi l'affitto, anche questo mese, di nuovo tutto tu. Sai leggere il suo respiro dal cuscino meglio del tuo. E prima di lui ce n'erano altri, con altre ferite, e la stessa mano tua pronta."
+   ],
+   "temi": [
+    "il cerotto nel portafoglio, sempre per lui",
+    "il carrello pieno dalla sua parte, quasi vuoto dalla tua",
+    "le amiche che hanno smesso di dirti la loro",
+    "il mal di stomaco con gli esami tutti a posto",
+    "il giorno in cui lui sta meglio e tu no",
+    "«stasera non posso», e il crollo che non arriva"
+   ],
+   "perche": [
+    "Non è un libro contro il prendersi cura di qualcuno. Guarda cosa succede quando la cura diventa l'unico modo che conosci per sentirti amata. Lui non è mai un mostro e il libro non gli chiede il conto: guarda te. Niente test, niente metodo per smettere, una domanda che torna in ogni capitolo: cosa sto salvando di me, quando salvo lui?"
+   ],
+   "per_chi": [
+    "Per te, dieci minuti alla volta. Da regalare a un'amica o a una sorella a cui non sai come dirlo: non accusa nessuno."
+   ],
+   "riga": "Non ti sei mai chiesta, con la stessa cura, che giorno è per te.",
+   "riga_dove": "capitolo 8, Le sue giornate buone e cattive"
+  },
+  "mamma-moglie": {
+   "titolo": "Mamma contro moglie",
+   "stato": "bozza",
+   "parla": [
+    "Sabato sera. Sul telefono c'è scritto «Mamma»: «Domani vieni a pranzo? Faccio le lasagne.» Un minuto dopo, dalla cucina: «Domani andiamo dai miei, vero?» Scrivi, cancelli, e mandi la stessa parola a tutte e due: vediamo. Una notte di pace, pagata con una parola che non vuole dire niente."
+   ],
+   "temi": [
+    "la telefonata della domenica in cui la voce ti torna di dodici anni",
+    "il tuo posto a tavola da trent'anni, e la sua sedia aggiunta di lato",
+    "le chiavi date «per le emergenze»",
+    "il natale organizzato a ottobre come un alibi",
+    "«va bene, fate come volete», riletto sei volte",
+    "il corridoio di quattro metri e mezzo, col vassoio in mano"
+   ],
+   "perche": [
+    "Tua madre, in ogni scena, ha una ragione. Lei anche. Il libro non è contro nessuna delle due: è su di te, che per non scegliere hai scelto lo stesso. Non c'è la frase da dire a tua madre. C'è una distinzione che tenevi in una mano sola."
+   ],
+   "per_chi": [
+    "Per te, se la domenica ti trova sempre in mezzo. Da regalare a un amico, a un fratello, a tuo figlio: non accusa nessuno."
+   ],
+   "riga": "Gratitudine e obbedienza sono due cose diverse.",
+   "riga_dove": "capitolo 21"
+  },
+  "modalita-in-incognito": {
+   "titolo": "Modalità in incognito",
+   "stato": "bozza",
+   "parla": [
+    "Le 23:50. Lei dorme, la luminosità è al minimo, e apri la scheda che non salva niente. Prima ancora di scrivere cancelli una cronologia che non esiste. Il pacco nel bagagliaio, sotto il triangolo. Il «noi no» detto a cena, e il locale cercato sulla mappa alle due di notte. E sopra ognuna di queste cose, una frase: «un uomo come me, no»."
+   ],
+   "temi": [
+    "il pacco nel bagagliaio, cinque giorni sotto il triangolo",
+    "«fammi tu», la frase che torna in bocca per una settimana",
+    "le battute al bar su «quelli»",
+    "l'uomo della doccia, due secondi nello spogliatoio",
+    "«un uomo vero non…», intorno alla brace",
+    "il sì a due facce: il suo e il tuo"
+   ],
+   "perche": [
+    "Non è un libro erotico, non è un manuale e non ti dà nessun voto. Ogni capitolo è una scena che si ferma nel secondo prima del «no», quando il corpo ha già risposto. Poi guarda il cartello e ne legge la calligrafia: è quella del bar, e al bar tu non scrivi, ridi."
+   ],
+   "per_chi": [
+    "Per te, da leggere stasera. Da regalare a qualcuno a cui non sai come dirlo. Ha un gemello, *Confezione anonima*, scritto dall'altra parte del letto."
+   ],
+   "riga": "Sei in incognito da te stesso.",
+   "riga_dove": "capitolo 1, Modalità in incognito"
+  },
+  "pac": {
+   "titolo": "Prenditi a carezze",
+   "stato": "bozza",
+   "parla": [
+    "Una mattina come tutte. La sveglia suona prima che il corpo sia pronto, le spalle salgono da sole, la mandibola si chiude, il respiro si ferma a metà. Lei tiene insieme tutto, e il corpo collabora. Quando protesta, ha imparato a non ascoltarlo. Non è il corpo il problema. È la distanza."
+   ],
+   "temi": [
+    "le spalle alte da sole, fin dalla mattina",
+    "la fretta che non dipende dall'orologio",
+    "la pausa vissuta come una concessione",
+    "la mano che si ferma a metà strada, per vergogna",
+    "lo specchio davanti a cui non si misura più niente",
+    "una mano sotto il tavolo, in una giornata storta"
+   ],
+   "perche": [
+    "Non chiede di essere applicato. Chiede di essere attraversato. Si legge in un'ora, come un racconto, e la storia è la distanza fra te e il tuo corpo, pagina dopo pagina. Le pratiche che ci sono si fanno in un minuto, con una mano. Nessuno schema da seguire, nessun risultato da raggiungere."
+   ],
+   "per_chi": [
+    "Per chi tiene tutto insieme e tratta il proprio corpo come qualcosa da sistemare. Da regalare a chi non si ferma mai: un libro piccolo, da tenere sul comodino e riaprire a caso."
+   ],
+   "riga": "Il corpo non stava chiedendo di essere lasciato in pace. Stava chiedendo di non essere lasciato solo.",
+   "riga_dove": "capitolo 6, Quando il corpo chiede"
+  },
+  "risica": {
+   "titolo": "Chi non risica, non rosica",
+   "stato": "bozza",
+   "parla": [
+    "Il cestino del pane arriva da destra, al pranzo della domenica, insieme a «te l'avevo detto». Tu mastichi undici secondi al posto di rispondere. Un martedì alle 19:40 la saracinesca è andata giù, e sette anni si sono chiusi in dieci secondi. Adesso, allo specchio, ti chiami con una parola sola: fallito."
+   ],
+   "temi": [
+    "la cartella con l'elastico, i fogli in ordine di data",
+    "la spesa alle nove di sera, a supermercato vuoto",
+    "la carta di lei che arriva alla cassa prima della tua",
+    "la casella «Ruolo» nel curriculum a quarantotto anni",
+    "la cena di classe, il giro del tavolo",
+    "le scatole in garage, da due anni"
+   ],
+   "perche": [
+    "Il libro non ti rialza e non ti vende una rinascita. Ti lascia una differenza sola: hai fallito in un progetto, non hai fallito tu. Fa vedere cosa non ha funzionato, una parte alla volta. Cosa farne resta tuo."
+   ],
+   "per_chi": [
+    "Per te, se una cosa tua è andata male davanti a tutti. Per un uomo a cui non sai come dirlo: si regala, e la frase in copertina la dice al posto tuo."
+   ],
+   "riga": "Tu non hai una data: un progetto si rivede una parte alla volta, una persona no.",
+   "riga_dove": "capitolo 21"
+  },
+  "rocco": {
+   "titolo": "Non sei Rocco",
+   "stato": "bozza",
+   "parla": [
+    "Entri in camera, e una parte di te si siede in fondo alla stanza con un blocchetto in mano. Prende appunti su come te la stai cavando. Il cronometro, il metro, la pagella: nessuno te li ha dati. Rocco è l'uomo che non sbaglia mai. Non esiste, ma a letto c'è sempre."
+   ],
+   "temi": [
+    "la sveglia guardata di nascosto, e la sottrazione",
+    "«è stato bello», e tu che cerchi il voto in fondo alla frase",
+    "lo spogliatoio della piscina e la classifica in trenta secondi",
+    "il primo passo che tocca sempre a te",
+    "il «non mi va» che non riesci a dire",
+    "il silenzio dopo, e il bicchiere d'acqua che non ti serve"
+   ],
+   "perche": [
+    "Il libro sta in piedi su una distinzione: un incontro e una prova. In un incontro ci sono due persone che si vogliono. In una prova ce n'è una che si guarda. Non è un manuale, non insegna tecniche, non ti rende più bravo. Ti fa vedere chi tiene il blocchetto."
+   ],
+   "per_chi": [
+    "Per te, a venti o a cinquant'anni, se dici «speriamo di essere all'altezza» ridendo. Da regalare a un uomo a cui non sai come dirlo: non accusa nessuno."
+   ],
+   "riga": "Sei entrato in camera già seduto al banco, con la penna in mano, e la commissione sei tu.",
+   "riga_dove": "capitolo 15"
+  },
+  "smetto": {
+   "titolo": "Quando voglio smetto",
+   "stato": "bozza",
+   "parla": [
+    "Le 23:40. Il bicchiere è vuoto da un minuto, e dici «ancora uno» a voce alta in una cucina dove non c'è nessuno. Lo dici al frigo alle due di notte, all'episodio che parte fra otto secondi, al telefono prima di mettere i piedi per terra. E sopra ci hai messo una frase che ti tiene in piedi: quando voglio smetto."
+   ],
+   "temi": [
+    "la luce del frigo aperto, senza fame",
+    "le luci a sensore dell'ufficio, alle nove e dieci",
+    "il sacchetto del vetro appoggiato piano",
+    "la domenica alle cinque, quando non succede niente",
+    "la mano che apre l'anta prima del pensiero",
+    "un minuto sulla sedia, con la cosa davanti"
+   ],
+   "perche": [
+    "Il libro non ti toglie niente e non ti conta niente. Nessun programma, nessun giorno senza. Ti porta nel secondo che non guardi mai: quello prima dell'«ancora uno». Accorgersi non è smettere. Quello che fai dopo resta tuo. Non è un libro sulle dipendenze: per quelle ci sono posti veri, e il libro li dice in prima pagina."
+   ],
+   "per_chi": [
+    "Per te, se la frase la conosci a memoria. Per qualcuno a cui non sai come dirlo: si regala, e non accusa nessuno."
+   ],
+   "riga": "«Ancora uno» non ha mai detto uno che cosa.",
+   "riga_dove": "capitolo 21"
+  },
+  "sv": {
+   "titolo": "Senza veli",
+   "stato": "bozza",
+   "parla": [
+    "Succede presto. Qualcuno guarda, qualcuno commenta, e il corpo, che era solo tuo, diventa una scena. Poi impari a dire sì prima di sentire il no. Reggi il lavoro, la casa, i figli, i genitori. E un giorno il corpo presenta il conto: la mandibola che non molla, la pancia che si gonfia appena ti siedi, la notte che diventa un turno di sorveglianza."
+   ],
+   "temi": [
+    "il bacio e l'abbraccio dovuti, da piccola, anche senza volerlo",
+    "«brava» imparato a rate, ogni volta che hai ingoiato una risposta",
+    "la stanchezza che non passa dormendo, perché non sei scarica: sei occupata",
+    "la solitudine accanto a un partner presente",
+    "la menopausa, quando il corpo smette di compiacere",
+    "la domanda che arriva dopo: sono stata amata, o sono stata utile?"
+   ],
+   "perche": [
+    "Ottantaquattro capitoli brevi, dalla bambina che impara a stare composta al bilancio dopo gli ottant'anni. Si apre all'età che stai attraversando. Non ti dice chi devi essere: nomina quello che hai vissuto, e te lo restituisce. Ogni capitolo finisce con un rientro nel corpo di trenta secondi: poche righe da fare, non da capire."
+   ],
+   "per_chi": [
+    "Per te, se reggi tutto e nessuno ti chiede quanto costa. Da regalare a una donna, madre, sorella, amica, compagna, a cui vorresti dire che lo vedi."
+   ],
+   "riga": "Non sei forte perché reggi tutto. Reggi tutto perché non ti sei mai sentita sostenuta.",
+   "riga_dove": "capitolo 30, La donna che regge tutto"
+  },
+  "tengo": {
+   "titolo": "Tengo tutto dentro",
+   "stato": "bozza",
+   "parla": [
+    "Sul comodino c'è un bicchiere, e dentro un pezzo di plastica trasparente con i segni dei tuoi denti. Il dentista ti ha detto che di notte stringi. Non ti ha chiesto contro cosa. Avevi tre argomenti in ordine, e dalla bocca è uscito «va bene, come vuoi tu». Il libro di chi, quando non è d'accordo, non lo dice. E lo sente nel corpo."
+   ],
+   "temi": [
+    "la riunione in cui un altro dice la tua idea, ventidue minuti dopo",
+    "la mail riscritta tre volte, con la faccina",
+    "la domenica alle sei, il peso sullo sterno",
+    "il «niente» detto guardando lo schermo",
+    "venti centimetri di lenzuolo fra due schiene sveglie",
+    "il pollice alzato nella chat del gruppo, al posto della frase"
+   ],
+   "perche": [
+    "Il libro fa cadere una certezza: «se non dico niente, non succede niente». Tenere dentro non è tenere, è spostare. Il corpo tiene il conto anche quando tu no. Non ti promette che gli altri capiranno. Ti fa vedere che tacere non è gratis."
+   ],
+   "per_chi": [
+    "Per te, se sei la persona tranquilla che non si arrabbia mai. Per chi ti sta accanto e ripete «non è niente»: si regala, e non chiede di parlare."
+   ],
+   "riga": "Non hai tenuto niente dentro: hai spostato.",
+   "riga_dove": "capitolo 5"
+  },
+  "tocchi": {
+   "titolo": "Se ti tocchi non diventi cieco",
+   "stato": "bozza",
+   "parla": [
+    "Al secondo giro di caffè un adulto dice la battuta ridendo a un ragazzino di undici anni. Resta la risata, non la notizia. Trent'anni dopo giri la chiave del bagno in una casa vuota, fai in fretta, apri l'acqua prima di averne bisogno, controlli allo specchio che non si veda. Lo sai che non c'è niente di male. La colpa resta lo stesso."
+   ],
+   "temi": [
+    "la chiave del bagno girata in una casa vuota",
+    "i tre colpi alla porta e il rubinetto che si apre da solo",
+    "a qualcuno la battuta, a qualcuno il silenzio",
+    "«è per scaricare», la parola che toglie la domanda",
+    "«allora io non ti basto?», in cucina alle undici",
+    "la crema sulle mani, il tocco su cui nessuno ha mai riso"
+   ],
+   "perche": [
+    "Non è un manuale: niente scene, niente tecnica, nessun numero, e nessuno che ti dice che è normale. C'è tutto quello che sta intorno, il prima e il dopo, che nessuno ha mai guardato. E una cosa sola su cui il libro è sicuro: non è quello che fai da solo, è la fretta con cui lo fai."
+   ],
+   "per_chi": [
+    "Per te, se la chiave la giri ancora. Da regalare a chi è cresciuto con la stessa battuta, o senza nessuna parola."
+   ],
+   "riga": "Non hai fretta di finire: hai fretta di uscire.",
+   "riga_dove": "capitolo 7, Ci metto ancora lo stesso tempo"
+  },
+  "vds": {
+   "titolo": "Vestirsi di sé",
+   "stato": "bozza",
+   "parla": [
+    "Il corpo lo tocchi quando fa male. Il resto del tempo lo vesti, lo porti in giro, lo usi. Questo è il primo libro, uscito nel 2023: un manuale corto, con gli esercizi per tutto il corpo, una parte alla volta, con le tue mani. Da qui è cominciato tutto."
+   ],
+   "temi": [
+    "il corpo che tocchi solo quando fa male",
+    "le tue mani, una parte del corpo alla volta",
+    "un gesto da fare stasera, alla pagina che hai davanti",
+    "niente attrezzi, niente palestra, niente da comprare",
+    "il libro aperto sul letto mentre fai l'esercizio"
+   ],
+   "perche": [
+    "È un manuale, ed è corto: più che leggerlo, si usa. Gli altri libri raccontano il corpo; questo insegna un gesto e ti lascia lì a farlo. Non è un racconto da leggere di fila, non è una terapia, non dà diagnosi. È un modo di rientrare in contatto con te nell'attimo, con le mani che hai già."
+   ],
+   "per_chi": [
+    "Per chi cerca un gesto da fare stasera, non una storia. Da regalare a chi il proprio corpo lo tocca solo quando fa male."
+   ],
+   "riga": "Come rientrare in contatto con se stessi nell'attimo.",
+   "riga_dove": "dalla copertina"
+  },
+  "yogurt": {
+   "titolo": "Donne yogurt",
+   "stato": "bozza",
+   "parla": [
+    "Apri il frigo per una birra. In fondo, dietro il prosciutto, c'è uno yogurt scaduto da tre settimane. Di là c'è lei, che risponde a monosillabi. Domani passa. Nessuno urla, la casa è in ordine. Il silenzio, per un uomo, assomiglia moltissimo alla pace."
+   ],
+   "temi": [
+    "«che hai?» — «niente», accolto con sollievo",
+    "i fiori comprati bene e accolti male",
+    "i capelli tagliati che ti fa notare la vicina sulle scale",
+    "la borsa del lavoro sulla sedia, mai vista aperta",
+    "due telefoni, due schiene e una coperta sola",
+    "la sera in cui lei smette di chiedere"
+   ],
+   "perche": [
+    "Il titolo è una battuta da bar. Il libro la gira dall'altra parte: non parla di donne acide, parla di un uomo che non ha guardato. Non è contro di lei e non ti dà la colpa: qui non c'è nessun processo. Non c'è una frase che sistemi undici anni. C'è la metà del tempo che è tua."
+   ],
+   "per_chi": [
+    "Per te, se a chi chiede come va dici «bene» e non stai mentendo. Da regalare a un uomo in una coppia lunga, ebook o cartaceo: non accusa nessuno."
+   ],
+   "riga": "Vivere con qualcuno e guardarlo sono due mestieri diversi.",
+   "riga_dove": "capitolo 11"
+  }
  }
 }
