@@ -223,3 +223,15 @@ audio{margin-block:.3rem}
 .altri-libri summary{cursor:pointer;padding:1rem 0;list-style:none}
 .altri-libri summary::before{content:"+ ";}
 .altri-libri[open] summary::before{content:"− ";}
+
+/* L'aiuto (18/12/2026): domande a fisarmonica, la chat di «Parla con noi». */
+.faq-gruppo{margin:1.6rem 0 .4rem} .faq-gruppo h2{font-size:1.15rem;margin-bottom:.4rem}
+.faq{border-top:1px solid var(--line)} .faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:.85rem 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";opacity:.6} .faq[open] summary::after{content:"−"}
+.faq-r{padding:0 0 1rem;line-height:1.55} .faq-r p{margin:.5rem 0}
+.faq[hidden]{display:none} .faq-gruppo.vuoto{display:none}
+.chat{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.chat .tu,.chat .bot{padding:.75rem 1rem;border-radius:.8rem;max-width:92%;line-height:1.5}
+.chat .tu{align-self:flex-end;background:var(--acc-soft,#efe7da)} .chat .bot{align-self:flex-start;border:1px solid var(--line)}
+.chat-riga{display:flex;gap:.6rem} .chat-riga input{flex:1;min-width:0}

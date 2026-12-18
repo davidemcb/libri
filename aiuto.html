@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domande e risposte — Davide Scuderi</title>
+<meta name="description" content="Se è aperto, come si paga, come si ritrova un libro comprato, come si regala, come si legge e si ascolta, i resi. E se non basta, parla con noi.">
+<meta property="og:title" content="Domande e risposte">
+<meta property="og:description" content="Se è aperto, come si paga, come si ritrova un libro comprato, come si regala, come si legge e si ascolta, i resi. E se non basta, parla con noi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davidemcb.github.io/libri/aiuto.html">
+<meta property="og:image" content="https://davidemcb.github.io/libri/img/regala.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/stile.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232C6C68'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='58' fill='%23F2E7D0' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  /* Solo quello che serve a questa pagina. Il resto viene da stile.css. */
+  .dono{display:grid;gap:clamp(2.5rem,5vw,4rem);grid-template-columns:1fr}
+  @media(min-width:860px){.dono{grid-template-columns:repeat(3,1fr)}}
+  .dono .libro img{max-width:170px}
+  .a-chi{font-style:italic;color:var(--a-muted);margin-top:.35rem}
+  .righe{margin:1.4rem 0 0;padding:0;list-style:none}
+  .righe li{border-top:1px solid var(--a-line);padding:1rem 0}
+  .righe li:last-child{border-bottom:1px solid var(--a-line)}
+  .righe blockquote{margin:0;font-style:italic;font-size:1.08rem;line-height:1.55}
+  .righe cite{display:block;font-style:normal;font-family:Archivo,system-ui,sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--a-muted);margin-top:.55rem}
+  .copia{font-family:Archivo,system-ui,sans-serif;font-size:.78rem;letter-spacing:.03em;background:none;border:0;padding:0;margin-top:.55rem;color:var(--a-accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .copia[data-fatto]{color:var(--a-muted);text-decoration:none}
+  .passi{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.6rem}
+  @media(min-width:760px){.passi{grid-template-columns:repeat(3,1fr)}}
+  .cartoline-fila{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:.9rem}
+  .cartolina{margin:0}
+  .cartolina img{width:100%;height:auto;max-width:none;box-shadow:0 2px 5px rgba(90,70,50,.12),0 14px 30px -14px rgba(90,70,50,.24)}
+  .cartolina figcaption{display:flex;flex-direction:column;gap:.4rem;margin-top:.7rem;align-items:flex-start}
+  .cartolina .btn{font-size:.82rem;padding:.55rem .9rem}
+  .cartolina .scarica{font-family:Archivo,system-ui,sans-serif;font-size:.74rem;letter-spacing:.03em;color:var(--a-muted)}
+  .passi h3{font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+  .passi p{color:var(--b-muted);font-size:.98em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="marchio" href="index.html">Davide Scuderi</a>
+    <nav>
+      <a href="index.html">Il progetto</a>
+      <a href="collana.html">I libri</a>
+      <a href="percorso.html">Il percorso</a>
+      <a href="app/">L'app</a>
+      <a href="aiuto.html" aria-current="page">Aiuto</a>
+      <a href="chi-sono.html">Chi sono</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="b apertura">
+    <div class="wrap">
+      <div class="apertura-testo">
+        <p class="lbl">Aiuto</p>
+        <h1 class="titolone" style="margin-top:.8rem">Domande e risposte.</h1>
+        <p class="lead">Se è aperto, come si paga, come si ritrova un libro comprato, come si regala, come si legge e si ascolta, i resi. Se non trovi la tua domanda, in fondo c'è <a href="#parla">Parla con noi</a>, e dopo c'è Davide.</p>
+        <p class="cerca"><input type="search" id="cerca-faq" placeholder="Cerca una parola: email, regalo, Kindle, rimborso…" aria-label="Cerca fra le domande" autocomplete="off"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-surface">
+    <div class="wrap faq-tutte">
+      <section class="faq-gruppo"><h2>Il negozio e i pagamenti</h2><details class="faq" id="d01"><summary>È aperto? Si può comprare adesso?</summary><div class="faq-r"><p>Sì. Il negozio è dentro l'app, aperto sempre: gli ebook a 5,99 €, gli audiolibri a 9,90 €, le pratiche a 2,99 € l'una. Si paga e il libro arriva subito. I libri di carta si comprano su Amazon, e lì escono uno alla volta, ogni due mesi.</p><p>Per arrivarci: <a href="app/#libri">l'app</a> → <strong>I libri</strong> → il libro che ti interessa → <strong>Ebook</strong> o <strong>Audiolibro</strong>.</p></div></details><details class="faq" id="d02"><summary>Come si paga?</summary><div class="faq-r"><p>Con carta, Apple Pay o Google Pay, su una pagina di pagamento in italiano gestita da Stripe. Noi la carta non la vediamo mai: Stripe ci dice solo che hai pagato, e il libro parte.</p></div></details><details class="faq" id="d03"><summary>Cosa succede dopo che ho pagato?</summary><div class="faq-r"><p>Tre cose, nell'ordine. Torni nell'app, e il libro è già lì da scaricare. Ti arriva un'email con un link a <strong>I miei libri</strong>, che vale trenta giorni. E ti arriva la ricevuta di Stripe. Se dopo qualche minuto non vedi niente, guarda nella posta indesiderata: il mittente è Davide Scuderi.</p></div></details><details class="faq" id="d04"><summary>Ho pagato e non è arrivato niente</summary><div class="faq-r"><p>Capita, ed è quasi sempre una di tre cose. L'email è finita nella posta indesiderata. L'email che hai scritto ha una lettera sbagliata. Oppure il pagamento non è andato a buon fine, e in quel caso Stripe non ti ha mandato la ricevuta.</p><p>Prova prima da qui: <a href="app/#negozio">l'app</a> → <strong>Negozio</strong> → in fondo, <strong>Hai già comprato?</strong> → scrivi la tua email → ti arriva un link nuovo. Se con quella email non risulta niente, scrivici su WhatsApp con l'ora del pagamento e l'email che hai usato. Non mandarci mai numeri di carta: non servono e non li vogliamo.</p></div></details><details class="faq" id="d05"><summary>Ricevo una ricevuta? E una fattura?</summary><div class="faq-r"><p>La ricevuta te la manda Stripe all'email con cui hai pagato, subito dopo. Se ti serve una fattura, scrivici per email o su WhatsApp coi dati di fatturazione: la fa Davide, che vende con la sua partita IVA.</p></div></details><details class="faq" id="d06"><summary>Posso cambiare idea? Come funzionano i resi?</summary><div class="faq-r"><p>Per legge hai quattordici giorni per ripensarci su un acquisto online. Per i file che arrivano subito, però, quel diritto si perde nel momento in cui accetti che il file ti venga consegnato adesso: è la spunta che trovi prima di pagare, e se preferisci tenerti i quattordici giorni puoi semplicemente aspettare a comprare.</p><p>Una cosa vale sempre, spunta o no: se il file non arriva, arriva rotto o non è quello che hai comprato, scrivici e lo sistemiamo. Per i libri di carta valgono le regole dei resi di Amazon, che è il venditore.</p></div></details><details class="faq" id="d07"><summary>Perché l&#x27;ebook costa 5,99 € e l&#x27;audiolibro 9,90 €?</summary><div class="faq-r"><p>Perché un libro di questi si legge in due sere e si tiene in tasca, e il prezzo deve dirlo. Sono gli stessi prezzi che trovi su Amazon: qui non c'è mai uno sconto che lì non c'è, e viceversa.</p></div></details><details class="faq" id="d08"><summary>Il pagamento è sicuro? Cosa sapete di me?</summary><div class="faq-r"><p>Il pagamento lo fa Stripe, che fa questo mestiere per mezzo mondo; i dati della carta restano lì. Da parte nostra si conserva solo un'impronta della tua email, che serve a riconoscerti quando chiedi di rivedere i tuoi libri: l'indirizzo in chiaro non sta in nessun archivio nostro. Il resto è scritto, in italiano, nell'<a href="privacy.html">informativa privacy</a>.</p></div></details></section><section class="faq-gruppo"><h2>Leggere e ascoltare</h2><details class="faq" id="d09"><summary>Come apro l&#x27;ebook? In che formato arriva?</summary><div class="faq-r"><p>In due formati, tutti e due tuoi: il <strong>PDF</strong>, che si apre su qualunque telefono o computer così com'è, con le pagine uguali al libro di carta; e l'<strong>EPUB</strong>, che si adatta allo schermo e lascia cambiare il carattere. Su iPhone l'EPUB si apre con Libri, su Android con Google Play Libri o con un lettore qualsiasi. Scarica quello che preferisci, o tutti e due.</p></div></details><details class="faq" id="d10"><summary>Posso leggerlo sul Kindle?</summary><div class="faq-r"><p>Sì, in due modi. Il più semplice è comprare l'ebook su Amazon, dove c'è: arriva sul Kindle da solo. Oppure prendi l'EPUB dal negozio e lo mandi al tuo Kindle con <strong>Invia a Kindle</strong> (dall'app Kindle, o per email all'indirizzo del tuo dispositivo): Amazon lo converte e te lo mette in libreria.</p></div></details><details class="faq" id="d11"><summary>Come ascolto l&#x27;audiolibro?</summary><div class="faq-r"><p>Arriva come un file <strong>M4B</strong>, con i capitoli dentro, che scarichi da <strong>I miei libri</strong>. Su iPhone si apre con Libri, e lo trovi fra gli audiolibri. Su Android lo apre un lettore di audiolibri qualsiasi, o VLC. Il file è grande: scaricalo sotto Wi-Fi.</p></div></details><details class="faq" id="d12"><summary>Su quanti dispositivi posso leggerlo o ascoltarlo?</summary><div class="faq-r"><p>Su tutti i tuoi: è un file, non un abbonamento. Puoi copiarlo dal telefono al computer e al lettore. Quello che ti chiediamo è di non darlo in giro intero: i testi sono di Davide, e sono il suo lavoro.</p></div></details><details class="faq" id="d13"><summary>Meglio l&#x27;ebook o il libro di carta?</summary><div class="faq-r"><p>Quello che leggerai davvero. L'ebook è qui, adesso, a 5,99 €. Il libro di carta è su Amazon, lo spedisce Amazon, e c'è per i libri già usciti; gli altri arrivano uno alla volta, ogni due mesi. Se vuoi sapere quando esce quello che ti interessa, c'è <a href="avvisami.html">Avvisami</a>.</p></div></details><details class="faq" id="d14"><summary>Posso leggere un pezzo prima di comprare?</summary><div class="faq-r"><p>Sì. I primi cinque capitoli di <em>Da uomo a uomo</em> sono <a href="index.html#capitoli">gratis sul sito</a>. Nell'app, ogni settimana c'è una pagina intera di un libro da leggere, e il <a href="app/#trova">bibliotecario</a> ti porta al capitolo che parla della tua situazione, dicendoti di che libro è.</p></div></details></section><section class="faq-gruppo"><h2>I miei libri: ritrovare quello che ho comprato</h2><details class="faq" id="d15"><summary>Ho cambiato telefono, o ho perso l&#x27;email: come ritrovo i miei libri?</summary><div class="faq-r"><p>Dall'app: <a href="app/#negozio">Negozio</a> → in fondo, <strong>Hai già comprato?</strong> → scrivi l'email che avevi usato per comprare → ti arriva un link che vale un'ora e apre <strong>I miei libri</strong>, con tutto quello che hai comprato con quell'indirizzo. Puoi farlo quante volte vuoi.</p></div></details><details class="faq" id="d16"><summary>Non trovo l&#x27;email di conferma</summary><div class="faq-r"><p>Cerca nella posta «Davide Scuderi» o il titolo del libro; guarda nella posta indesiderata e in Promozioni. Se non c'è, chiedi un link nuovo da <strong>Hai già comprato?</strong> nel <a href="app/#negozio">negozio</a>: arriva in un minuto.</p></div></details><details class="faq" id="d17"><summary>Ho scritto un&#x27;email sbagliata quando ho pagato</summary><div class="faq-r"><p>Succede. Scrivici su WhatsApp l'ora del pagamento e l'email giusta: controlliamo con la ricevuta di Stripe e ti rimandiamo il libro a mano. Senza numeri di carta, non servono.</p></div></details><details class="faq" id="d18"><summary>Posso riscaricare il libro?</summary><div class="faq-r"><p>Sì, quante volte vuoi, finché il link di <strong>I miei libri</strong> è valido: trenta giorni quello dell'email di conferma, un'ora quello che chiedi a mano. Quando scade, ne chiedi un altro. Il libro resta tuo.</p></div></details><details class="faq" id="d19"><summary>Il link dice «scaduto»</summary><div class="faq-r"><p>Vuol dire solo che è passato il suo tempo. Dal <a href="app/#negozio">negozio</a>, <strong>Hai già comprato?</strong>: ne arriva uno nuovo.</p></div></details></section><section class="faq-gruppo"><h2>Regalare</h2><details class="faq" id="d20"><summary>Come regalo un ebook o un audiolibro?</summary><div class="faq-r"><p>Dal libro, tocca <strong>Regalalo</strong>: si apre il negozio in modo regalo. Paghi tu, e al posto della tua email scrivi quella di chi lo riceve: il libro gli arriva subito, in PDF ed EPUB, insieme alla ricevuta. Se vuoi dirgli qualcosa, glielo dici tu, con un messaggio: lì dentro non c'è spazio per due righe tue, per adesso.</p></div></details><details class="faq" id="d21"><summary>Non ho l&#x27;email della persona</summary><div class="faq-r"><p>Allora hai due strade. Il libro di carta da Amazon, con l'indirizzo di casa sua come destinazione e, se vuoi, l'opzione regalo di Amazon. Oppure scrivici su WhatsApp: troviamo il modo insieme.</p></div></details><details class="faq" id="d22"><summary>Posso regalare il libro di carta?</summary><div class="faq-r"><p>Sì, da Amazon: metti l'indirizzo di chi lo riceve e, se vuoi, l'opzione regalo. Le righe da scrivere sulla prima pagina, se non sai cosa scrivere, stanno in <a href="regala.html">Un libro da regalare</a>.</p></div></details><details class="faq" id="d23"><summary>A chi si regala, e cosa scrivo?</summary><div class="faq-r"><p>A qualcuno a cui non sai come dirlo. Nella pagina <a href="regala.html">Un libro da regalare</a> ci sono i libri, le righe da copiare sulla prima pagina e tre gesti senza fretta. Nessuno dei libri chiede a chi lo riceve di cambiare.</p></div></details></section><section class="faq-gruppo"><h2>L&#x27;app</h2><details class="faq" id="d24"><summary>Cos&#x27;è l&#x27;app? Costa qualcosa?</summary><div class="faq-r"><p>È gratis. Dentro c'è una pagina di un libro a settimana, una riga al giorno da passare a qualcuno, il bibliotecario che dalla tua situazione arriva al capitolo giusto, le pratiche di un minuto, e il negozio. Si apre dal browser: <a href="app/">davidemcb.github.io/libri/app</a>.</p></div></details><details class="faq" id="d25"><summary>Come la metto sul telefono?</summary><div class="faq-r"><p>Su iPhone: apri l'app in Safari → <strong>Condividi</strong> → <strong>Aggiungi alla schermata Home</strong>. Su Android: aprila in Chrome → i tre puntini → <strong>Installa app</strong> (o <strong>Aggiungi a schermata Home</strong>). Da lì in poi è un'icona come le altre, e funziona anche senza rete per le cose già viste. La spiegazione passo per passo è in <a href="app/#installa">Metti l'app sul telefono</a>.</p></div></details><details class="faq" id="d26"><summary>L&#x27;app mostra cose vecchie, o non si aggiorna</summary><div class="faq-r"><p>Chiudila del tutto e riaprila: si aggiorna da sola al secondo avvio. Se resta indietro, toglila dalla schermata Home e rimettila. Non perdi niente: i libri comprati si ritrovano sempre con la tua email.</p></div></details><details class="faq" id="d27"><summary>Il bibliotecario è una persona?</summary><div class="faq-r"><p>No. È una serie di bivi: scegli l'area, poi la situazione, poi la frase che ti somiglia, e arrivi al capitolo di un libro di Davide in cui quella cosa è già scritta. Le pagine le ha scritte lui; a trovarle è un programma. Non legge niente di tuo e non conserva niente.</p></div></details><details class="faq" id="d28"><summary>La finestra «Cosa ti sta succedendo?»: chi risponde?</summary><div class="faq-r"><p>Un sistema automatico, non una persona e non Davide. Sopra il campo per scrivere c'è detto chiaro. Non è una terapia, non fa diagnosi, non decide niente al posto tuo: ti porta ai capitoli dei libri. Quello che scrivi non viene conservato. Oggi ci si entra con un invito, e serve essere maggiorenni.</p></div></details><details class="faq" id="d29"><summary>Le tessere: cosa comprano?</summary><div class="faq-r"><p>Pagine, non tempo. <strong>Il capitolo</strong> (1,90 €) apre i capitoli di una situazione, per intero, in testo e letti dalla voce dove l'audiolibro c'è. <strong>La tessera</strong> (9,90 €) apre cento situazioni in trenta giorni. <strong>Tutta la biblioteca</strong> (29,90 €) è l'unica che compra tempo: trenta giorni per leggere e ascoltare tutti i libri dentro l'app. Nessuna si rinnova da sola: tre giorni prima della scadenza ti arriva una sola email, e se vuoi ricompri tu.</p></div></details><details class="faq" id="d30"><summary>Le pratiche: cosa sono?</summary><div class="faq-r"><p>Un minuto di attenzione a una parte del corpo, con la voce di Davide. Nell'app ce n'è una gratis per ogni parte; la pratica intera costa 2,99 €, e tutte insieme 49 €. Non sono esercizi e non curano niente: sono un modo di tornare nel corpo per un minuto.</p></div></details></section><section class="faq-gruppo"><h2>Email e privacy</h2><details class="faq" id="d31"><summary>Cos&#x27;è «Una pagina il lunedì»?</summary><div class="faq-r"><p>Un'email a settimana, il lunedì alle sette, con una pagina di un libro e nient'altro. Niente sconti, niente conti alla rovescia. Ti iscrivi <a href="app/#email">dall'app</a> o dal sito, e in fondo a ogni email c'è il link per smettere.</p></div></details><details class="faq" id="d32"><summary>Cosa conservate di me?</summary><div class="faq-r"><p>Il meno possibile, ed è scritto tutto nell'<a href="privacy.html">informativa privacy</a>. Del negozio: un'impronta della tua email, non l'indirizzo. Della finestra per scrivere: niente. Della newsletter: l'email che ci hai dato, finché resti iscritto.</p></div></details><details class="faq" id="d33"><summary>Come cancello i miei dati?</summary><div class="faq-r"><p>Scrivi a davidescuderi1981@gmail.com dall'indirizzo che vuoi cancellare. Per la newsletter basta il link in fondo a qualsiasi email.</p></div></details><details class="faq" id="d34"><summary>Bisogna essere maggiorenni?</summary><div class="faq-r"><p>Sì, diciotto anni. I libri parlano anche di sesso e di corpo con parole da adulti, e la finestra per scrivere è per adulti.</p></div></details></section><section class="faq-gruppo"><h2>Amazon e i libri di carta</h2><details class="faq" id="d35"><summary>Dove compro il libro di carta?</summary><div class="faq-r"><p>Su Amazon: da ogni libro, nell'app e sul sito, il bottone <strong>Cartaceo</strong> porta alla sua pagina. Lì il venditore è Amazon, e spedizione e resi sono i suoi.</p></div></details><details class="faq" id="d36"><summary>Quando esce il prossimo libro di carta?</summary><div class="faq-r"><p>Uno ogni due mesi, nell'ordine deciso da Davide. Gli ebook e gli audiolibri, invece, entrano nel negozio appena sono pronti. Se aspetti un titolo preciso, lascia l'email in <a href="avvisami.html">Avvisami</a>: ti scriviamo il giorno che esce, e basta.</p></div></details><details class="faq" id="d37"><summary>Posso lasciare una recensione?</summary><div class="faq-r"><p>Se il libro ti ha dato qualcosa, sì, su Amazon: è il modo in cui un libro piccolo trova chi lo sta cercando. Non è dovuta, e nessuno te la chiederà due volte.</p></div></details></section><section class="faq-gruppo"><h2>Parlare con Davide</h2><details class="faq" id="d38"><summary>Davide risponde di persona?</summary><div class="faq-r"><p>Sì, per tutto quello che riguarda il negozio, i file, i libri: su WhatsApp e per email. Non per consulenze: lo studio di massoterapia è un altro mestiere, e da qui non si prendono appuntamenti e non comincia nessun percorso.</p></div></details><details class="faq" id="d39"><summary>Questo è un servizio di aiuto psicologico?</summary><div class="faq-r"><p>No. Né il sito, né l'app, né i libri. Non si fanno diagnosi e non si cura niente. Se hai un problema di salute, fisico o psicologico, la persona giusta è un medico o uno psicologo.</p></div></details><details class="faq" id="d40"><summary>È una cosa grave, adesso</summary><div class="faq-r"><p>Allora non è il posto giusto, e il posto giusto esiste: <strong>112</strong> per le emergenze; <strong>1522</strong>, antiviolenza e stalking, gratuito, giorno e notte; <strong>Telefono Amico 02 2327 2327</strong>.</p></div></details></section>
+      <p class="muted piccolo" id="faq-niente" hidden>Nessuna domanda con quella parola. Prova con un'altra, o chiedi qui sotto.</p>
+    </div>
+  </section>
+
+  <section class="b" id="parla">
+    <div class="wrap">
+      <p class="lbl">Parla con noi</p>
+      <h2>Chiedi qui, in due righe.</h2>
+      <p class="muted">Risponde un programma, non una persona: sa tutto quello che c'è scritto in questa pagina e niente di più. Non scrivere email, numeri di carta o cose tue: non servono. Se non sa rispondere, ti manda da Davide.</p>
+      <div class="chat" id="chat-aiuto" aria-live="polite"></div>
+      <form id="modulo-aiuto" class="chat-modulo">
+        <label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="privacy.html" target="_blank" rel="noopener">l'informativa privacy</a>. Quello che scrivo qui non viene conservato.</span></label>
+        <div class="chat-riga"><input type="text" name="domanda" maxlength="1500" placeholder="La tua domanda" required autocomplete="off"><button class="btn btn-pieno" type="submit">Chiedi</button></div>
+        <p class="errore piccolo" id="aiuto-errore" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="a-surface" id="whatsapp">
+    <div class="wrap">
+      <p class="lbl">Se non basta</p>
+      <h2>Contattaci direttamente su WhatsApp.</h2>
+      <p class="muted">Risponde Davide, per le cose del negozio, dei file e dei libri. Non è un servizio di emergenza e non è uno studio: da qui non si prendono appuntamenti.</p>
+      <p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center"><a class="btn btn-pieno" href="https://wa.me/393481514382?text=Ciao%20Davide%2C%20ti%20scrivo%20dal%20sito%20dei%20libri%3A%20" target="_blank" rel="noopener">WhatsApp · 348 151 4382</a> <a class="btn btn-vuoto" href="mailto:davidescuderi1981@gmail.com">Oppure per email</a></p>
+    </div>
+  </section>
+</main>
+<style>
+.cerca input{width:100%;max-width:34rem;margin-top:1.4rem;padding:.8rem 1rem;border:1px solid var(--line,#d9d2c5);border-radius:.6rem;font:inherit;background:var(--bg,#fff)}
+.faq-gruppo{margin:1.6rem 0 2.4rem} .faq-gruppo h2{font-size:1.25rem;margin-bottom:.6rem}
+.faq{border-top:1px solid var(--line,#d9d2c5)} .faq:last-child{border-bottom:1px solid var(--line,#d9d2c5)}
+.faq summary{cursor:pointer;padding:.9rem 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::after{content:"+";opacity:.6} .faq[open] summary::after{content:"−"}
+.faq-r{padding:0 0 1rem;max-width:40rem} .faq-r p{margin:.5rem 0}
+.faq[hidden]{display:none} .faq-gruppo.vuoto{display:none}
+.chat{display:flex;flex-direction:column;gap:.7rem;margin:1.2rem 0}
+.chat .tu,.chat .bot{padding:.8rem 1rem;border-radius:.8rem;max-width:40rem;line-height:1.5}
+.chat .tu{align-self:flex-end;background:var(--accent-soft,#efe7da)} .chat .bot{align-self:flex-start;border:1px solid var(--line,#d9d2c5)}
+.chat .bot .btn{margin-top:.6rem}
+.chat-riga{display:flex;gap:.6rem;margin-top:.8rem} .chat-riga input{flex:1;padding:.8rem 1rem;border:1px solid var(--line,#d9d2c5);border-radius:.6rem;font:inherit}
+.consenso{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
+</style>
+<script>
+/* La ricerca fra le domande: filtra per parola, senza rete. */
+(function () {
+  var campo = document.getElementById("cerca-faq"), niente = document.getElementById("faq-niente");
+  if (!campo) return;
+  var voci = Array.prototype.slice.call(document.querySelectorAll(".faq"));
+  campo.addEventListener("input", function () {
+    var q = campo.value.trim().toLowerCase(), trovate = 0;
+    voci.forEach(function (d) {
+      var ok = !q || d.textContent.toLowerCase().indexOf(q) >= 0;
+      d.hidden = !ok; if (ok) trovate++;
+      if (q && ok) d.open = true; else if (!q) d.open = false;
+    });
+    document.querySelectorAll(".faq-gruppo").forEach(function (g) { g.classList.toggle("vuoto", !g.querySelector(".faq:not([hidden])")); });
+    niente.hidden = trovate > 0;
+  });
+  if (location.hash && document.querySelector(location.hash + ".faq")) document.querySelector(location.hash).open = true;
+})();
+/* «Parla con noi»: il bot del worker. Niente si conserva, né qui né là. */
+(function () {
+  var SERVIZIO = "https://conversazione.davidescuderi1981.workers.dev", WA = "https://wa.me/393481514382?text=Ciao%20Davide%2C%20ti%20scrivo%20dal%20sito%20dei%20libri%3A%20";
+  var f = document.getElementById("modulo-aiuto"), chat = document.getElementById("chat-aiuto"), err = document.getElementById("aiuto-errore");
+  if (!f) return;
+  var storia = [];
+  function e(t) { return String(t).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function bolla(classe, testo, whatsapp) {
+    var d = document.createElement("div"); d.className = classe;
+    d.innerHTML = e(testo).replace(/\n/g, "<br>") + (whatsapp ? '<br><a class="btn btn-pieno" href="' + WA + '" target="_blank" rel="noopener">Scrivi a Davide su WhatsApp</a>' : "");
+    chat.appendChild(d); d.scrollIntoView({ block: "nearest" });
+    return d;
+  }
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault(); err.hidden = true;
+    var campo = f.querySelector('input[name="domanda"]'), domanda = campo.value.trim();
+    if (!domanda) return;
+    if (!f.querySelector('input[name="informativa"]').checked) { err.textContent = "Prima la spunta dell'informativa privacy."; err.hidden = false; return; }
+    bolla("tu", domanda); campo.value = "";
+    var attesa = bolla("bot", "Un attimo…");
+    var bottone = f.querySelector("button"); bottone.disabled = true;
+    fetch(SERVIZIO + "/aiuto", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ domanda: domanda, storia: storia.slice(-6), informativa: true }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        attesa.remove();
+        if (!res.ok) throw new Error((res.d && res.d.errore) || "Errore");
+        bolla("bot", res.d.risposta, !!res.d.whatsapp);
+        storia.push({ role: "user", content: domanda }, { role: "assistant", content: res.d.risposta });
+      })
+      .catch(function () { attesa.remove(); bolla("bot", "Non riesco a rispondere adesso. Scrivi direttamente a Davide.", true); })
+      .then(function () { bottone.disabled = false; });
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <p class="firma">Il corpo è il primo posto<br>da cui ricominciare.</p>
+    <div class="piede">
+      <div>
+        <h4>Davide Scuderi</h4>
+        <p style="color:var(--b-muted);font-size:.95rem;max-width:24rem">Libri sul corpo, e su quello che il corpo ha imparato a reggere per essere amato.</p>
+        <p style="color:var(--b-muted);font-size:.95rem;margin-top:.8rem" data-contatto="email"></p>
+      </div>
+      <div>
+        <h4>I libri</h4>
+        <ul>
+          <li><a href="da-uomo-a-uomo.html">Da uomo a uomo</a></li>
+          <li><a href="senza-veli.html">Senza veli</a></li>
+          <li><a href="prenditi-a-carezze.html">Prenditi a carezze</a></li>
+          <li><a href="vestirsi-di-se.html">Vestirsi di sé</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Il resto</h4>
+        <ul>
+          <li><a href="index.html">Il progetto</a></li>
+          <li><a href="percorso.html">Il percorso di sette giorni</a></li>
+          <li><a href="app/">L'app sul telefono</a></li>
+          <li><a href="privacy.html">Privacy e cookie</a></li>
+          <li><a href="condizioni.html">Condizioni d'uso</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legale">© <span data-anno>2026</span> Davide Scuderi · Tutti i diritti riservati<br>
+    I libri non sostituiscono percorsi medici, psicologici o terapeutici, né forniscono diagnosi o indicazioni cliniche.</p>
+  </div>
+</footer>
+
+<div id="avviso-cookie">
+  <div class="wrap cookie-riga">
+    <p>Uso cookie di misurazione (Google, Meta) solo per capire se la pubblicità funziona. Senza il tuo assenso non parte. <a href="privacy.html">Dettagli</a>.</p>
+    <button class="btn btn-vuoto" data-cookie="no">Solo il necessario</button>
+    <button class="btn btn-pieno" data-cookie="si">Va bene</button>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/sito.js"></script>
+<script>
+/* Il libro arrivato dal link: ?libro=<chiave>&titolo=<titolo> (dall'app e dalle pagine dei libri). */
+(function () {
+  var q = new URLSearchParams(location.search), k = q.get("libro"), titolo = q.get("titolo") || "";
+  if (!k) return;
+  if (document.getElementById(k)) { document.getElementById(k).scrollIntoView(); return; }
+  var C = window.SITO || {}, N = C.negozio || {};
+  if (!N[k + "Ebook"] || !/^[\w-]+$/.test(k)) return;
+  var el = document.getElementById("dal-link"), e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var app = "app/#negozio?libro=" + encodeURIComponent(k) + "&regalo";
+  el.innerHTML = '<img src="img/copertine/' + e(k) + '.jpg" alt="Copertina di ' + e(titolo) + '" width="600" height="960" loading="eager">' +
+    '<h3>' + e(titolo || "Questo libro") + '</h3>' +
+    '<p class="muted">Il cartaceo di questo libro arriva su Amazon, un libro alla volta. Intanto si regala l\'ebook: si paga qui, e nel negozio metti <strong>l\'email di chi lo riceve</strong>. Alla sua email arrivano subito il libro, in PDF ed EPUB, e la ricevuta del pagamento.</p>' +
+    '<p class="lbl" style="margin-top:1.4rem">Le due righe, se vuoi dirglielo tu</p>' +
+    '<p class="muted">Un messaggio basta: «Ti ho mandato un libro. Non devi leggerlo adesso, e non devi dirmi niente.»</p>' +
+    '<p style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn btn-pieno" href="' + app + '">Regala l\'ebook, 5,99 €</a>' +
+    '<a class="btn btn-vuoto" href="avvisami.html?titolo=' + encodeURIComponent(titolo) + '">Avvisami quando esce il cartaceo</a></p>' +
+    '<p class="muted" style="font-size:.9rem;margin-top:.8rem">Per te, invece: <a href="' + e(N[k + "Ebook"]) + '">l\'ebook a 5,99 €</a>, subito.</p>';
+  el.hidden = false;
+  el.scrollIntoView();
+})();
+</script>
+</body>
+</html>

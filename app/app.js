@@ -140,7 +140,7 @@
       '<em>Il corpo è il primo posto.</em><br>' +
       '<a href="' + esc(BASE_SITO) + '" target="_blank" rel="noopener">Il sito</a> · ' +
       '<a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">Privacy</a> · ' +
-      '<a href="#email">Una pagina il lunedì, per posta</a> · <a href="#archivio">Le settimane passate</a> · <a href="#installa">Metti l\'app sul telefono</a></p></section>';
+      '<a href="#email">Una pagina il lunedì, per posta</a> · <a href="#archivio">Le settimane passate</a> · <a href="#installa">Metti l\'app sul telefono</a> · <a href="#aiuto">Domande e risposte</a></p></section>';
   }
 
   /* ---------- condivisione ---------- */
@@ -548,6 +548,7 @@
       '<div class="azioni"><button class="btn btn-vuoto" type="submit">Ritrova i miei libri</button></div>' +
       '<p class="piccolo muted" id="miei-libri-esito"></p>' +
       '</form></div>' +
+      '<p class="muted piccolo" style="margin-top:1rem">Qualcosa non torna? <a href="#aiuto">Domande e risposte</a>, e in fondo c\'è Davide.</p>' +
       '</section>' + piede();
   }
 
@@ -745,6 +746,80 @@
         if (visto) visto.disabled = true;   // a Brevo non serve: resta un campo della pagina
         f.submit();
       });
+  });
+
+  /* ---------- l'aiuto (18/12/2026, Davide: «uno spazio domande risposte… poi "parla con noi" con un
+     bot… se non risolve, il mio numero: contattaci direttamente su WhatsApp») ---------- */
+  function vistaAiuto(apri){
+    var gruppi = dati.aiuto || [], wa = dati.whatsapp || {};
+    var waLink = (wa.link || "https://wa.me/393481514382") + "?text=" + encodeURIComponent("Ciao Davide, ti scrivo dall'app dei libri: ");
+    var h = '<section class="sez"><div class="testata"><p class="lbl">Aiuto</p><h1>Domande e risposte</h1>' +
+      '<p class="sotto">Se è aperto, come si paga, come si ritrova un libro comprato, come si regala, come si legge e si ascolta, i resi. Se non trovi la tua domanda, sotto c\'è <a href="#aiuto/parla">Parla con noi</a>, e dopo c\'è Davide.</p></div>' +
+      '<div class="modulo-email"><input type="search" id="cerca-faq" placeholder="Cerca una parola: email, regalo, Kindle, rimborso…" aria-label="Cerca fra le domande" autocomplete="off"></div>';
+    gruppi.forEach(function(g){
+      h += '<section class="faq-gruppo"><h2>' + esc(g.gruppo) + '</h2>' + g.domande.map(function(d){
+        return '<details class="faq" id="' + esc(d.id) + '"' + (apri === d.id ? ' open' : '') + '><summary>' + esc(d.domanda) + '</summary><div class="faq-r">' + d.risposta + '</div></details>';
+      }).join("") + '</section>';
+    });
+    h += '<p class="muted piccolo" id="faq-niente" hidden>Nessuna domanda con quella parola. Prova con un\'altra, o chiedi qui sotto.</p>' +
+      '<div class="carta" id="parla-con-noi"><p class="lbl">Parla con noi</p><h2>Chiedi qui, in due righe.</h2>' +
+      '<p class="muted piccolo">Risponde un programma, non una persona: sa quello che c\'è scritto in questa pagina e niente di più. Non scrivere email, numeri di carta o cose tue: non servono. Se non sa rispondere, ti manda da Davide.</p>' +
+      '<div class="chat" id="chat-aiuto" aria-live="polite"></div>' +
+      '<form id="modulo-aiuto" class="modulo-email">' +
+      '<label class="consenso"><input type="checkbox" name="informativa" required><span>Ho letto <a href="' + esc(BASE_SITO) + 'privacy.html" target="_blank" rel="noopener">l\'informativa privacy</a>. Quello che scrivo qui non viene conservato.</span></label>' +
+      '<div class="chat-riga"><input type="text" name="domanda" maxlength="1500" placeholder="La tua domanda" required autocomplete="off"><button class="btn btn-pieno" type="submit">Chiedi</button></div>' +
+      '<p class="errore piccolo" id="aiuto-errore" hidden></p></form></div>' +
+      '<div class="carta"><p class="lbl">Se non basta</p><h2>Contattaci direttamente su WhatsApp.</h2>' +
+      '<p class="muted piccolo">Risponde Davide, per le cose del negozio, dei file e dei libri. Non è un servizio di emergenza e non è uno studio: da qui non si prendono appuntamenti.</p>' +
+      '<div class="azioni"><a class="btn btn-pieno" href="' + esc(waLink) + '" target="_blank" rel="noopener">WhatsApp · ' + esc(wa.numero || "348 151 4382") + '</a><a class="btn btn-vuoto" href="mailto:davidescuderi1981@gmail.com">Per email</a></div></div>' +
+      '</section>' + piede();
+    if (apri === "parla") setTimeout(function(){ var el = document.getElementById("parla-con-noi"); if (el) el.scrollIntoView(); }, 50);
+    return h;
+  }
+
+  // La ricerca fra le domande: filtra per parola, senza rete.
+  vista.addEventListener("input", function(ev){
+    if (!ev.target || ev.target.id !== "cerca-faq") return;
+    var q = ev.target.value.trim().toLowerCase(), trovate = 0;
+    Array.prototype.forEach.call(vista.querySelectorAll(".faq"), function(d){
+      var ok = !q || d.textContent.toLowerCase().indexOf(q) >= 0;
+      d.hidden = !ok; if (ok) trovate++;
+      if (q && ok) d.open = true; else if (!q) d.open = false;
+    });
+    Array.prototype.forEach.call(vista.querySelectorAll(".faq-gruppo"), function(g){ g.classList.toggle("vuoto", !g.querySelector(".faq:not([hidden])")); });
+    var niente = document.getElementById("faq-niente"); if (niente) niente.hidden = trovate > 0;
+  });
+
+  // «Parla con noi»: il bot del worker (POST /aiuto). Niente si conserva, né qui né là.
+  var storiaAiuto = [];
+  vista.addEventListener("submit", function(ev){
+    var f = ev.target.closest("#modulo-aiuto");
+    if (!f) return;
+    ev.preventDefault();
+    var chat = document.getElementById("chat-aiuto"), err = f.querySelector("#aiuto-errore");
+    var campo = f.querySelector('input[name="domanda"]'), domanda = campo.value.trim();
+    err.hidden = true;
+    if (!domanda) return;
+    if (!f.querySelector('input[name="informativa"]').checked) { err.textContent = "Prima la spunta dell'informativa privacy."; err.hidden = false; return; }
+    var wa = dati.whatsapp || {}, waLink = (wa.link || "https://wa.me/393481514382") + "?text=" + encodeURIComponent("Ciao Davide, ti scrivo dall'app dei libri: ");
+    function bolla(classe, testo, whatsapp){
+      var d = document.createElement("div"); d.className = classe;
+      d.innerHTML = esc(testo).replace(/\n/g, "<br>") + (whatsapp ? '<br><a class="btn btn-pieno" href="' + esc(waLink) + '" target="_blank" rel="noopener">Scrivi a Davide su WhatsApp</a>' : "");
+      chat.appendChild(d); d.scrollIntoView({block: "nearest"});
+      return d;
+    }
+    bolla("tu", domanda); campo.value = "";
+    var attesa = bolla("bot", "Un attimo…"), bottone = f.querySelector("button"); bottone.disabled = true;
+    fetch(SERVIZIO + "/aiuto", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({domanda: domanda, storia: storiaAiuto.slice(-6), informativa: true})})
+      .then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+      .then(function(res){
+        attesa.remove();
+        if (!res.ok) throw new Error((res.d && res.d.errore) || "Errore");
+        bolla("bot", res.d.risposta, !!res.d.whatsapp);
+        storiaAiuto.push({role: "user", content: domanda}, {role: "assistant", content: res.d.risposta});
+      })
+      .catch(function(){ attesa.remove(); bolla("bot", "Non riesco a rispondere adesso. Scrivi direttamente a Davide.", true); })
+      .then(function(){ bottone.disabled = false; });
   });
 
   function vistaInstalla(){
@@ -1067,6 +1142,7 @@
       case "dimmi": html = vistaDimmi(); break;
       case "email": html = vistaEmail(); break;
       case "installa": html = vistaInstalla(); break;
+      case "aiuto": html = vistaAiuto((h[1] || "").split("?")[0]); break;
       default: html = nonTrovato();
     }
     vista.innerHTML = html;
